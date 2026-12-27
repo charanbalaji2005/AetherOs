@@ -1,7 +1,7 @@
-<p align="center"><img src="branding/aetheros-logo.svg" alt="AetherOS" width="140"></p>
 
-# AetherOS
+<img width="3000" height="1024" alt="blackbox os" src="https://github.com/user-attachments/assets/0808b59a-9009-4676-a466-e10219c6934f" />
 
+## BlackBox OS
 An independent Linux distribution with the GNOME desktop. It is compiled from upstream source, has its own package manager and repository format, and tunes itself to the computer it runs on.
 
 AetherOS is not based on Fedora, Ubuntu, Debian or Arch. No package from another distribution is in the image.
