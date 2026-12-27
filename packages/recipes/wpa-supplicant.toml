@@ -1,0 +1,20 @@
+name = "wpa-supplicant"
+version = "2.11"
+release = 1
+summary = "Wi-Fi authentication"
+license = "BSD-3-Clause"
+url = "https://w1.fi/wpa_supplicant/"
+build = "script"
+makedepends = ["openssl", "libnl", "dbus", "readline", "pkgconf"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/w/wpa/wpa_2.11.orig.tar.xz"
+sha256 = "9f1109e2aef8e591004bec8e9d8dd363be61c2edaf99f4cc14e35b74316d5a45"
+
+[script]
+build = '''
+cd $S/wpa_supplicant; cp defconfig .config
+printf '%s\n' CONFIG_BACKEND=file CONFIG_CTRL_IFACE=y CONFIG_CTRL_IFACE_DBUS_NEW=y CONFIG_CTRL_IFACE_DBUS_INTRO=y CONFIG_DRIVER_NL80211=y CONFIG_LIBNL32=y CONFIG_DRIVER_WIRED=y CONFIG_IEEE80211W=y CONFIG_IEEE80211R=y CONFIG_IEEE80211AC=y CONFIG_IEEE80211AX=y CONFIG_IEEE80211BE=y CONFIG_SAE=y CONFIG_SAE_PK=y CONFIG_OWE=y CONFIG_WPS=y CONFIG_AP=y CONFIG_P2P=y CONFIG_BGSCAN_SIMPLE=y CONFIG_TLS=openssl CONFIG_READLINE=y CONFIG_DEBUG_SYSLOG=y CONFIG_WNM=y CONFIG_IBSS_RSN=y CONFIG_MESH=y CONFIG_SUITEB192=y >> .config
+make -j$J BINDIR=/usr/bin LIBDIR=/usr/lib
+'''
+install = "cd $S/wpa_supplicant; for b in wpa_supplicant wpa_cli wpa_passphrase; do install -Dm755 $b $D/usr/bin/$b; done; install -Dm644 dbus/dbus-wpa_supplicant.conf $D/usr/share/dbus-1/system.d/wpa_supplicant.conf; install -Dm644 dbus/fi.w1.wpa_supplicant1.service $D/usr/share/dbus-1/system-services/fi.w1.wpa_supplicant1.service; install -Dm644 systemd/wpa_supplicant.service $D/usr/lib/systemd/system/wpa_supplicant.service"

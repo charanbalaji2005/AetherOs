@@ -1,0 +1,21 @@
+name = "libxt"
+version = "1.2.1"
+release = 1
+summary = "X11 xt library"
+license = "MIT"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--disable-specs",
+  "--disable-docs",
+  "--without-xmlto",
+  "--without-fop",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "xorgproto", "libx11", "libsm"]
+
+[env]
+CFLAGS = "-O2 -std=gnu17 -fstack-protector-strong"
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libx/libxt/libxt_1.2.1.orig.tar.gz"
+sha256 = "6da1bfa9dd0ed87430a5ce95b129485086394df308998ebe34d98e378e3dfb33"

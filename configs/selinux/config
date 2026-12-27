@@ -1,3 +1,0 @@
-# AetherOS SELinux Configuration
-SELINUX=permissive
-SELINUXTYPE=targeted

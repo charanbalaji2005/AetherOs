@@ -1,0 +1,14 @@
+name = "hunspell"
+version = "1.7.2"
+release = 1
+summary = "Spell checker"
+license = "MPL-1.1 OR GPL-2.0-or-later OR LGPL-2.1-or-later"
+build = "autotools"
+configure = [
+  "--disable-static",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/h/hunspell/hunspell_1.7.2+really1.7.2.orig.tar.gz"
+sha256 = "11ddfa39afe28c28539fe65fc4f1592d410c1e9b6dd7d8a91ca25d85e9ec65b8"

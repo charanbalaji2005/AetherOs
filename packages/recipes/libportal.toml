@@ -1,0 +1,22 @@
+name = "libportal"
+version = "0.9.1"
+release = 1
+summary = "Portal client library"
+license = "LGPL-3.0-only"
+url = "https://github.com/flatpak/libportal"
+build = "meson"
+configure = [
+  "-Dbackend-gtk3=disabled",
+  "-Dbackend-gtk4=enabled",
+  "-Dbackend-qt5=disabled",
+  "-Dbackend-qt6=disabled",
+  "-Dportal-tests=false",
+  "-Ddocs=false",
+  "-Dtests=false",
+  "-Dvapi=true",
+]
+makedepends = ["meson", "pkgconf", "gtk4", "vala"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libp/libportal/libportal_0.9.1.orig.tar.xz"
+sha256 = "de801ee349ed3c255a9af3c01b1a401fab5b3fc1c35eb2fd7dfb35d4b8194d7f"

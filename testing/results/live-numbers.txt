@@ -1,0 +1,3 @@
+Startup finished in 2.819s (kernel) + 31.615s (initrd) + 2min 14.878s (userspace) = 2min 49.313s 
+graphical.target reached after 2min 14.868s in userspace.
+Mem:            3919         868        2449          54         864        3050

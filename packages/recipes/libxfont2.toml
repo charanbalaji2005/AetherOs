@@ -1,0 +1,18 @@
+name = "libxfont2"
+version = "2.0.6"
+release = 1
+summary = "X11 xfont2 library"
+license = "MIT"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--disable-specs",
+  "--disable-docs",
+  "--without-xmlto",
+  "--without-fop",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "xorgproto", "libx11", "libfontenc", "freetype", "xtrans"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libx/libxfont/libxfont_2.0.6.orig.tar.gz"
+sha256 = "a944df7b6837c8fa2067f6a5fc25d89b0acc4011cd0bc085106a03557fb502fc"

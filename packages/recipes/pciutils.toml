@@ -1,0 +1,18 @@
+name = "pciutils"
+version = "3.14.0"
+release = 1
+summary = "PCI tools"
+license = "GPL-2.0-or-later"
+url = "https://mj.ucw.cz/sw/pciutils/"
+build = "script"
+makedepends = ["kmod", "zlib", "hwdata"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/p/pciutils/pciutils_3.14.0.orig.tar.gz"
+sha256 = "e31c79722dbbe9d2906b92996ce295268e54d4342fefe3ff476caa613e51be2a"
+
+[script]
+build = '''
+make -C $S PREFIX=/usr LIBDIR=/usr/lib SBINDIR=/usr/bin SHARED=yes ZLIB=no DNS=no HWDB=no OPT="$CFLAGS" IDSDIR=/usr/share/hwdata
+'''
+install = "make -C $S PREFIX=/usr LIBDIR=/usr/lib SBINDIR=/usr/bin SHARED=yes ZLIB=no DNS=no HWDB=no IDSDIR=/usr/share/hwdata DESTDIR=$D install install-lib; rm -rf $D/usr/share/hwdata"

@@ -1,0 +1,17 @@
+name = "librsvg"
+version = "2.61.3"
+release = 2
+summary = "SVG rendering"
+license = "LGPL-2.1-or-later"
+build = "script"
+makedepends = ["meson", "pango", "cairo", "gdk-pixbuf", "libxml2", "vala"]
+network = true
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libr/librsvg/librsvg_2.61.3+dfsg.orig.tar.xz"
+sha256 = "60d36a7aed9a65cc0f664de33f2c663a7a0dbae8f5b3051b962ea7cdde0a3123"
+
+[script]
+configure = "cd $S && meson setup _b --prefix=/usr --libdir=lib --buildtype=release -Dtests=false -Ddocs=disabled -Dpixbuf-loader=enabled -Dvala=disabled -Davif=disabled -Dintrospection=enabled"
+build = "ninja -C $S/_b -j$J"
+install = "DESTDIR=$D ninja -C $S/_b install"

@@ -1,0 +1,17 @@
+name = "libxkbcommon"
+version = "1.13.1"
+release = 1
+summary = "Keyboard handling"
+license = "MIT"
+build = "meson"
+configure = [
+  "-Denable-docs=false",
+  "-Denable-wayland=false",
+  "-Denable-bash-completion=false",
+]
+makedepends = ["meson", "pkgconf", "libxcb", "libxml2", "xkeyboard-config", "bison"]
+depends = ["xkeyboard-config"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libx/libxkbcommon/libxkbcommon_1.13.1.orig.tar.gz"
+sha256 = "6802621c81b674e468d2346a8f6d9a48ba5c154b72434a1c9e1a3eaa29f36fb5"

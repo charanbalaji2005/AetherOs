@@ -1,0 +1,21 @@
+name = "python"
+version = "3.14.4"
+release = 1
+summary = "Python interpreter"
+license = "PSF-2.0"
+build = "autotools"
+configure = [
+  "--enable-shared",
+  "--without-static-libpython",
+  "--with-system-expat",
+  "--with-ensurepip=install",
+]
+makedepends = ["expat", "libffi", "openssl", "sqlite", "zlib", "bzip2", "xz", "zstd", "readline"]
+nosplit = true
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/p/python3.14/python3.14_3.14.4.orig.tar.xz"
+sha256 = "d923c51303e38e249136fc1bdf3568d56ecb03214efdef48516176d3d7faaef8"
+
+[script]
+post = "rm -rf $D/usr/lib/python3.14/test $D/usr/lib/python3.14/idlelib; ln -sf python3 $D/usr/bin/python"

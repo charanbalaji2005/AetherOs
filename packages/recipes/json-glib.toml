@@ -1,0 +1,17 @@
+name = "json-glib"
+version = "1.10.8"
+release = 1
+summary = "JSON for GLib"
+license = "LGPL-2.1-or-later"
+build = "meson"
+configure = [
+  "-Dtests=false",
+  "-Ddocumentation=disabled",
+  "-Dman=false",
+  "-Dintrospection=enabled",
+]
+makedepends = ["meson", "pkgconf", "glib"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/j/json-glib/json-glib_1.10.8+ds.orig.tar.xz"
+sha256 = "ecf9ee6822d6a5e4f63e7adbd39745a4875f19bd9975b0afa5e20c98d43f4b32"

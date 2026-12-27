@@ -1,0 +1,22 @@
+name = "glib"
+version = "2.88.0"
+release = 1
+summary = "Core GNOME library"
+license = "LGPL-2.1-or-later"
+build = "meson"
+configure = [
+  "-Dintrospection=enabled",
+  "-Dtests=false",
+  "-Dman-pages=disabled",
+  "-Ddocumentation=false",
+  "-Dsysprof=disabled",
+  "-Dselinux=disabled",
+  "-Dlibelf=disabled",
+]
+makedepends = ["meson", "pkgconf", "gobject-introspection"]
+depends = ["shared-mime-info"]
+replaces = ["glib-bootstrap"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/g/glib2.0/glib2.0_2.88.0.orig.tar.xz"
+sha256 = "3546251ccbb3744d4bc4eb48354540e1f6200846572bab68e3a2b7b2b64dfd07"

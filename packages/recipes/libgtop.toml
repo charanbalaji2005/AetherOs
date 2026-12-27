@@ -1,0 +1,16 @@
+name = "libgtop"
+version = "2.41.3"
+release = 1
+summary = "Process information library"
+license = "GPL-2.0-or-later"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--without-examples",
+  "--disable-gtk-doc",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "glib", "perl"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libg/libgtop2/libgtop2_2.41.3.orig.tar.xz"
+sha256 = "775676df958e2ea2452f7568f28b2ea581063d312773dd5c0b7624c1b9b2da8c"

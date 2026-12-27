@@ -1,0 +1,22 @@
+#!/bin/bash
+# Copy new kernels to /boot, build their initramfs and refresh the boot menu.
+# Run by aether-pkg when a kernel changes, and by the installer (--no-grub).
+set -euo pipefail
+[ "${AETHER_IMAGE_BUILD:-}" = 1 ] && exit 0      # the ISO builder makes its own
+mkdir -p /boot
+for d in /usr/lib/modules/*/; do
+  v=$(basename "$d"); [ -f "$d/vmlinuz" ] || continue
+  depmod "$v"
+  # Compared by checksum, because a signed copy differs from the packaged file.
+  sum=$(sha256sum < "$d/vmlinuz")
+  if [ ! -s "/boot/vmlinuz-$v" ] || [ "$(cat "/boot/.vmlinuz-$v.sum" 2>/dev/null)" != "$sum" ] || [ ! -s "/boot/initramfs-$v.img" ]; then
+    # Built under a temporary name: a failure must not damage a working image.
+    dracut --force --quiet --kver "$v" "/boot/.initramfs-$v.new"
+    mv "/boot/.initramfs-$v.new" "/boot/initramfs-$v.img"
+    install -m644 "$d/vmlinuz" "/boot/.vmlinuz-$v.new"; /usr/lib/aether/secureboot sign-kernel "/boot/.vmlinuz-$v.new"; mv "/boot/.vmlinuz-$v.new" "/boot/vmlinuz-$v"; echo "$sum" > "/boot/.vmlinuz-$v.sum"
+  fi
+done
+# Drop images whose modules are gone, except for the running kernel.
+for k in /boot/vmlinuz-*; do v=${k#/boot/vmlinuz-}
+  [ -d "/usr/lib/modules/$v" ] || [ "$v" = "$(uname -r)" ] || rm -f "$k" "/boot/initramfs-$v.img" "/boot/.vmlinuz-$v.sum"; done
+[ "${1:-}" = --no-grub ] || [ ! -d /boot/grub ] || grub-mkconfig -o /boot/grub/grub.cfg

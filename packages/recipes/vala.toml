@@ -1,0 +1,15 @@
+name = "vala"
+version = "0.56.18"
+release = 1
+summary = "Vala compiler"
+license = "LGPL-2.1-or-later"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--disable-valadoc",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "glib", "libxslt", "flex", "bison"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/universe/v/vala/vala_0.56.18.orig.tar.xz"
+sha256 = "f2affe7d40ab63db8e7b9ecc3f6bdc9c2fc7e3134c84ff2d795f482fe926a382"

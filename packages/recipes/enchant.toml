@@ -1,0 +1,25 @@
+name = "enchant"
+version = "2.8.2"
+release = 1
+summary = "Spell checking interface"
+license = "LGPL-2.1-or-later"
+url = "https://rrthomas.github.io/enchant/"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--with-hunspell",
+  "--without-hspell",
+  "--without-aspell",
+  "--without-nuspell",
+  "--without-applespell",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "hunspell", "glib", "vala"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/e/enchant-2/enchant-2_2.8.2+dfsg1.orig.tar.xz"
+sha256 = "bfc00f6db6e15f9fe5b782e9e680976385aad063d7b894de59590cc35d84e3d3"
+
+[script]
+prepare = '''
+find $S -name Makefile.in | xargs sed -i "s/groff -mandoc -Thtml/cat/"
+'''

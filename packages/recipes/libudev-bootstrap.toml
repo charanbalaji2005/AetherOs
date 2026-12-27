@@ -1,0 +1,22 @@
+name = "libudev-bootstrap"
+version = "259.5"
+release = 1
+summary = "libudev used while bootstrapping (never shipped)"
+license = "LGPL-2.1-or-later"
+url = "https://systemd.io"
+build = "script"
+makedepends = ["meson", "libcap", "util-linux", "gperf", "python-jinja2", "libxcrypt", "pkgconf", "coreutils"]
+internal = true
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/s/systemd/systemd_259.5.orig.tar.gz"
+sha256 = "80ed55a8a69c4bd1fb12a36659303372b37baf9ee224ef4f032db4b748be0f76"
+
+[script]
+configure = "meson setup $S/_b $S --prefix=/usr --libdir=lib --buildtype=plain -Dauto_features=disabled -Dmode=release -Dtests=false -Dman=disabled"
+build = '''
+ninja -C $S/_b libudev.so.1.7.12 src/libudev/libudev.pc 2>/dev/null || ninja -C $S/_b $(ninja -C $S/_b -t targets all | grep -oE "^libudev\.so\.1\.[0-9.]+" | head -1)
+'''
+install = '''
+mkdir -p $D/usr/{lib/pkgconfig,include}; cp -a $S/_b/libudev.so* $D/usr/lib/; rm -rf $D/usr/lib/*.p; cp $S/src/libudev/libudev.h $D/usr/include/; find $S/_b -name libudev.pc -exec cp {} $D/usr/lib/pkgconfig/ \;; find $D -name "*.symbols" -delete
+'''

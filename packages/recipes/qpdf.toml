@@ -1,0 +1,18 @@
+name = "qpdf"
+version = "12.3.2"
+release = 1
+summary = "PDF transformation"
+license = "Apache-2.0"
+build = "cmake"
+configure = [
+  "-DBUILD_STATIC_LIBS=OFF",
+  "-DBUILD_DOC=OFF",
+  "-DINSTALL_EXAMPLES=OFF",
+  "-DREQUIRE_CRYPTO_OPENSSL=ON",
+  "-DALLOW_CRYPTO_NATIVE=OFF",
+]
+makedepends = ["cmake", "pkgconf", "zlib", "libjpeg-turbo", "openssl", "perl"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/q/qpdf/qpdf_12.3.2.orig.tar.gz"
+sha256 = "6cba2f9f2cd887d905faeb99e0e51a307b217920d1bbf3e9cfbb2e8178a2deda"

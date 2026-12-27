@@ -1,0 +1,11 @@
+title = "AI and machine learning"
+summary = "Python with PyTorch and JupyterLab in ~/.venvs/aiml, using the CPU build."
+packages = ["python", "gcc", "git"]
+extra_download_mib = 420
+user_commands = [
+  ["python3", "-m", "venv", "~/.venvs/aiml"],
+  ["~/.venvs/aiml/bin/pip", "install", "--upgrade", "pip"],
+  ["~/.venvs/aiml/bin/pip", "install", "torch", "--index-url", "https://download.pytorch.org/whl/cpu"],
+  ["~/.venvs/aiml/bin/pip", "install", "jupyterlab", "numpy", "pandas", "matplotlib"],
+]
+notes = "For NVIDIA cards with the NVIDIA driver installed, reinstall torch from https://download.pytorch.org/whl/cu128 to use CUDA."

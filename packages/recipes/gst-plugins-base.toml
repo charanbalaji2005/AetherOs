@@ -1,0 +1,23 @@
+name = "gst-plugins-base"
+version = "1.28.2"
+release = 1
+summary = "GStreamer base plugins"
+license = "LGPL-2.1-or-later"
+build = "meson"
+configure = [
+  "-Dexamples=disabled",
+  "-Dtests=disabled",
+  "-Ddoc=disabled",
+  "-Dcdparanoia=disabled",
+  "-Dlibvisual=disabled",
+  "-Dtheora=disabled",
+  "-Dtremor=disabled",
+  "-Dintrospection=enabled",
+  "-Diso-codes=disabled",
+  "-Dgl-graphene=enabled",
+]
+makedepends = ["meson", "pkgconf", "gstreamer", "alsa-lib", "libogg", "libvorbis", "opus", "pango", "mesa", "graphene", "libgudev", "wayland-protocols", "libjpeg-turbo", "libx11", "libxext", "libxi"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/g/gst-plugins-base1.0/gst-plugins-base1.0_1.28.2.orig.tar.xz"
+sha256 = "4db76b3619280037a4047de7d9dbb38613a4272dcc40efb333257124635a888d"

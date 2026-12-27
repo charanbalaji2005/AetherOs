@@ -1,0 +1,19 @@
+name = "gcr4"
+version = "4.4.0.1"
+release = 1
+summary = "Certificate and key library"
+license = "LGPL-2.1-or-later"
+build = "meson"
+configure = [
+  "-Dgtk_doc=false",
+  "-Dgpg_path=/usr/bin/gpg",
+  "-Dssh_agent=true",
+  "-Dcrypto=libgcrypt",
+  "-Dvapi=true",
+]
+makedepends = ["meson", "pkgconf", "gtk4", "libsecret", "p11-kit", "libgcrypt", "vala", "gnupg", "systemd", "openssh"]
+depends = ["openssh", "gnupg"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/g/gcr4/gcr4_4.4.0.1.orig.tar.xz"
+sha256 = "0c3c341e49f9f4f2532a4884509804190a0c2663e6120360bb298c5d174a8098"

@@ -1,0 +1,8 @@
+[Unit]
+Description=Look for AetherOS updates every day
+[Timer]
+OnBootSec=15min
+OnUnitActiveSec=1d
+RandomizedDelaySec=1h
+[Install]
+WantedBy=timers.target

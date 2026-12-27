@@ -1,0 +1,22 @@
+name = "vte"
+version = "0.84.0"
+release = 1
+summary = "Terminal widget"
+license = "LGPL-3.0-or-later"
+build = "meson"
+configure = [
+  "-Dgtk3=false",
+  "-Dgtk4=true",
+  "-Ddocs=false",
+  "-Dvapi=true",
+  "-Dgir=true",
+  "-Dgnutls=true",
+  "-Dicu=true",
+  "-Dfribidi=true",
+  "-D_systemd=true",
+]
+makedepends = ["meson", "pkgconf", "gtk4", "gnutls", "icu", "fribidi", "pcre2", "lz4", "vala", "systemd", "simdutf", "fast-float"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/v/vte2.91/vte2.91_0.84.0.orig.tar.xz"
+sha256 = "87f008c922b8cdd09a7b758a47248df9bef92243c480182f5331af1119f38cf7"

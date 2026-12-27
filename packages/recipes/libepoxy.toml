@@ -1,0 +1,15 @@
+name = "libepoxy"
+version = "1.5.10"
+release = 1
+summary = "OpenGL function loader"
+license = "MIT"
+url = "https://github.com/anholt/libepoxy"
+build = "meson"
+configure = [
+  "-Dtests=false",
+]
+makedepends = ["meson", "pkgconf", "mesa"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libe/libepoxy/libepoxy_1.5.10.orig.tar.gz"
+sha256 = "a7ced37f4102b745ac86d6a70a9da399cc139ff168ba6b8002b4d8d43c900c15"

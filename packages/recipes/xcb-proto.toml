@@ -1,0 +1,15 @@
+name = "xcb-proto"
+version = "1.17.0"
+release = 1
+summary = "XCB protocol descriptions"
+license = "X11"
+url = "https://xcb.freedesktop.org"
+build = "autotools"
+configure = [
+  "--disable-static",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "python"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/universe/x/xcb-proto/xcb-proto_1.17.0.orig.tar.gz"
+sha256 = "392d3c9690f8c8202a68fdb89c16fd55159ab8d65000a6da213f4a1576e97a16"

@@ -1,0 +1,22 @@
+name = "nautilus"
+version = "50.0"
+release = 1
+summary = "GNOME Files"
+license = "GPL-3.0-or-later"
+url = "https://wiki.gnome.org/action/show/Apps/Nautilus"
+build = "meson"
+configure = [
+  "-Dtests=none",
+  "-Ddocs=false",
+  "-Dextensions=true",
+  "-Dintrospection=true",
+  "-Dpackagekit=false",
+  "-Dselinux=disabled",
+  "-Dcloudproviders=disabled",
+]
+makedepends = ["meson", "pkgconf", "itstool-stub", "libadwaita", "gnome-autoar", "gnome-desktop", "tinysparql", "libportal", "gexiv2", "gst-plugins-base", "blueprint-compiler", "glycin"]
+depends = ["gvfs", "localsearch"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/n/nautilus/nautilus_50.0.orig.tar.xz"
+sha256 = "a9596ebb44fe118ab6d07c909bb3836d6ce1eed18d91520c5a805895d16333cc"

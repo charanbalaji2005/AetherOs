@@ -1,0 +1,20 @@
+name = "krb5"
+version = "1.22.1"
+release = 1
+summary = "Kerberos"
+license = "MIT"
+url = "https://web.mit.edu/kerberos/"
+build = "script"
+makedepends = ["bison", "openssl", "e2fsprogs", "perl"]
+unset = ["CFLAGS"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/k/krb5/krb5_1.22.1.orig.tar.gz"
+sha256 = "1a8832b8cad923ebbf1394f67e2efcf41e3a49f460285a66e35adec8fa0053af"
+
+[script]
+configure = '''
+cd $S/src 2>/dev/null || cd $S; [ -f configure ] || autoreconf -fi; sed -i "s/ error=discarded-qualifiers//" configure; ./configure --prefix=/usr --libdir=/usr/lib --sbindir=/usr/bin --sysconfdir=/etc --localstatedir=/var/lib --runstatedir=/run --with-system-et --with-system-ss --with-system-verto=no --enable-dns-for-realm --disable-rpath --without-ldap CFLAGS="-O2 -std=gnu17 -fcommon -Wno-error=discarded-qualifiers"
+'''
+build = "d=$S/src; [ -d $d/lib ] || d=$S; make -C $d -j$J"
+install = "d=$S/src; [ -d $d/lib ] || d=$S; make -C $d DESTDIR=$D install"

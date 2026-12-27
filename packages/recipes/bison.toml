@@ -1,0 +1,23 @@
+name = "bison"
+version = "3.8.2"
+release = 1
+summary = "Parser generator"
+license = "GPL-3.0-or-later"
+url = "https://www.gnu.org/software/bison/"
+build = "script"
+makedepends = ["perl", "m4"]
+nosplit = true
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/b/bison/bison_3.8.2+dfsg.orig.tar.xz"
+sha256 = "dff8a3c96dd34121828f62a7fa49e1f7765815b89e59f564e8d2a9e71c177be5"
+
+[script]
+configure = "cd $S; mkdir -p doc; touch doc/bison.texi doc/bison.1 doc/yacc.1 doc/bison.info; ./configure --prefix=/usr --disable-nls"
+build = '''
+touch $S/examples/extracted.stamp; make -C $S -k -j$J || true  # the manual cannot be built from this tarball
+test -x $S/src/bison
+'''
+install = '''
+cd $S; install -Dm755 src/bison $D/usr/bin/bison; printf "#!/bin/sh\nexec /usr/bin/bison -y \"\$@\"\n" > $D/usr/bin/yacc; chmod 755 $D/usr/bin/yacc; mkdir -p $D/usr/share/bison; cp -r data/. $D/usr/share/bison/; rm -f $D/usr/share/bison/*.mk; test -f $D/usr/share/bison/m4sugar/m4sugar.m4
+'''

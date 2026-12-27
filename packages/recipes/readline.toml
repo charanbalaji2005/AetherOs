@@ -1,0 +1,16 @@
+name = "readline"
+version = "8.3"
+release = 1
+summary = "Command line editing"
+license = "GPL-3.0-or-later"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--with-curses",
+]
+makeargs = ["SHLIB_LIBS=-lncursesw"]
+makedepends = ["ncurses"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/r/readline/readline_8.3.orig.tar.gz"
+sha256 = "fe5383204467828cd495ee8d1d3c037a7eba1389c22bc6a041f627976f9061cc"

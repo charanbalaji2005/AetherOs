@@ -1,0 +1,45 @@
+name = "mesa"
+version = "26.0.3"
+release = 1
+summary = "OpenGL and Vulkan drivers"
+license = "MIT"
+url = "https://mesa3d.org/"
+build = "meson"
+configure = [
+  "-Dplatforms=wayland,x11",
+  "-Dgallium-drivers=llvmpipe,softpipe,virgl,iris,crocus,radeonsi,r600,nouveau,zink,svga",
+  "-Dvulkan-drivers=swrast,intel,intel_hasvk,amd,virtio",
+  "-Dvulkan-layers=device-select",
+  "-Dllvm=enabled",
+  "-Dshared-llvm=enabled",
+  "-Damd-use-llvm=false",
+  "-Dglvnd=enabled",
+  "-Dgbm=enabled",
+  "-Degl=enabled",
+  "-Dglx=dri",
+  "-Dgles1=disabled",
+  "-Dgles2=enabled",
+  "-Dgallium-va=enabled",
+  "-Dvideo-codecs=all_free",
+  "-Dmesa-clc=system",
+  "-Dprecomp-compiler=system",
+  "-Dvalgrind=disabled",
+  "-Dlibunwind=disabled",
+  "-Dlmsensors=disabled",
+  "-Dintel-rt=disabled",
+  "-Dbuild-tests=false",
+  "-Dspirv-tools=disabled",
+]
+makedepends = ["meson", "pkgconf", "llvm", "libdrm", "libglvnd", "wayland-protocols", "libx11", "libxext", "libxfixes", "libxshmfence", "libxxf86vm", "libxrandr", "xcb-util-keysyms", "python-mako", "python-pyyaml", "python-packaging", "glslang", "vulkan-headers", "vulkan-loader", "libva", "expat", "zstd", "elfutils", "libdisplay-info"]
+depends = ["libglvnd", "vulkan-loader"]
+conflicts = []
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/m/mesa/mesa_26.0.3.orig.tar.xz"
+sha256 = "ddb7443d328e89aa45b4b6b80f077bf937f099daeca8ba48cabe32aab769e134"
+
+[script]
+prepare = '''
+# AMD drivers use Mesa's own compiler here, so LLVM's AMD backend is not needed.
+sed -i "s/^if with_amd_vk or with_gallium_radeonsi\$/if (with_amd_vk or with_gallium_radeonsi) and amd_with_llvm/" $S/meson.build
+'''

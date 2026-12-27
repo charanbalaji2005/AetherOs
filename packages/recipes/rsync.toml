@@ -1,0 +1,16 @@
+name = "rsync"
+version = "3.4.1"
+release = 1
+summary = "File synchronisation"
+license = "GPL-3.0-or-later"
+build = "script"
+makedepends = ["popt", "zstd", "lz4", "acl", "openssl", "zlib", "perl", "python"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/r/rsync/rsync_3.4.1+ds1.orig.tar.xz"
+sha256 = "bb9e2dda7e79d9639bc04bdafff6bb0b06a606ed915358b574696384215c9e5c"
+
+[script]
+configure = "cd $S; for d in zlib popt; do [ -f $d/dummy.in ] || { mkdir -p $d; touch $d/dummy.in; }; done; ./configure --prefix=/usr --disable-xxhash --disable-md2man --with-included-popt=no --with-included-zlib=no"
+build = "make -C $S -j$J"
+install = "make -C $S DESTDIR=$D install || true; test -x $D/usr/bin/rsync"

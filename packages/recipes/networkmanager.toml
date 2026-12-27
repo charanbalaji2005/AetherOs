@@ -1,0 +1,47 @@
+name = "networkmanager"
+version = "1.54.3"
+release = 1
+summary = "Network management"
+license = "GPL-2.0-or-later"
+url = "https://networkmanager.dev/"
+build = "meson"
+configure = [
+  "-Dcrypto=gnutls",
+  "-Dintrospection=true",
+  "-Dlibaudit=no",
+  "-Dselinux=false",
+  "-Dppp=false",
+  "-Dmodem_manager=true",
+  "-Dnmtui=false",
+  "-Dqt=false",
+  "-Ddocs=false",
+  "-Dovs=false",
+  "-Dteamdctl=false",
+  "-Dfirewalld_zone=false",
+  "-Dnm_cloud_setup=false",
+  "-Dbluez5_dun=false",
+  "-Dconfig_dhcp_default=internal",
+  "-Dsession_tracking=systemd",
+  "-Dsession_tracking_consolekit=false",
+  "-Dsuspend_resume=systemd",
+  "-Debpf=false",
+  "-Dtests=no",
+  "-Dconcheck=true",
+  "-Dwifi=true",
+  "-Diwd=false",
+  "-Dvapi=true",
+  "-Dnft=/usr/bin/nft",
+  "-Diptables=/usr/bin/iptables",
+  "-Dreadline=libreadline",
+  "-Difcfg_rh=false",
+  "-Dnbft=false",
+  "-Dsystemdsystemunitdir=/usr/lib/systemd/system",
+  "-Dudev_dir=/usr/lib/udev",
+  "-Ddbus_conf_dir=/usr/share/dbus-1/system.d",
+]
+makedepends = ["meson", "pkgconf", "mobile-broadband-provider-info", "libndp", "gnutls", "curl", "systemd", "polkit", "modemmanager", "vala", "readline", "libpsl", "util-linux", "python-gobject", "jansson"]
+depends = ["wpa-supplicant", "nftables", "wireless-regdb"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/n/network-manager/network-manager_1.54.3.orig.tar.bz2"
+sha256 = "e38d55611af8127e1a2b1a7b4952bded1f61917cbc49d4ee7a272ec3fcd7b51b"

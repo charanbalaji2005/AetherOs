@@ -1,0 +1,23 @@
+name = "cracklib"
+version = "2.9.6"
+release = 1
+summary = "Password checking"
+license = "LGPL-2.1-or-later"
+url = "https://github.com/cracklib/cracklib"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--without-python",
+  "--with-default-dict=/usr/share/cracklib/pw_dict",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "zlib"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/c/cracklib2/cracklib2_2.9.6.orig.tar.gz"
+sha256 = "17cf76943de272fd579ed831a1fd85339b393f8d00bf9e0d17c91e972f583343"
+
+[script]
+prepare = "cd $S; [ -f configure ] || NOCONFIGURE=1 autoreconf -fi"
+post = '''
+mkdir -p $D/usr/share/cracklib; W=$S/dicts/cracklib-small; [ -f $W ] || W=$(find $S -name "cracklib-small" | head -1); LD_LIBRARY_PATH=$D/usr/lib $D/usr/bin/cracklib-packer $D/usr/share/cracklib/pw_dict < $W
+'''

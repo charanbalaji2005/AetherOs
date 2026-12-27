@@ -1,0 +1,21 @@
+name = "gstreamer"
+version = "1.28.2"
+release = 1
+summary = "Multimedia framework"
+license = "LGPL-2.1-or-later"
+build = "meson"
+configure = [
+  "-Dexamples=disabled",
+  "-Dtests=disabled",
+  "-Ddoc=disabled",
+  "-Dintrospection=enabled",
+  "-Dptp-helper=disabled",
+  "-Dlibunwind=disabled",
+  "-Dlibdw=disabled",
+  "-Dbash-completion=disabled",
+]
+makedepends = ["meson", "pkgconf", "glib", "flex", "bison", "libcap"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/g/gstreamer1.0/gstreamer1.0_1.28.2.orig.tar.xz"
+sha256 = "ce5cd44d4ffeafdcc3dddaa072b2179c0b7cb1abf4e6c5d18d4375f8a39fe491"

@@ -1,0 +1,32 @@
+name = "shadow"
+version = "4.17.4"
+release = 1
+summary = "User account tools"
+license = "BSD-3-Clause"
+url = "https://github.com/shadow-maint/shadow"
+build = "autotools"
+configure = [
+  "--with-libpam",
+  "--with-yescrypt",
+  "--without-libbsd",
+  "--with-group-name-max-length=32",
+  "--disable-static",
+  "--without-selinux",
+  "--without-audit",
+  "--disable-man",
+  "--disable-logind",
+]
+makeargs = ["exec_prefix=/usr"]
+makedepends = ["pam", "acl", "libxcrypt", "pkgconf"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/s/shadow/shadow_4.17.4.orig.tar.xz"
+sha256 = "554801054694ff7d8a7abdf0d6ece34e2f16e111673cc01b8c9ee1278451181e"
+
+[script]
+post = '''
+rm -f $D/usr/bin/groups; rm -rf $D/etc/pam.d
+sed -i -e 's@#\?ENCRYPT_METHOD.*@ENCRYPT_METHOD YESCRYPT@' -e 's@^#\?\(HOME_MODE\s*\).*@\10700@' -e 's@/var/spool/mail@/var/mail@' $D/etc/login.defs
+sed -i '/^CREATE_HOME/d' $D/etc/login.defs; echo 'CREATE_HOME yes' >> $D/etc/login.defs
+mkdir -p $D/etc/default; printf 'SHELL=/bin/bash\nHOME=/home\nSKEL=/etc/skel\nCREATE_MAIL_SPOOL=no\n' > $D/etc/default/useradd
+'''

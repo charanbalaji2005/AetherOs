@@ -1,0 +1,15 @@
+name = "lz4"
+version = "1.10.0"
+release = 1
+summary = "LZ4 compression"
+license = "BSD-2-Clause"
+build = "script"
+makedepends = ["gcc"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/l/lz4/lz4_1.10.0.orig.tar.gz"
+sha256 = "537512904744b35e232912055ccf8ec66d768639ff3abe5788d90d792ec5f48b"
+
+[script]
+build = "make -C $S -j$J PREFIX=/usr BUILD_STATIC=no"
+install = "make -C $S PREFIX=/usr BUILD_STATIC=no DESTDIR=$D install"

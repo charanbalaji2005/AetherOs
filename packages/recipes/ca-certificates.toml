@@ -1,0 +1,11 @@
+name = "ca-certificates"
+version = "2026.12"
+release = 1
+summary = "Mozilla CA bundle"
+license = "MPL-2.0"
+build = "script"
+makedepends = ["python"]
+local = ["packages/files/ca-bundle.crt"]
+
+[script]
+install = "install -Dm644 $L/packages/files/ca-bundle.crt $D/etc/ssl/certs/ca-certificates.crt; ln -s certs/ca-certificates.crt $D/etc/ssl/cert.pem"

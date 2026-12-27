@@ -1,0 +1,21 @@
+name = "gobject-introspection"
+version = "1.86.0"
+release = 1
+summary = "Introspection for GObject libraries"
+license = "GPL-2.0-or-later AND LGPL-2.0-or-later"
+url = "https://wiki.gnome.org/GObjectIntrospection"
+build = "meson"
+configure = [
+  "-Dtests=false",
+  "-Dcairo=disabled",
+  "-Ddoctool=disabled",
+  "-Dgtk_doc=false",
+]
+makedepends = ["meson", "pkgconf", "glib-bootstrap", "flex", "bison", "python-setuptools"]
+
+[split]
+"gir-base" = ["usr/lib/girepository-1\\.0/.*"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/g/gobject-introspection/gobject-introspection_1.86.0.orig.tar.xz"
+sha256 = "920d1a3fcedeadc32acff95c2e203b319039dd4b4a08dd1a2dfd283d19c0b9ae"

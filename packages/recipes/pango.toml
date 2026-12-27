@@ -1,0 +1,17 @@
+name = "pango"
+version = "1.57.0"
+release = 1
+summary = "Text layout"
+license = "LGPL-2.1-or-later"
+build = "meson"
+configure = [
+  "-Ddocumentation=false",
+  "-Dbuild-testsuite=false",
+  "-Dbuild-examples=false",
+  "-Dintrospection=enabled",
+]
+makedepends = ["meson", "pkgconf", "cairo", "harfbuzz", "fribidi", "libxrender", "libx11"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/p/pango1.0/pango1.0_1.57.0.orig.tar.xz"
+sha256 = "890640c841dae77d3ae3d8fe8953784b930fa241b17423e6120c7bfdf8b891e7"

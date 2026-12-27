@@ -1,0 +1,30 @@
+name = "bluez"
+version = "5.85"
+release = 1
+summary = "Bluetooth stack"
+license = "GPL-2.0-or-later"
+url = "http://www.bluez.org"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--disable-manpages",
+  "--enable-library",
+  "--disable-cups",
+  "--disable-obex",
+  "--disable-mesh",
+  "--disable-midi",
+  "--enable-deprecated",
+  "--with-dbusconfdir=/usr/share",
+  "--with-udevdir=/usr/lib/udev",
+  "--with-systemdsystemunitdir=/usr/lib/systemd/system",
+  "--with-systemduserunitdir=/usr/lib/systemd/user",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "glib", "dbus", "systemd", "readline"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/b/bluez/bluez_5.85.orig.tar.gz"
+sha256 = "7516f167f6aaabff9a48eac1515638fd349ecb884d254b558481b02520e7abe8"
+
+[script]
+prepare = "cd $S; [ -f configure ] || NOCONFIGURE=1 autoreconf -fi"
+post = "install -Dm644 $S/src/main.conf $D/etc/bluetooth/main.conf"

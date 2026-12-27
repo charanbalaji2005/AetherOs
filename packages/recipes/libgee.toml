@@ -1,0 +1,18 @@
+name = "libgee"
+version = "0.20.8"
+release = 1
+summary = "Collections for Vala"
+license = "LGPL-2.1-or-later"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--enable-introspection",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "vala", "glib"]
+
+[env]
+CFLAGS = "-O2 -std=gnu17 -Wno-incompatible-pointer-types"
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libg/libgee-0.8/libgee-0.8_0.20.8.orig.tar.xz"
+sha256 = "189815ac143d89867193b0c52b7dc31f3aa108a15f04d6b5dca2b6adfad0b0ee"

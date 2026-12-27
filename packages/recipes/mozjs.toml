@@ -1,0 +1,24 @@
+name = "mozjs"
+version = "140.8.0"
+release = 1
+summary = "JavaScript engine for GNOME Shell"
+license = "MPL-2.0"
+build = "script"
+makedepends = ["icu", "zlib", "readline", "python", "pkgconf", "perl", "m4", "coreutils", "which-stub"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/m/mozjs140/mozjs140_140.8.0.orig.tar.xz"
+sha256 = "15b5f6628fdb18bc6fe0b7ffdde9eafbd5d6aad13302ee413638f0b0b0a7a39c"
+
+[script]
+prepare = '''
+# Newer Rust lists several x86_64 GNU targets and the lookup finds that ambiguous.
+sed -i 's/^        if len(candidates) == 1:/        exact = [c for c in candidates if c.rust_target == "x86_64-unknown-linux-gnu"]\n        if exact:\n            return exact[0].rust_target\n&/' $S/build/moz.configure/rust.configure
+# Python 3.14 removed ast.Str.
+sed -i 's/ast\.Str(s=/ast.Constant(value=/; s/ast\.Str\b/ast.Constant/g; s/yield v\.s$/yield v.value/; s/yield value\.s$/yield value.value/; s/slice\.value\.s$/slice.value.value/' $S/python/mozbuild/mozbuild/frontend/reader.py $S/python/mozbuild/mozbuild/vendor/rewrite_mozbuild.py
+'''
+configure = "mkdir -p $S/obj && cd $S/obj && unset CFLAGS CXXFLAGS LDFLAGS RUSTFLAGS && export SHELL=/bin/bash CC=gcc CXX=g++ LLVM_OBJDUMP=/usr/bin/objdump MACH_BUILD_PYTHON_NATIVE_PACKAGE_SOURCE=none MOZBUILD_STATE_PATH=$W/moz && bash ../js/src/configure --prefix=/usr --libdir=/usr/lib --disable-debug --disable-debug-symbols --disable-jemalloc --enable-readline --enable-shared-js --enable-release --enable-optimize=-O2 --with-intl-api --with-system-icu --with-system-zlib --disable-tests --disable-bootstrap --disable-lto --host=x86_64-unknown-linux-gnu --target=x86_64-unknown-linux-gnu"
+build = "unset CFLAGS CXXFLAGS LDFLAGS RUSTFLAGS; export SHELL=/bin/bash MOZBUILD_STATE_PATH=$W/moz; make -C $S/obj -j$J"
+install = '''
+make -C $S/obj DESTDIR=$D install; rm -f $D/usr/lib/libjs_static.ajs $D/usr/bin/js140*; sed -i "/@NSPR_CFLAGS@/d" $D/usr/bin/js140-config 2>/dev/null || true
+'''

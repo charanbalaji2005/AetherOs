@@ -1,0 +1,27 @@
+name = "gdm"
+version = "50.0"
+release = 1
+summary = "Login screen"
+license = "GPL-2.0-or-later"
+url = "https://wiki.gnome.org/Projects/GDM/"
+build = "meson"
+configure = [
+  "-Dgdm-xsession=false",
+  "-Dx11-support=false",
+  "-Dplymouth=enabled",
+  "-Dselinux=disabled",
+  "-Dlibaudit=disabled",
+  "-Ddefault-pam-config=lfs",
+  "-Dpam-mod-dir=/usr/lib/security",
+  "-Dinitial-vt=1",
+  "-Drun-dir=/run/gdm",
+  "-Dpid-file=/run/gdm/gdm.pid",
+  "-Ddefault-path=/usr/bin",
+  "-Dsystemdsystemunitdir=/usr/lib/systemd/system",
+]
+makedepends = ["meson", "pkgconf", "accountsservice", "pam", "systemd", "gtk4", "libcanberra", "plymouth", "json-glib", "libgudev", "dconf", "polkit", "keyutils"]
+depends = ["gnome-session", "dconf"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/g/gdm3/gdm3_50.0.orig.tar.xz"
+sha256 = "646f53d68f2d2d147146ffaeb85047ded8b813dcb1c104d8f0ec36ca609eb5bf"

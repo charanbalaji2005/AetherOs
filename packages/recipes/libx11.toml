@@ -1,0 +1,15 @@
+name = "libx11"
+version = "1.8.13"
+release = 1
+summary = "X11 client library"
+license = "MIT-open-group"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--disable-specs",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "libxcb", "xtrans"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libx/libx11/libx11_1.8.13.orig.tar.gz"
+sha256 = "acf0e7cd7541110e6330ecb539441a2d53061f386ec7be6906dfde0de2598470"

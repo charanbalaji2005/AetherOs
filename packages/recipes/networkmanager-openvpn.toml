@@ -1,0 +1,17 @@
+name = "networkmanager-openvpn"
+version = "1.12.5"
+release = 1
+summary = "OpenVPN in GNOME Settings"
+license = "GPL-2.0-or-later"
+build = "autotools"
+configure = [
+  "--without-libnm-glib",
+  "--with-gtk4",
+  "--disable-static",
+]
+makedepends = ["pkgconf", "gettext", "networkmanager", "libnma", "libsecret", "gtk4", "gtk3", "libadwaita"]
+depends = ["openvpn"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/n/network-manager-openvpn/network-manager-openvpn_1.12.5.orig.tar.xz"
+sha256 = "ce32e38b0500eddf2fc8072ca17679817fc2d35eb91f6ff7b9904209c14b5afd"

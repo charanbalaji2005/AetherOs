@@ -1,0 +1,7 @@
+# System-wide environment for login shells. Local changes go in /etc/profile.d/.
+export PATH=/usr/local/bin:/usr/bin
+[ -d "$HOME/.local/bin" ] && PATH="$HOME/.local/bin:$PATH"
+[ -r /etc/locale.conf ] && . /etc/locale.conf && export LANG
+export EDITOR=${EDITOR:-nano} PAGER=${PAGER:-less} LESS=${LESS:--R}
+for f in /etc/profile.d/*.sh; do [ -r "$f" ] && . "$f"; done; unset f
+[ -n "${BASH_VERSION:-}" ] && [ -r /etc/bash.bashrc ] && . /etc/bash.bashrc

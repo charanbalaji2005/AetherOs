@@ -1,0 +1,23 @@
+name = "grub"
+version = "2.14"
+release = 1
+summary = "Boot loader"
+license = "GPL-3.0-or-later"
+url = "https://www.gnu.org/software/grub/"
+build = "script"
+makedepends = ["freetype", "bison", "flex", "python", "device-mapper", "xz", "gettext"]
+depends = ["efibootmgr", "dosfstools"]
+nostrip = true
+nosplit = true
+unset = ["CFLAGS", "CXXFLAGS", "LDFLAGS"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/g/grub2/grub2_2.14.orig.tar.xz"
+sha256 = "bc8d3c73535b8838d8c8e2654d73edc4e6ae8c8acdb45d5df5dc9a1547446d43"
+
+[script]
+build = '''
+cd $S; [ -f grub-core/extra_deps.lst ] || echo depends bli part_gpt > grub-core/extra_deps.lst
+for p in efi pc; do mkdir b-$p; (cd b-$p; [ $p = efi ] || export ax_cv_check_ldflags___Wl___image_base_0x400000=no; ../configure --prefix=/usr --libdir=/usr/lib --sbindir=/usr/bin --sysconfdir=/etc --disable-efiemu --disable-werror --enable-grub-mkfont --with-platform=$p --target=$([ $p = pc ] && echo i386 || echo x86_64); cp ../grub-core/extra_deps.lst grub-core/; make -j$J); done
+'''
+install = "for p in pc efi; do make -C $S/b-$p DESTDIR=$D install; done; rm -rf $D/etc/bash_completion.d $D/etc/grub.d/10_linux $D/etc/grub.d/20_linux_xen $D/etc/grub.d/30_os-prober; strip $D/usr/bin/grub-* 2>/dev/null || true"

@@ -1,0 +1,17 @@
+name = "cryptsetup"
+version = "2.8.4"
+release = 1
+summary = "LUKS disk encryption"
+license = "GPL-2.0-or-later WITH cryptsetup-OpenSSL-exception"
+url = "https://gitlab.com/cryptsetup/cryptsetup"
+build = "script"
+makedepends = ["device-mapper", "json-c", "popt", "openssl", "util-linux", "automake", "libtool", "autoconf", "gettext"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/c/cryptsetup/cryptsetup_2.8.4.orig.tar.gz"
+sha256 = "d1c18663eb565a0c5511110b8559db71e4fa4c482740273d39fd0a9dff7fbd29"
+
+[script]
+configure = "cd $S; [ -f configure ] || { git() { :; }; ./autogen.sh || autoreconf -fi; }; ./configure --prefix=/usr --libdir=/usr/lib --sbindir=/usr/bin --sysconfdir=/etc --disable-ssh-token --disable-asciidoc --disable-static --with-crypto_backend=openssl --with-tmpfilesdir=/usr/lib/tmpfiles.d"
+build = "make -C $S -j$J"
+install = "make -C $S DESTDIR=$D install"

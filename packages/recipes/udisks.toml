@@ -1,0 +1,26 @@
+name = "udisks"
+version = "2.10.91"
+release = 1
+summary = "Disk management service"
+license = "GPL-2.0-or-later"
+url = "https://www.freedesktop.org/wiki/Software/udisks"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--disable-man",
+  "--disable-gtk-doc",
+  "--disable-smart",
+  "--enable-btrfs=no",
+  "--with-systemdsystemunitdir=/usr/lib/systemd/system",
+  "--with-udevdir=/usr/lib/udev",
+  "--with-tmpfilesdir=/usr/lib/tmpfiles.d",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "libblockdev", "libgudev", "polkit", "libatasmart", "systemd", "acl", "gobject-introspection", "autotools-gtkdoc-stub"]
+depends = ["dosfstools", "btrfs-progs", "e2fsprogs"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/u/udisks2/udisks2_2.10.91.orig.tar.bz2"
+sha256 = "2247ef8860a2846339240387ac1da5a7ed3432410d607fd9254a7dbe00335b1b"
+
+[script]
+prepare = "cd $S; [ -f configure ] || NOCONFIGURE=1 autoreconf -fi"

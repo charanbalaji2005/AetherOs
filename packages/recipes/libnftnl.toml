@@ -1,0 +1,14 @@
+name = "libnftnl"
+version = "1.3.1"
+release = 1
+summary = "nftables netlink library"
+license = "GPL-2.0-or-later"
+build = "autotools"
+configure = [
+  "--disable-static",
+]
+makedepends = ["libmnl", "pkgconf"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libn/libnftnl/libnftnl_1.3.1.orig.tar.xz"
+sha256 = "607da28dba66fbdeccf8ef1395dded9077e8d19f2995f9a4d45a9c2f0bcffba8"

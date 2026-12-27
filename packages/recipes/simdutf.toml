@@ -1,0 +1,18 @@
+name = "simdutf"
+version = "7.3.6"
+release = 1
+summary = "Unicode transcoding"
+license = "Apache-2.0 OR MIT"
+url = "https://github.com/simdutf/simdutf"
+build = "cmake"
+configure = [
+  "-DSIMDUTF_TESTS=OFF",
+  "-DSIMDUTF_TOOLS=OFF",
+  "-DSIMDUTF_BENCHMARKS=OFF",
+]
+makedepends = ["cmake", "pkgconf"]
+
+[[source]]
+url = "https://codeload.github.com/simdutf/simdutf/tar.gz/refs/tags/v7.3.6"
+sha256 = "c08f3dce1cbb7a8bead9eb53bcbda778e8a1c69b7d3a0690682f1b09fbb85c31"
+file = "simdutf-7.3.6.tar.gz"

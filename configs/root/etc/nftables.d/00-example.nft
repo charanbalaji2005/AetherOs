@@ -1,0 +1,2 @@
+# Example: allow SSH
+# tcp dport 22 accept

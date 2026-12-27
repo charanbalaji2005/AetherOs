@@ -1,0 +1,18 @@
+name = "procps"
+version = "4.0.4"
+release = 1
+summary = "Process monitoring"
+license = "GPL-2.0-or-later"
+url = "https://gitlab.com/procps-ng/procps"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--disable-kill",
+  "--with-systemd=no",
+  "--disable-pidwait",
+]
+makedepends = ["ncurses", "pkgconf"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/p/procps/procps_4.0.4.orig.tar.xz"
+sha256 = "22870d6feb2478adb617ce4f09a787addaf2d260c5a8aa7b17d889a962c5e42e"

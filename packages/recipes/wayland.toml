@@ -1,0 +1,16 @@
+name = "wayland"
+version = "1.24.0"
+release = 1
+summary = "Display protocol"
+license = "MIT"
+build = "meson"
+configure = [
+  "-Ddocumentation=false",
+  "-Dtests=false",
+  "-Ddtd_validation=false",
+]
+makedepends = ["meson", "pkgconf", "libffi", "expat"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/w/wayland/wayland_1.24.0.orig.tar.gz"
+sha256 = "c6d416e207d4d80d2577c316ce1554062b37f6e8776f81f25fb4f5a3515590f7"

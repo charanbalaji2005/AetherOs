@@ -1,0 +1,19 @@
+name = "efibootmgr"
+version = "18"
+release = 1
+summary = "EFI boot manager tool"
+license = "GPL-2.0-or-later"
+url = "https://github.com/rhboot/efibootmgr"
+build = "script"
+makedepends = ["efivar", "popt"]
+unset = ["LDFLAGS"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/e/efibootmgr/efibootmgr_18.orig.tar.bz2"
+sha256 = "2b195f912aa353f0d11f21f207684c91460fbc37f9a4f2673e63e5e32d108b10"
+
+[script]
+build = '''
+make -C $S EFIDIR=AetherOS EFI_LOADER=grubx64.efi sbindir=/usr/bin CFLAGS="-O2 -Wno-error"
+'''
+install = "make -C $S DESTDIR=$D EFIDIR=AetherOS EFI_LOADER=grubx64.efi sbindir=/usr/bin install"

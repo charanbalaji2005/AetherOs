@@ -1,0 +1,14 @@
+name = "switcheroo-control"
+version = "3.0"
+release = 1
+summary = "Run programs on the faster graphics card of a laptop"
+license = "GPL-3.0-or-later"
+build = "meson"
+configure = [
+  "-Dgtk_doc=false",
+]
+makedepends = ["meson", "pkgconf", "glib", "libgudev", "systemd", "python"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/s/switcheroo-control/switcheroo-control_3.0.orig.tar.gz"
+sha256 = "f58ab3d265c6ed3abeea6113d850fbc6ffb07216d20a2f342e2a91675b01ac05"

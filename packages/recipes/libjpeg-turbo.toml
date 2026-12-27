@@ -1,0 +1,17 @@
+name = "libjpeg-turbo"
+version = "2.1.5"
+release = 1
+summary = "JPEG library"
+license = "IJG"
+url = "https://www.libjpeg-turbo.org/"
+build = "cmake"
+configure = [
+  "-DENABLE_STATIC=OFF",
+  "-DWITH_JPEG8=ON",
+  "-DWITH_SIMD=OFF",
+]
+makedepends = ["cmake", "pkgconf"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libj/libjpeg-turbo/libjpeg-turbo_2.1.5.orig.tar.gz"
+sha256 = "254f3642b04e309fee775123133c6464181addc150499561020312ec61c1bf7c"

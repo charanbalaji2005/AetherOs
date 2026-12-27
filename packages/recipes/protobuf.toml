@@ -1,0 +1,16 @@
+name = "protobuf"
+version = "3.21.12"
+release = 1
+summary = "Protocol buffers"
+license = "BSD-3-Clause"
+url = "https://github.com/google/protobuf/"
+build = "cmake"
+configure = [
+  "-Dprotobuf_BUILD_TESTS=OFF",
+  "-DCMAKE_CXX_STANDARD=17",
+]
+makedepends = ["cmake", "pkgconf", "zlib"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/p/protobuf/protobuf_3.21.12.orig.tar.gz"
+sha256 = "930c2c3b5ecc6c9c12615cf5ad93f1cd6e12d0aba862b572e076259970ac3a53"

@@ -1,0 +1,18 @@
+name = "libxrandr"
+version = "1.5.4"
+release = 1
+summary = "X11 xrandr library"
+license = "MIT"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--disable-specs",
+  "--disable-docs",
+  "--without-xmlto",
+  "--without-fop",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "xorgproto", "libx11", "libxext", "libxrender"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libx/libxrandr/libxrandr_1.5.4.orig.tar.gz"
+sha256 = "c72c94dc3373512ceb67f578952c5d10915b38cc9ebb0fd176a49857b8048e22"

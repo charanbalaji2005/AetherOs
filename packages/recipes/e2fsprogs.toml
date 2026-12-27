@@ -1,0 +1,23 @@
+name = "e2fsprogs"
+version = "1.47.2"
+release = 1
+summary = "ext4 tools"
+license = "GPL-2.0-or-later"
+url = "http://e2fsprogs.sourceforge.net"
+build = "autotools"
+configure = [
+  "--enable-elf-shlibs",
+  "--disable-libblkid",
+  "--disable-libuuid",
+  "--disable-uuidd",
+  "--disable-fsck",
+  "--disable-nls",
+]
+makedepends = ["util-linux"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/e/e2fsprogs/e2fsprogs_1.47.2.orig.tar.gz"
+sha256 = "6dcd67ff9d8b13274ba3f088e4318be4f5b71412cd863524423fc49d39a6371f"
+
+[script]
+post = "cd $S && make DESTDIR=$D install-libs; rm -f $D/usr/lib/lib{com_err,e2p,ext2fs,ss}.a"

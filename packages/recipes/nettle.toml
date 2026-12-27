@@ -1,0 +1,19 @@
+name = "nettle"
+version = "3.10.2"
+release = 1
+summary = "Low level cryptography"
+license = "LGPL-3.0-or-later"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--disable-documentation",
+  "--enable-fat",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "gmp", "m4"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/n/nettle/nettle_3.10.2.orig.tar.gz"
+sha256 = "fe9ff51cb1f2abb5e65a6b8c10a92da0ab5ab6eaf26e7fc2b675c45f1fb519b5"
+
+[script]
+post = "rm -f $D/usr/lib/*.a"

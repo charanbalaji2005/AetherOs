@@ -1,0 +1,15 @@
+name = "xcb-util-renderutil"
+version = "0.3.10"
+release = 1
+summary = "XCB helper library"
+license = "MIT"
+url = "https://xcb.freedesktop.org"
+build = "autotools"
+configure = [
+  "--disable-static",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "libxcb", "m4", "xcb-util"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/universe/x/xcb-util-renderutil/xcb-util-renderutil_0.3.10.orig.tar.xz"
+sha256 = "3e15d4f0e22d8ddbfbb9f5d77db43eacd7a304029bf25a6166cc63caa96d04ba"

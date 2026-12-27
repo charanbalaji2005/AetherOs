@@ -1,0 +1,27 @@
+name = "perl"
+version = "5.40.1"
+release = 1
+summary = "Perl interpreter"
+license = "Artistic-1.0-Perl OR GPL-1.0-or-later"
+url = "https://dev.perl.org/perl5/"
+build = "script"
+makedepends = ["gcc", "zlib", "bzip2"]
+nosplit = true
+
+[env]
+CFLAGS = "-O2 -pipe -march=x86-64-v2"
+CXXFLAGS = "-O2 -pipe -march=x86-64-v2"
+LDFLAGS = ""
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/p/perl/perl_5.40.1.orig.tar.xz"
+sha256 = "dfa20c2eef2b4af133525610bbb65dd13777ecf998c9c5b1ccf0d308e732ee3f"
+
+[script]
+configure = '''
+cd $S && sh Configure -des -Dprefix=/usr -Dvendorprefix=/usr -Dprivlib=/usr/lib/perl5/core_perl -Darchlib=/usr/lib/perl5/core_perl -Dsitelib=/usr/lib/perl5/site_perl -Dsitearch=/usr/lib/perl5/site_perl -Dvendorlib=/usr/lib/perl5/vendor_perl -Dvendorarch=/usr/lib/perl5/vendor_perl -Dman1dir=none -Dman3dir=none -Duseshrplib -Dusethreads -Doptimize="$CFLAGS"
+'''
+build = "make -C $S -j$J"
+install = '''
+make -C $S DESTDIR=$D install; find $D/usr/lib/perl5 -name "*.pod" -delete
+'''

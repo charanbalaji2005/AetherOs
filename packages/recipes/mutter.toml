@@ -1,0 +1,25 @@
+name = "mutter"
+version = "50.1"
+release = 1
+summary = "GNOME compositor and window manager"
+license = "GPL-2.0-or-later"
+url = "https://mutter.gnome.org/"
+build = "meson"
+configure = [
+  "-Dtests=disabled",
+  "-Ddocs=false",
+  "-Dprofiler=false",
+  "-Dinstalled_tests=false",
+  "-Dbash_completion=false",
+  "-Dxwayland=true",
+  "-Dremote_desktop=true",
+  "-Dudev_dir=/usr/lib/udev",
+  "-Dcatch=false",
+]
+makedepends = ["meson", "pkgconf", "gnome-desktop", "gnome-settings-daemon", "gsettings-desktop-schemas", "libinput", "libei", "libdisplay-info", "pipewire", "mesa", "libepoxy", "graphene", "lcms2", "colord", "startup-notification", "libcanberra", "xwayland", "libxkbcommon", "libxkbfile", "libxrandr", "libxinerama", "libxcursor", "libxcomposite", "libxdamage", "libsm", "xcb-util", "python-docutils", "python-gobject", "glycin", "gtk4", "fribidi", "pango", "json-glib", "libwacom", "at-spi2-core", "dbus", "wayland-protocols", "python-jinja2", "libgudev", "systemd", "harfbuzz", "libadwaita"]
+depends = ["xwayland", "gnome-settings-daemon"]
+keep_dev = false
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/m/mutter/mutter_50.1.orig.tar.xz"
+sha256 = "9344502ce473f788795f26b45f8b8ff53c0a36b867470d705a11a3ee0911021e"

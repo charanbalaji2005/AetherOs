@@ -1,0 +1,11 @@
+name = "iso-codes"
+version = "4.20.1"
+release = 1
+summary = "Country and language names"
+license = "LGPL-2.1-or-later"
+build = "meson"
+makedepends = ["meson", "pkgconf", "python", "gettext"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/i/iso-codes/iso-codes_4.20.1.orig.tar.xz"
+sha256 = "5d551f3ddb32548c4321e9011720fd97751af0107592f79ebffc939bd32f2268"

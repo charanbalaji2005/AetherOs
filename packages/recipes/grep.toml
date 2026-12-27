@@ -1,0 +1,11 @@
+name = "grep"
+version = "3.12"
+release = 1
+summary = "Pattern search"
+license = "GPL-3.0-or-later"
+build = "autotools"
+makedepends = ["gcc"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/g/grep/grep_3.12.orig.tar.xz"
+sha256 = "2649b27c0e90e632eadcd757be06c6e9a4f48d941de51e7c0f83ff76408a07b9"

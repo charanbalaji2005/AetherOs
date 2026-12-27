@@ -1,0 +1,20 @@
+name = "efivar"
+version = "39"
+release = 1
+summary = "EFI variable tools"
+license = "LGPL-2.1-or-later"
+build = "script"
+makedepends = ["pkgconf"]
+unset = ["LDFLAGS", "CFLAGS"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/e/efivar/efivar_39.orig.tar.gz"
+sha256 = "c9edd15f2eeeea63232f3e669a48e992c7be9aff57ee22672ac31f5eca1609a6"
+
+[script]
+build = '''
+cd $S; sed -i "/^SUBDIRS/s/docs//" Makefile; make -j1 LIBDIR=/usr/lib ERRORS= COPTIONS="-Wno-error" CFLAGS="-O2 -std=gnu17 -Wno-error"
+'''
+install = '''
+cd $S; make LIBDIR=/usr/lib BINDIR=/usr/bin DESTDIR=$D ERRORS= CFLAGS="-O2 -std=gnu17 -Wno-error" install
+'''

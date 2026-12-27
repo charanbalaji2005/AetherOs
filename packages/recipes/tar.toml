@@ -1,0 +1,19 @@
+name = "tar"
+version = "1.35"
+release = 1
+summary = "Archiver"
+license = "GPL-3.0-or-later"
+build = "autotools"
+makedepends = ["acl"]
+
+[env]
+FORCE_UNSAFE_CONFIGURE = "1"
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/t/tar/tar_1.35+dfsg.orig.tar.xz"
+sha256 = "9ae57e981c1e73c0eebc2b26c9b0c4497fe310ef1d516ea430efb5470b71f7a8"
+
+[script]
+prepare = '''
+cd $S; [ -f doc/Makefile.in ] || { sed -i "s@ doc/Makefile@@g" configure; sed -i -E "/^SUBDIRS|^DIST_SUBDIRS/s/ doc( |$)/ /" Makefile.in; }; true
+'''

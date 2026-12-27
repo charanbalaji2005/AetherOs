@@ -1,0 +1,6 @@
+auth sufficient pam_rootok.so
+auth required pam_wheel.so use_uid
+auth include system-auth
+account include system-account
+password include system-password
+session include system-session

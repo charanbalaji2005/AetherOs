@@ -1,0 +1,13 @@
+name = "autotools-gtkdoc-stub"
+version = "1"
+release = 1
+summary = "Empty gtk-doc macros so releases can run autoreconf without gtk-doc"
+license = "0BSD"
+build = "script"
+makedepends = ["automake", "libtool"]
+internal = true
+
+[script]
+install = '''
+mkdir -p $D/usr/share/aclocal; printf 'AC_DEFUN([GTK_DOC_CHECK],[AM_CONDITIONAL([ENABLE_GTK_DOC],[false]) AM_CONDITIONAL([GTK_DOC_USE_LIBTOOL],[false]) AM_CONDITIONAL([GTK_DOC_BUILD_HTML],[false]) AM_CONDITIONAL([GTK_DOC_BUILD_PDF],[false]) AM_CONDITIONAL([GTK_DOC_USE_REBASE],[false]) AM_CONDITIONAL([HAVE_GTK_DOC],[false])])\n' > $D/usr/share/aclocal/gtk-doc.m4
+'''

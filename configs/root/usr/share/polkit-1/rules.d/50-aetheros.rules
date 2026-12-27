@@ -1,0 +1,3 @@
+// Members of wheel authenticate as themselves for administrator actions.
+// No action is granted without a password here.
+polkit.addAdminRule(function(action, subject) { return ["unix-group:wheel"]; });

@@ -1,0 +1,14 @@
+name = "diffutils"
+version = "3.12"
+release = 1
+summary = "File comparison"
+license = "GPL-3.0-or-later"
+build = "autotools"
+makedepends = ["gcc"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/d/diffutils/diffutils_3.12.orig.tar.xz"
+sha256 = "7c8b7f9fc8609141fdea9cece85249d308624391ff61dedaf528fcb337727dfd"
+
+[script]
+prepare = ""

@@ -1,0 +1,27 @@
+name = "sbsigntools"
+version = "0.9.4"
+release = 1
+summary = "Sign start-up files for Secure Boot"
+license = "GPL-3.0-or-later"
+build = "script"
+makedepends = ["gnu-efi", "binutils", "openssl", "util-linux", "automake", "pkgconf"]
+depends = ["openssl"]
+patches = ["sbsigntools-sbsign_check_write_return.patch", "sbsigntools-sbkeysync-Don-t-ignore-errors-from-insert_new_keys.patch", "sbsigntools-ubuntu-clear-image-before-use.patch", "sbsigntools-OpenSSL3.patch", "sbsigntools-zero-checksum-unsigned.patch"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/s/sbsigntool/sbsigntool_0.9.4.orig.tar.xz"
+sha256 = "016d7db322492b09f2f8a3bc02aa2b643db3ca0f31f9efa630c3e8ddef9484e8"
+
+[[source]]
+url = "https://codeload.github.com/Foxboron/sbctl/tar.gz/refs/tags/0.18"
+sha256 = "7aa2af7b50d42abe39eb4875069ae5cd3fb8406d067d7a58b029c8270bacd14d"
+file = "sbctl-0.18.tar.gz"
+into = "sbctl"
+
+[script]
+build = '''
+cd $S; ls lib/ccan >/dev/null; [ -f configure ] || NOCONFIGURE=1 autoreconf -fi; sed -i "s/-Werror//" src/Makefile.am src/Makefile.in 2>/dev/null || true; CFLAGS="$CFLAGS -std=gnu17" ./configure --prefix=/usr --bindir=/usr/bin --sbindir=/usr/bin; make -C lib/ccan -j$J || true; make -C src -j$J
+'''
+install = '''
+make -C $S/src DESTDIR=$D install; M=$D/usr/share/aether/secureboot/microsoft; mkdir -p $M/db $M/KEK; ls -R $S/sbctl/certs/microsoft; for t in db KEK; do find $S/sbctl/certs/microsoft/$t -type f -name "*.der" | while read -r f; do n=$(basename "$f" .der); cp "$f" "$M/$t/${n// /-}.der"; openssl x509 -inform DER -in "$f" -noout -subject; done; done; chmod 644 $M/*/*; test $(ls $M/db | wc -l) -ge 2 && test $(ls $M/KEK | wc -l) -ge 1
+'''

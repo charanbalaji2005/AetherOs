@@ -1,0 +1,24 @@
+name = "libsoup"
+version = "3.6.6"
+release = 1
+summary = "HTTP library"
+license = "LGPL-2.1-or-later"
+build = "meson"
+configure = [
+  "-Dtls_check=false",
+  "-Dtests=false",
+  "-Ddocs=disabled",
+  "-Dsysprof=disabled",
+  "-Dgssapi=disabled",
+  "-Dautobahn=disabled",
+  "-Dintrospection=enabled",
+  "-Dvapi=enabled",
+  "-Dntlm=disabled",
+  "-Dbrotli=disabled",
+]
+makedepends = ["meson", "pkgconf", "glib", "vala", "sqlite", "nghttp2", "libpsl"]
+depends = ["glib-networking"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libs/libsoup3/libsoup3_3.6.6.orig.tar.xz"
+sha256 = "51ed0ae06f9d5a40f401ff459e2e5f652f9a510b7730e1359ee66d14d4872740"

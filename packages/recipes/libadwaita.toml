@@ -1,0 +1,20 @@
+name = "libadwaita"
+version = "1.9.0"
+release = 1
+summary = "GNOME application widgets"
+license = "LGPL-2.1-or-later"
+url = "https://gnome.pages.gitlab.gnome.org/libadwaita/"
+build = "meson"
+configure = [
+  "-Dtests=false",
+  "-Dexamples=false",
+  "-Ddocumentation=false",
+  "-Dvapi=true",
+  "-Dintrospection=enabled",
+]
+makedepends = ["meson", "pkgconf", "gtk4", "appstream", "vala", "sassc"]
+depends = ["adwaita-fonts"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/liba/libadwaita-1/libadwaita-1_1.9.0.orig.tar.xz"
+sha256 = "817837bf06363db5bbfce66085136eff1436af6625dfabff3ca08b87bfca1b6b"

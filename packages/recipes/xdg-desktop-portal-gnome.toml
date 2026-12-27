@@ -1,0 +1,13 @@
+name = "xdg-desktop-portal-gnome"
+version = "50.0"
+release = 1
+summary = "GNOME portal backend"
+license = "LGPL-2.1-or-later"
+url = "https://gitlab.gnome.org/GNOME/xdg-desktop-portal-gnome"
+build = "meson"
+makedepends = ["meson", "pkgconf", "xdg-desktop-portal", "libadwaita", "gnome-desktop", "gsettings-desktop-schemas"]
+depends = ["xdg-desktop-portal-gtk"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/x/xdg-desktop-portal-gnome/xdg-desktop-portal-gnome_50.0.orig.tar.xz"
+sha256 = "ceeef2fb68b34b3f66a3def0a332a22a70af272641fb6c50065b7a2fde3d5759"

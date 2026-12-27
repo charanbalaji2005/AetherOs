@@ -1,9 +1,0 @@
-/* PolicyKit rule for AetherOS Driver & Hardware Manager Core */
-polkit.addRule(function(action, subject) {
-    if (action.id == "org.freedesktop.policykit.exec" &&
-        (action.lookup("program") == "/usr/local/bin/aether-driver-core" ||
-         action.lookup("program") == "/usr/bin/mokutil") &&
-        subject.isInGroup("wheel")) {
-        return polkit.Result.YES;
-    }
-});

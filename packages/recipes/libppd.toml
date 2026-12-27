@@ -1,0 +1,20 @@
+name = "libppd"
+version = "2.1.1"
+release = 1
+summary = "Classic printer descriptions"
+license = "Apache-2.0"
+url = "http://www.openprinting.org/"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--disable-mutool",
+  "--disable-testppdfile",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "cups", "libcupsfilters", "ghostscript", "poppler", "zlib"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libp/libppd/libppd_2.1.1.orig.tar.xz"
+sha256 = "3fa341cc03964046d2bf6b161d80c1b4b2e20609f38d860bcaa11cb70c1285e4"
+
+[script]
+prepare = "cd $S; [ -f configure ] || NOCONFIGURE=1 autoreconf -fi"

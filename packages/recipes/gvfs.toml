@@ -1,0 +1,36 @@
+name = "gvfs"
+version = "1.60.0"
+release = 1
+summary = "Virtual filesystems"
+license = "LGPL-2.1-or-later"
+build = "meson"
+configure = [
+  "-Dafc=false",
+  "-Dafp=false",
+  "-Darchive=false",
+  "-Dcdda=false",
+  "-Dgphoto2=false",
+  "-Dgoogle=false",
+  "-Dnfs=false",
+  "-Dsmb=false",
+  "-Dmtp=false",
+  "-Dgcr=false",
+  "-Dgoa=false",
+  "-Donedrive=false",
+  "-Dbluray=false",
+  "-Dkeyring=true",
+  "-Dudisks2=true",
+  "-Dfuse=true",
+  "-Dman=false",
+  "-Dadmin=false",
+  "-Ddnssd=false",
+  "-Dhttp=true",
+  "-Dlogind=true",
+  "-Dburn=false",
+  "-Dwsdd=false",
+]
+makedepends = ["meson", "pkgconf", "libsoup", "udisks", "libsecret", "fuse3", "libgudev", "systemd", "gsettings-desktop-schemas", "polkit", "libxml2"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/g/gvfs/gvfs_1.60.0.orig.tar.xz"
+sha256 = "648273f069e92c7e3c013b92148e82c901f08044e2b3b14c6cfbd52269f6b646"

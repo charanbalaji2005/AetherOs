@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN" "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>The AetherOS Project</vendor>
+  <icon_name>aetheros</icon_name>
+  <action id="org.aetheros.engine.set-profile"><description>Change the performance profile</description><message>Authentication is required to change the performance profile</message>
+    <defaults><allow_any>no</allow_any><allow_inactive>no</allow_inactive><allow_active>yes</allow_active></defaults></action>
+  <action id="org.aetheros.engine.configure"><description>Change AetherOS system settings</description><message>Authentication is required to change system settings</message>
+    <defaults><allow_any>no</allow_any><allow_inactive>no</allow_inactive><allow_active>auth_admin_keep</allow_active></defaults></action>
+  <action id="org.aetheros.packages.refresh"><description>Check for updates</description><message>Authentication is required to check for updates</message>
+    <defaults><allow_any>no</allow_any><allow_inactive>no</allow_inactive><allow_active>yes</allow_active></defaults></action>
+  <action id="org.aetheros.packages.upgrade"><description>Install system updates</description><message>Authentication is required to install updates</message>
+    <defaults><allow_any>no</allow_any><allow_inactive>no</allow_inactive><allow_active>auth_admin_keep</allow_active></defaults></action>
+  <action id="org.aetheros.packages.install"><description>Install software</description><message>Authentication is required to install software</message>
+    <defaults><allow_any>no</allow_any><allow_inactive>no</allow_inactive><allow_active>auth_admin_keep</allow_active></defaults></action>
+  <action id="org.aetheros.packages.remove"><description>Remove software</description><message>Authentication is required to remove software</message>
+    <defaults><allow_any>no</allow_any><allow_inactive>no</allow_inactive><allow_active>auth_admin_keep</allow_active></defaults></action>
+  <action id="org.aetheros.snapshots.create"><description>Save a system snapshot</description><message>Authentication is required to save a snapshot</message>
+    <defaults><allow_any>no</allow_any><allow_inactive>no</allow_inactive><allow_active>auth_admin_keep</allow_active></defaults></action>
+  <action id="org.aetheros.snapshots.manage"><description>Go back to or delete a system snapshot</description><message>Authentication is required to manage snapshots</message>
+    <defaults><allow_any>no</allow_any><allow_inactive>no</allow_inactive><allow_active>auth_admin</allow_active></defaults></action>
+</policyconfig>

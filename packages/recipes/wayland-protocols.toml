@@ -1,0 +1,14 @@
+name = "wayland-protocols"
+version = "1.47"
+release = 1
+summary = "Wayland protocol definitions"
+license = "MIT"
+build = "meson"
+configure = [
+  "-Dtests=false",
+]
+makedepends = ["meson", "pkgconf", "wayland"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/w/wayland-protocols/wayland-protocols_1.47.orig.tar.xz"
+sha256 = "5fd4349bcbc9bab9a46f8cf77d1f434296a7a052c87440a094f63fcf62a58e20"

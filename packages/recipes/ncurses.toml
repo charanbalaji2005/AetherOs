@@ -1,0 +1,32 @@
+name = "ncurses"
+version = "6.6"
+release = 1
+summary = "Terminal handling library"
+license = "X11"
+build = "autotools"
+configure = [
+  "--with-shared",
+  "--without-debug",
+  "--without-normal",
+  "--with-cxx-shared",
+  "--enable-pc-files",
+  "--with-pkg-config-libdir=/usr/lib/pkgconfig",
+  "--enable-widec",
+  "--without-ada",
+  "--mandir=/usr/share/man",
+]
+makedepends = ["gcc"]
+
+[env]
+CFLAGS = "-O2 -std=gnu17"
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/n/ncurses/ncurses_6.6+20251231.orig.tar.gz"
+sha256 = "e280541f4f601b8586bec305976c873fd641607f9bc4254bf661034dcccac4e9"
+
+[script]
+post = '''
+for l in ncurses form panel menu; do ln -sf lib${l}w.so $D/usr/lib/lib$l.so; ln -sf ${l}w.pc $D/usr/lib/pkgconfig/$l.pc; done
+ln -sf libncursesw.so $D/usr/lib/libcurses.so; ln -sf libncursesw.so $D/usr/lib/libtinfo.so; ln -sf ncursesw.pc $D/usr/lib/pkgconfig/tinfo.pc
+sed -e "s/^#if.*XOPEN.*$/#if 1/" -i $D/usr/include/curses.h
+'''

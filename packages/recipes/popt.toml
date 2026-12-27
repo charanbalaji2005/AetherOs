@@ -1,0 +1,15 @@
+name = "popt"
+version = "1.19"
+release = 1
+summary = "Option parsing"
+license = "MIT"
+url = "https://github.com/rpm-software-management/popt"
+build = "autotools"
+configure = [
+  "--disable-static",
+]
+makedepends = ["gettext"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/p/popt/popt_1.19+dfsg.orig.tar.xz"
+sha256 = "4cd0cd2963d0c4078f65949599d97135c15ee6c09cf3a36a9a1b2753025bb06b"

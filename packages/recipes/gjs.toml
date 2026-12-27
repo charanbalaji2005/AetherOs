@@ -1,0 +1,23 @@
+name = "gjs"
+version = "1.88.0"
+release = 1
+summary = "JavaScript bindings for GNOME"
+license = "MIT AND LGPL-2.0-or-later"
+url = "https://gitlab.gnome.org/GNOME/gjs/-/blob/master/doc/README.md"
+build = "meson"
+configure = [
+  "-Dinstalled_tests=false",
+  "-Dskip_dbus_tests=true",
+  "-Dskip_gtk_tests=true",
+  "-Dprofiler=disabled",
+  "-Dreadline=enabled",
+]
+makedepends = ["meson", "pkgconf", "mozjs", "glib", "cairo", "readline", "libx11", "dbus", "gobject-introspection"]
+depends = ["gir-base"]
+
+[env]
+CXXFLAGS = "-O2 -pipe -march=x86-64-v2 -fstack-protector-strong -fcf-protection -Wp,-D_FORTIFY_SOURCE=3 -DXP_UNIX=1"
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/g/gjs/gjs_1.88.0.orig.tar.xz"
+sha256 = "30a0b9f3317e8e60b1896db2903c70e8b0cd33df953c328755803a75191dc453"

@@ -1,0 +1,18 @@
+name = "nftables"
+version = "1.1.6"
+release = 2
+summary = "Packet filter"
+license = "GPL-2.0-or-later"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--disable-man-doc",
+  "--with-cli=readline",
+  "--with-json",
+  "--disable-python",
+]
+makedepends = ["libnftnl", "gmp", "readline", "jansson"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/n/nftables/nftables_1.1.6.orig.tar.xz"
+sha256 = "372931bda8556b310636a2f9020adc710f9bab66f47efe0ce90bff800ac2530c"

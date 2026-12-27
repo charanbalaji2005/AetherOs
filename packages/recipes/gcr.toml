@@ -1,0 +1,18 @@
+name = "gcr"
+version = "3.41.2"
+release = 1
+summary = "Certificate and key library (GTK 3 generation)"
+license = "LGPL-2.1-or-later"
+build = "meson"
+configure = [
+  "-Dgtk_doc=false",
+  "-Dgtk=false",
+  "-Dssh_agent=false",
+  "-Dintrospection=false",
+  "-Dgpg_path=/usr/bin/gpg",
+]
+makedepends = ["meson", "pkgconf", "glib", "libsecret", "p11-kit", "libgcrypt", "gnupg", "openssh"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/g/gcr/gcr_3.41.2.orig.tar.xz"
+sha256 = "bad10f3c553a0e1854649ab59c5b2434da22ca1a54ae6138f1f53961567e1ab7"

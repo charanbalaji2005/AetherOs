@@ -1,0 +1,31 @@
+name = "pulseaudio-libs"
+version = "17.0"
+release = 1
+summary = "PulseAudio client library"
+license = "LGPL-2.1-or-later"
+url = "http://pulseaudio.org"
+build = "meson"
+configure = [
+  "-Ddaemon=false",
+  "-Dclient=true",
+  "-Ddoxygen=false",
+  "-Dman=false",
+  "-Dtests=false",
+  "-Ddatabase=simple",
+  "-Dglib=enabled",
+  "-Dasyncns=disabled",
+  "-Dgsettings=disabled",
+  "-Dgtk=disabled",
+  "-Dx11=disabled",
+  "-Dvalgrind=disabled",
+  "-Dbashcompletiondir=no",
+  "-Dzshcompletiondir=no",
+]
+makedepends = ["meson", "pkgconf", "libsndfile", "dbus", "glib", "m4", "perl", "gettext", "systemd"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/p/pulseaudio/pulseaudio_17.0+dfsg1.orig.tar.xz"
+sha256 = "24a25d3cf8fcede801f6b3d05ca6d22b0a43ad2f710a4fbf2ec251debc9cff5b"
+
+[script]
+prepare = "cd $S; [ -f .tarball-version ] || echo 17.0 > .tarball-version"

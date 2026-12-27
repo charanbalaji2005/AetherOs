@@ -1,0 +1,19 @@
+name = "gtksourceview"
+version = "5.18.0"
+release = 1
+summary = "Source editor widget"
+license = "LGPL-2.1-or-later"
+build = "meson"
+configure = [
+  "-Ddocumentation=false",
+  "-Dbuild-testsuite=false",
+  "-Dinstall-tests=false",
+  "-Dvapi=true",
+  "-Dintrospection=enabled",
+  "-Dsysprof=false",
+]
+makedepends = ["meson", "pkgconf", "gtk4", "libxml2", "pcre2", "vala", "fontconfig"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/g/gtksourceview5/gtksourceview5_5.18.0.orig.tar.xz"
+sha256 = "051a78fe38f793328047e5bcd6d855c6425c0b480c20d9432179e356742c6ac0"

@@ -1,0 +1,23 @@
+name = "gnome-settings-daemon"
+version = "50.0"
+release = 1
+summary = "GNOME settings daemon"
+license = "GPL-2.0-or-later"
+url = "https://gitlab.gnome.org/GNOME/gnome-settings-daemon"
+build = "meson"
+configure = [
+  "-Dsmartcard=false",
+  "-Dcups=true",
+  "-Drfkill=true",
+  "-Dusb-protection=false",
+  "-Dwwan=false",
+  "-Dnetwork_manager=true",
+  "-Dsystemd=true",
+  "-Dcolord=true",
+]
+makedepends = ["meson", "pkgconf", "gnome-desktop", "libcanberra", "colord", "geocode-glib", "geoclue", "libgweather", "libnotify", "upower", "polkit", "networkmanager", "alsa-lib", "pulseaudio-libs", "cups", "libgudev", "libwacom", "gtk3", "gcr4", "python"]
+depends = ["geoclue"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/g/gnome-settings-daemon/gnome-settings-daemon_50.0.orig.tar.xz"
+sha256 = "d82b50336c98a2ed713e9716c372125bb31bdfc2dae9d95baaef4d769d614fb6"

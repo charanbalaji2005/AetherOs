@@ -1,0 +1,15 @@
+name = "libevdev"
+version = "1.13.6"
+release = 1
+summary = "Input device access"
+license = "MIT"
+build = "meson"
+configure = [
+  "-Dtests=disabled",
+  "-Ddocumentation=disabled",
+]
+makedepends = ["meson", "pkgconf", "python"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libe/libevdev/libevdev_1.13.6+dfsg.orig.tar.xz"
+sha256 = "6643222f13cfbead0e30b8b74600f6d335f6ebb1ad8cbaf85783e36886689071"

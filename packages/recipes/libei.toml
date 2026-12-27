@@ -1,0 +1,15 @@
+name = "libei"
+version = "1.5.0"
+release = 1
+summary = "Emulated input"
+license = "MIT"
+build = "meson"
+configure = [
+  "-Dtests=disabled",
+  "-Ddocumentation=[]",
+]
+makedepends = ["meson", "pkgconf", "systemd", "python-jinja2", "libevdev", "libxkbcommon"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libe/libei/libei_1.5.0.orig.tar.bz2"
+sha256 = "da1fba92daccd0667bc46c3ee952d4ae8cfc6bdb4c0bb4d34df26528fb240618"

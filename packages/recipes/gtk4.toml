@@ -1,0 +1,32 @@
+name = "gtk4"
+version = "4.22.2"
+release = 1
+summary = "GTK 4 toolkit"
+license = "LGPL-2.1-or-later"
+url = "https://www.gtk.org/"
+build = "meson"
+configure = [
+  "-Dbuild-tests=false",
+  "-Dbuild-testsuite=false",
+  "-Dbuild-examples=false",
+  "-Dbuild-demos=false",
+  "-Dmedia-gstreamer=disabled",
+  "-Dvulkan=disabled",
+  "-Dx11-backend=true",
+  "-Dwayland-backend=true",
+  "-Dbroadway-backend=false",
+  "-Dprint-cups=enabled",
+  "-Dcolord=disabled",
+  "-Dsysprof=disabled",
+  "-Dtracker=disabled",
+  "-Ddocumentation=false",
+  "-Dman-pages=false",
+  "-Dintrospection=enabled",
+  "-Daccesskit=disabled",
+]
+makedepends = ["meson", "pkgconf", "pango", "cairo", "gdk-pixbuf", "graphene", "libepoxy", "harfbuzz", "fribidi", "libxkbcommon", "wayland-protocols", "libxrandr", "libxi", "libxcursor", "libxdamage", "libxinerama", "libxfixes", "at-spi2-core", "cups", "shared-mime-info", "librsvg", "libdrm", "libjpeg-turbo", "libtiff", "libpng", "python-packaging", "desktop-file-utils"]
+depends = ["adwaita-icon-theme", "gsettings-desktop-schemas", "dconf", "adwaita-fonts"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/g/gtk4/gtk4_4.22.2+ds.orig.tar.xz"
+sha256 = "b06b9a4a82ed0b8a9260cc739296af1f96b7348d5e6b8d09435ab563910cd33d"

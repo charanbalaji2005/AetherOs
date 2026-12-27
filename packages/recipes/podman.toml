@@ -1,0 +1,27 @@
+name = "podman"
+version = "6.2.1"
+release = 1
+summary = "Containers without a background service"
+license = "Apache-2.0"
+url = "https://podman.io"
+build = "script"
+makedepends = ["go", "libseccomp", "sqlite", "systemd", "pkgconf", "btrfs-progs"]
+depends = ["crun", "conmon", "catatonit", "passt", "netavark", "aardvark-dns", "shadow", "containers-config"]
+nostrip = true
+jobs = 2
+
+[[source]]
+url = "https://codeload.github.com/containers/podman/tar.gz/refs/tags/v6.2.1"
+sha256 = "10a56f6a36c4f7ea19956d7298615a6ff1f46978fc36d31dfe31be14899d10fb"
+file = "podman-6.2.1.tar.gz"
+
+[script]
+build = '''
+export GOFLAGS="-mod=vendor -trimpath -buildvcs=false" GOTOOLCHAIN=local GOCACHE=/build/.gocache GOPATH=/build/.gopath CGO_ENABLED=1 CGO_CFLAGS="$CFLAGS" CGO_LDFLAGS="$LDFLAGS"; cd $S; T="seccomp systemd libsqlite3 containers_image_openpgp exclude_graphdriver_btrfs exclude_graphdriver_devicemapper apparmor"; go build -p $J -tags "$T" -ldflags "-s -w" -o podman.bin ./cmd/podman; go build -p $J -tags "$T" -ldflags "-s -w" -o rootlessport.bin ./cmd/rootlessport; go build -p $J -tags "$T" -ldflags "-s -w" -o quadlet.bin ./cmd/quadlet
+'''
+install = '''
+cd $S; install -Dm755 podman.bin $D/usr/bin/podman; install -Dm755 rootlessport.bin $D/usr/lib/podman/rootlessport; install -Dm755 quadlet.bin $D/usr/lib/podman/quadlet; mkdir -p $D/usr/lib/systemd/{system,user}-generators
+ln -s ../../podman/quadlet $D/usr/lib/systemd/system-generators/podman-system-generator; ln -s ../../podman/quadlet $D/usr/lib/systemd/user-generators/podman-user-generator
+for m in system user; do for f in podman.socket podman.service; do mkdir -p $D/usr/lib/systemd/$m; sed 's|@@PODMAN@@|/usr/bin/podman|g' $(ls contrib/systemd/$m/$f.in contrib/systemd/$m/$f contrib/systemd/system/$f.in contrib/systemd/system/$f 2>/dev/null | head -1) > $D/usr/lib/systemd/$m/$f; done; done
+mkdir -p $D/usr/share/bash-completion/completions; $D/usr/bin/podman completion bash > $D/usr/share/bash-completion/completions/podman
+'''

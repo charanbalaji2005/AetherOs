@@ -1,0 +1,19 @@
+name = "nspr"
+version = "4.38.2"
+release = 1
+summary = "Portable runtime"
+license = "MPL-2.0"
+url = "http://www.mozilla.org/projects/nspr/"
+build = "script"
+makedepends = ["gcc"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/n/nspr/nspr_4.38.2.orig.tar.gz"
+sha256 = "e4092faeab77bdc9b32db1113e4215948ee768e26c4666db3b5a60b35f2c9105"
+
+[script]
+configure = '''
+cd $S; d=nspr; [ -d $d ] || d=.; cd $d; pwd > $W/dir; ./configure --prefix=/usr --libdir=/usr/lib --with-mozilla --with-pthreads --enable-64bit --includedir=/usr/include/nspr CFLAGS="$CFLAGS -std=gnu17"
+'''
+build = "make -C $(cat $W/dir) -j$J"
+install = "make -C $(cat $W/dir) DESTDIR=$D install; rm -f $D/usr/lib/*.a $D/usr/bin/compile-et.pl $D/usr/bin/prerr.properties"

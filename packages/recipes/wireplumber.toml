@@ -1,0 +1,25 @@
+name = "wireplumber"
+version = "0.5.13"
+release = 1
+summary = "PipeWire session manager"
+license = "MIT"
+url = "https://gitlab.freedesktop.org/pipewire/wireplumber"
+build = "meson"
+configure = [
+  "-Dintrospection=enabled",
+  "-Ddoc=disabled",
+  "-Dtests=false",
+  "-Dsystem-lua=true",
+  "-Dsystemd-user-service=true",
+  "-Delogind=disabled",
+]
+makedepends = ["meson", "pkgconf", "pipewire", "lua", "glib", "systemd"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/w/wireplumber/wireplumber_0.5.13.orig.tar.gz"
+sha256 = "15001955451db3a79fdd3d6535aedada14ed5eea4638e2ac10b6b3f2a2282e3e"
+
+[script]
+prepare = '''
+sed -i "/subdir(.docs.)/d" $S/meson.build
+'''

@@ -1,0 +1,18 @@
+name = "catatonit"
+version = "0.2.1"
+release = 1
+summary = "Init process for containers"
+license = "GPL-2.0-or-later"
+url = "https://github.com/openSUSE/catatonit"
+build = "autotools"
+configure = [
+  "--disable-static",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "gcc"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/universe/c/catatonit/catatonit_0.2.1.orig.tar.gz"
+sha256 = "771385049516fdd561fbb9164eddf376075c4c7de3900a8b18654660172748f1"
+
+[script]
+prepare = "cd $S; [ -f configure ] || NOCONFIGURE=1 autoreconf -fi"

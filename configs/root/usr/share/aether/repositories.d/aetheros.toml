@@ -1,0 +1,5 @@
+# The official AetherOS repository. Copy to /etc/aether/repositories.d/ to change it.
+name = "aetheros"
+url = "https://github.com/charanbalaji2005/AetherOs/releases/download/repo"
+key = "/usr/share/aether/keys/aetheros.pub"
+enabled = true

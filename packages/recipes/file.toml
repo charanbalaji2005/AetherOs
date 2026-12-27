@@ -1,0 +1,17 @@
+name = "file"
+version = "5.46"
+release = 1
+summary = "File type detection"
+license = "BSD-2-Clause"
+url = "https://www.darwinsys.com/file/"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--disable-libseccomp",
+  "--disable-lzlib",
+]
+makedepends = ["zlib", "xz", "zstd", "bzip2"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/f/file/file_5.46.orig.tar.gz"
+sha256 = "c9cc77c7c560c543135edc555af609d5619dbef011997e988ce40a3d75d86088"

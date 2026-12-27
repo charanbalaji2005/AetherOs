@@ -1,0 +1,17 @@
+name = "gawk"
+version = "5.3.2"
+release = 1
+summary = "AWK interpreter"
+license = "GPL-3.0-or-later"
+url = "http://www.gnu.org/software/gawk/"
+build = "autotools"
+makedepends = ["readline"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/g/gawk/gawk_5.3.2.orig.tar.xz"
+sha256 = "3b2a95bc6de68e2dc833ce547e366d62001274f8b892c6424f34f70d321cda70"
+
+[script]
+prepare = '''
+cd $S; sed -i -E "/^(DIST_)?SUBDIRS *=/s/ (doc|man)( |$)/ \2/g; s/^([[:space:]]+)doc[[:space:]]*\\\\$/\1\\\\/" Makefile.in; true; sed -i -E "s/^([[:space:]]+)awklib[[:space:]]*\\\\$/\1\\\\/; /^SUBDIRS|^DIST_SUBDIRS/s/ awklib//" Makefile.in; grep -n awklib Makefile.in | head
+'''

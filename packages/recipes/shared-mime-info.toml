@@ -1,0 +1,16 @@
+name = "shared-mime-info"
+version = "2.4"
+release = 1
+summary = "File type database"
+license = "GPL-2.0-or-later"
+url = "https://freedesktop.org/wiki/Software/shared-mime-info"
+build = "meson"
+configure = [
+  "-Dbuild-tests=false",
+  "-Dupdate-mimedb=false",
+]
+makedepends = ["meson", "pkgconf", "glib", "libxml2", "gettext", "python"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/s/shared-mime-info/shared-mime-info_2.4.orig.tar.bz2"
+sha256 = "32dc32ae39ff1c1bf8434dd3b36770b48538a1772bc0298509d034f057005992"

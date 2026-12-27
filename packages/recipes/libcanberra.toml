@@ -1,0 +1,29 @@
+name = "libcanberra"
+version = "0.30"
+release = 1
+summary = "Event sound library"
+license = "LGPL-2.1-or-later"
+url = "https://0pointer.de/lennart/projects/libcanberra/"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--disable-gtk",
+  "--enable-gtk3",
+  "--disable-oss",
+  "--disable-gstreamer",
+  "--enable-pulse",
+  "--with-builtin=dso",
+  "--disable-lynx",
+  "--disable-tdb",
+  "--disable-gtk-doc",
+]
+makeargs = ["-j1"]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "gtk3", "libvorbis", "alsa-lib", "pulseaudio-libs"]
+depends = ["sound-theme-freedesktop"]
+
+[env]
+CFLAGS = "-O2 -std=gnu17"
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libc/libcanberra/libcanberra_0.30.orig.tar.xz"
+sha256 = "c2b671e67e0c288a69fc33dc1b6f1b534d07882c2aceed37004bf48c601afa72"

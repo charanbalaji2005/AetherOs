@@ -1,0 +1,35 @@
+name = "libblockdev"
+version = "3.4.0"
+release = 1
+summary = "Block device library"
+license = "LGPL-2.1-or-later"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--without-python3",
+  "--without-gtk-doc",
+  "--without-lvm",
+  "--without-lvm_dbus",
+  "--without-nvdimm",
+  "--without-mpath",
+  "--without-dm",
+  "--without-tools",
+  "--without-escrow",
+  "--without-smart",
+  "--with-btrfs",
+  "--with-crypto",
+  "--with-fs",
+  "--with-loop",
+  "--with-nvme",
+  "--with-part",
+  "--with-swap",
+  "--with-smart=no",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "libbytesize", "cryptsetup", "btrfs-progs", "libnvme", "e2fsprogs", "util-linux", "glib", "systemd", "kmod", "keyutils"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libb/libblockdev/libblockdev_3.4.0.orig.tar.gz"
+sha256 = "7cb0b4018600ab82d1d1f00e46c1b1d7a0cdab8f4682952dd9dba1ce7f6ebed4"
+
+[script]
+prepare = "cd $S; [ -f configure ] || NOCONFIGURE=1 autoreconf -fi"

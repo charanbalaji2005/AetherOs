@@ -1,0 +1,16 @@
+name = "libassuan"
+version = "3.0.2"
+release = 1
+summary = "GnuPG IPC"
+license = "LGPL-2.1-or-later"
+url = "https://www.gnupg.org/related_software/libassuan/index.html"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--disable-doc",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "libgpg-error"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/liba/libassuan/libassuan_3.0.2.orig.tar.bz2"
+sha256 = "d2931cdad266e633510f9970e1a2f346055e351bb19f9b78912475b8074c36f6"

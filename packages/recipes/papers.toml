@@ -1,0 +1,29 @@
+name = "papers"
+version = "50.1"
+release = 1
+summary = "Document viewer"
+license = "GPL-2.0-or-later"
+url = "https://apps.gnome.org/Papers/"
+build = "meson"
+configure = [
+  "-Ddocumentation=false",
+  "-Duser_doc=false",
+  "-Dintrospection=disabled",
+  "-Dsysprof=disabled",
+  "-Dfile_tests=false",
+  "-Dnautilus=false",
+  "-Dtests=false",
+  "-Ddjvu=disabled",
+  "-Dcomics=enabled",
+  "-Dtiff=enabled",
+  "-Dpdf=enabled",
+  "-Dspell_check=enabled",
+  "-Dkeyring=enabled",
+]
+makedepends = ["meson", "pkgconf", "itstool-stub", "gettext", "blueprint-compiler", "gtk4", "libadwaita", "exempi", "poppler", "libarchive", "libtiff", "libspelling", "libsecret", "gsettings-desktop-schemas", "desktop-file-utils"]
+depends = ["gsettings-desktop-schemas"]
+network = true
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/p/papers/papers_50.1.orig.tar.xz"
+sha256 = "f79ce4b950cf5111dc48e8b7dc1728b1651c80f32f0e24dce55371993ccab270"

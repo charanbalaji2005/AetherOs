@@ -1,0 +1,28 @@
+name = "apparmor"
+version = "5.0.0b1"
+release = 1
+summary = "Mandatory access control"
+license = "GPL-2.0-only"
+url = "https://apparmor.net/"
+build = "script"
+makedepends = ["flex", "bison", "perl", "pam", "automake", "libtool", "autoconf", "autoconf-archive", "gettext", "python", "coreutils"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/a/apparmor/apparmor_5.0.0~beta1.orig.tar.bz2"
+sha256 = "cc998a4c2ab7b85d6b0b8d7db8766abc232a8812fdb2af63a31b2dbda0d66e77"
+
+[script]
+build = '''
+cd $S/libraries/libapparmor; [ -f configure ] || ./autogen.sh; ./configure --prefix=/usr --libdir=/usr/lib --disable-static --without-python --without-perl; make -j$J
+cd $S; A="gcc -I$S/libraries/libapparmor/include -L$S/libraries/libapparmor/src/.libs"
+make -C binutils -j$J USE_SYSTEM=1 CC="$A" aa-enabled aa-exec aa-status
+make -C parser -j$J USE_SYSTEM=1 CC="$A" CXX="g++ -I$S/libraries/libapparmor/include -L$S/libraries/libapparmor/src/.libs" apparmor_parser
+'''
+install = '''
+cd $S; make -C libraries/libapparmor DESTDIR=$D install
+for b in aa-enabled aa-exec aa-status; do install -Dm755 binutils/$b $D/usr/bin/$b; done
+install -Dm755 parser/apparmor_parser $D/usr/bin/apparmor_parser; mkdir -p $D/usr/lib/apparmor $D/etc/apparmor.d; install -m755 init/rc.apparmor.functions $D/usr/lib/apparmor/; install -m755 init/apparmor.systemd $D/usr/lib/apparmor/; install -m644 parser/parser.conf $D/etc/apparmor/parser.conf 2>/dev/null || install -Dm644 parser/parser.conf $D/etc/apparmor/parser.conf
+install -Dm644 init/apparmor.service $D/usr/lib/systemd/system/apparmor.service; sed -i 's@/lib/apparmor@/usr/lib/apparmor@g' $D/usr/lib/systemd/system/apparmor.service $D/usr/lib/apparmor/apparmor.systemd
+cp -r profiles/apparmor.d/{abi,abstractions,tunables,local} $D/etc/apparmor.d/
+for p in loupe unprivileged_userns; do for f in profiles/apparmor.d/$p; do [ -e $f ] && cp $f $D/etc/apparmor.d/ || true; done; done; rm -f $D/etc/apparmor.d/tunables/Makefile
+'''

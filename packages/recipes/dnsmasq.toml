@@ -1,0 +1,17 @@
+name = "dnsmasq"
+version = "2.92"
+release = 1
+summary = "Addresses and names for shared connections"
+license = "GPL-2.0-only OR GPL-3.0-only"
+build = "script"
+makedepends = ["linux-headers"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/d/dnsmasq/dnsmasq_2.92.orig.tar.gz"
+sha256 = "fd908e79ff37f73234afcb6d3363f78353e768703d92abd8e3220ade6819b1e1"
+
+[script]
+build = '''
+make -C $S -j$J PREFIX=/usr CFLAGS="$CFLAGS" LDFLAGS="$LDFLAGS"
+'''
+install = "make -C $S PREFIX=/usr BINDIR=/usr/bin DESTDIR=$D install"

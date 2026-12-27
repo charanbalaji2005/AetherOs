@@ -1,0 +1,15 @@
+name = "xkbcomp"
+version = "1.4.7"
+release = 1
+summary = "XKB compiler"
+license = "MIT"
+build = "script"
+makedepends = ["libxkbfile", "libx11", "pkgconf", "bison", "xkeyboard-config", "automake"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/x/x11-xkb-utils/x11-xkb-utils_7.7+9build1.tar.xz"
+sha256 = "2f7fee7b72120f32dcad6bf8f49d00994d064cdbe5aaffc93920356a3c84cdd8"
+
+[script]
+build = "cd $S; ls; d=$(ls -d xkbcomp* | head -1); cd $d; [ -f configure ] || autoreconf -fi; ./configure --prefix=/usr; make -j$J"
+install = "cd $S/$(cd $S; ls -d xkbcomp* | head -1); make DESTDIR=$D install"

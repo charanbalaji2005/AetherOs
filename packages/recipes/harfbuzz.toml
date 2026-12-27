@@ -1,0 +1,22 @@
+name = "harfbuzz"
+version = "12.3.2"
+release = 1
+summary = "Text shaping"
+license = "MIT"
+build = "meson"
+configure = [
+  "-Dtests=disabled",
+  "-Ddocs=disabled",
+  "-Dcairo=disabled",
+  "-Dicu=disabled",
+  "-Dgraphite2=disabled",
+  "-Dintrospection=enabled",
+  "-Dgobject=enabled",
+  "-Dutilities=disabled",
+  "-Dbenchmark=disabled",
+]
+makedepends = ["meson", "pkgconf", "glib", "freetype"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/h/harfbuzz/harfbuzz_12.3.2.orig.tar.xz"
+sha256 = "6f6db164359a2da5a84ef826615b448b33e6306067ad829d85d5b0bf936f1bb8"

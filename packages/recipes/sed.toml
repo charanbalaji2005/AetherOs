@@ -1,0 +1,12 @@
+name = "sed"
+version = "4.9"
+release = 1
+summary = "Stream editor"
+license = "GPL-3.0-or-later"
+url = "https://www.gnu.org/software/sed/"
+build = "autotools"
+makedepends = ["gcc"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/s/sed/sed_4.9.orig.tar.xz"
+sha256 = "6e226b732e1cd739464ad6862bd1a1aba42d7982922da7a53519631d24975181"

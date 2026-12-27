@@ -1,0 +1,18 @@
+name = "fontconfig"
+version = "2.17.1"
+release = 1
+summary = "Font configuration"
+license = "HPND"
+url = "https://www.freedesktop.org/wiki/Software/fontconfig/"
+build = "meson"
+configure = [
+  "-Dtests=disabled",
+  "-Ddoc=disabled",
+  "-Dcache-dir=/var/cache/fontconfig",
+  "-Dtools=enabled",
+]
+makedepends = ["meson", "pkgconf", "freetype", "expat", "gperf", "python"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/f/fontconfig/fontconfig_2.17.1.orig.tar.gz"
+sha256 = "f07504cef87f171ee1748352e2df9b9f125352f620fa0d03a9284306ea2c40a4"

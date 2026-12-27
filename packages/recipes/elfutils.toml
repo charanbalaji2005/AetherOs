@@ -1,0 +1,20 @@
+name = "elfutils"
+version = "0.194"
+release = 1
+summary = "ELF library"
+license = "GPL-3.0-or-later"
+build = "autotools"
+configure = [
+  "--disable-debuginfod",
+  "--enable-libdebuginfod=dummy",
+  "--program-prefix=eu-",
+  "--disable-nls",
+]
+makedepends = ["zlib", "zstd", "xz", "bzip2"]
+
+[env]
+CFLAGS = "-O2 -Wno-error"
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/e/elfutils/elfutils_0.194.orig.tar.bz2"
+sha256 = "09e2ff033d39baa8b388a2d7fbc5390bfde99ae3b7c67c7daaf7433fbcf0f01e"

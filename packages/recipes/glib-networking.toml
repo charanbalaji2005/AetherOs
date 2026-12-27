@@ -1,0 +1,18 @@
+name = "glib-networking"
+version = "2.80.1"
+release = 1
+summary = "TLS for GLib"
+license = "LGPL-2.1-or-later"
+build = "meson"
+configure = [
+  "-Dgnutls=enabled",
+  "-Dopenssl=disabled",
+  "-Dlibproxy=disabled",
+  "-Dgnome_proxy=enabled",
+  "-Dinstalled_tests=false",
+]
+makedepends = ["meson", "pkgconf", "glib", "gnutls", "gsettings-desktop-schemas"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/g/glib-networking/glib-networking_2.80.1.orig.tar.xz"
+sha256 = "b80e2874157cd55071f1b6710fa0b911d5ac5de106a9ee2a4c9c7bee61782f8e"

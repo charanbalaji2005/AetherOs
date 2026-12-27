@@ -1,0 +1,24 @@
+name = "gdk-pixbuf"
+version = "2.44.5"
+release = 1
+summary = "Image loading"
+license = "LGPL-2.1-or-later"
+url = "https://www.gtk.org/"
+build = "meson"
+configure = [
+  "-Dtests=false",
+  "-Dinstalled_tests=false",
+  "-Dman=false",
+  "-Dgtk_doc=false",
+  "-Ddocumentation=false",
+  "-Dbuiltin_loaders=all",
+  "-Dglycin=disabled",
+  "-Dintrospection=enabled",
+  "-Dthumbnailer=enabled",
+]
+makedepends = ["meson", "pkgconf", "glib", "libpng", "libjpeg-turbo", "libtiff", "shared-mime-info"]
+depends = ["shared-mime-info"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/g/gdk-pixbuf/gdk-pixbuf_2.44.5+dfsg.orig.tar.xz"
+sha256 = "1c5919d245d2686a8bdf6bff2c07ecd102e98bd580cfbb65b63c70d014f24030"

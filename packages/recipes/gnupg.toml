@@ -1,0 +1,19 @@
+name = "gnupg"
+version = "2.4.8"
+release = 1
+summary = "Signing and encryption"
+license = "GPL-3.0-or-later"
+url = "https://www.gnupg.org/"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--disable-doc",
+  "--disable-ldap",
+  "--disable-tests",
+  "--disable-card-support",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "libgcrypt", "libassuan", "libksba", "npth", "sqlite", "gnutls", "readline"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/g/gnupg2/gnupg2_2.4.8.orig.tar.bz2"
+sha256 = "b58c80d79b04d3243ff49c1c3fc6b5f83138eb3784689563bcdd060595318616"

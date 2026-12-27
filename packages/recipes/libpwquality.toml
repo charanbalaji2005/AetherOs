@@ -1,0 +1,20 @@
+name = "libpwquality"
+version = "1.4.5"
+release = 1
+summary = "Password quality"
+license = "BSD-3-Clause OR GPL-2.0-or-later"
+url = "https://github.com/libpwquality/libpwquality"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--disable-python-bindings",
+  "--with-securedir=/usr/lib/security",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "cracklib", "pam"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libp/libpwquality/libpwquality_1.4.5.orig.tar.bz2"
+sha256 = "6fcf18b75d305d99d04d2e42982ed5b787a081af2842220ed63287a2d6a10988"
+
+[script]
+prepare = "cd $S; [ -f configure ] || NOCONFIGURE=1 autoreconf -fi"

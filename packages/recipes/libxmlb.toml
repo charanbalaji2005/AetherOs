@@ -1,0 +1,17 @@
+name = "libxmlb"
+version = "0.3.24"
+release = 1
+summary = "XML blobs"
+license = "LGPL-2.1-or-later"
+build = "meson"
+configure = [
+  "-Dgtkdoc=false",
+  "-Dtests=false",
+  "-Dstemmer=false",
+  "-Dintrospection=true",
+]
+makedepends = ["meson", "pkgconf", "glib", "xz", "zstd"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libx/libxmlb/libxmlb_0.3.24.orig.tar.gz"
+sha256 = "45245a5ebe8a3598449f4d53a576801bdb6489aae03ff2206ad4fc7799611014"

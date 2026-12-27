@@ -1,0 +1,16 @@
+name = "freetype"
+version = "2.14.2"
+release = 1
+summary = "Font rasteriser"
+license = "FTL OR GPL-2.0-or-later"
+build = "meson"
+configure = [
+  "-Dharfbuzz=disabled",
+  "-Dbrotli=disabled",
+  "-Dtests=disabled",
+]
+makedepends = ["libpng", "zlib", "bzip2", "meson"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/f/freetype/freetype_2.14.2+dfsg.orig.tar.xz"
+sha256 = "9a2bdc2c992fa82a309eccf5e8bcbf2a380a98ba22f9f2ec7e56767739a19a0a"

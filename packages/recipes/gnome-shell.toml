@@ -1,0 +1,23 @@
+name = "gnome-shell"
+version = "50.1"
+release = 1
+summary = "GNOME desktop shell"
+license = "GPL-2.0-or-later"
+url = "https://gitlab.gnome.org/GNOME/gnome-shell"
+build = "meson"
+configure = [
+  "-Dtests=false",
+  "-Dman=false",
+  "-Dgtk_doc=false",
+  "-Dextensions_tool=true",
+  "-Dextensions_app=false",
+  "-Dnetworkmanager=true",
+  "-Dcamera_monitor=true",
+  "-Dsystemd=true",
+]
+makedepends = ["meson", "pkgconf", "mutter", "gjs", "evolution-data-server", "gcr4", "gnome-autoar", "gnome-desktop", "polkit", "networkmanager", "libsecret", "ibus", "pulseaudio-libs", "pipewire", "at-spi2-core", "gnome-session", "sassc", "python-docutils", "libsoup", "gnome-bluetooth", "geoclue", "libgweather", "libadwaita", "gettext", "libnma"]
+depends = ["gnome-session", "gnome-settings-daemon", "ibus", "libgweather", "geoclue", "upower", "accountsservice", "gdm", "adwaita-fonts", "gnome-bluetooth", "power-profiles-daemon", "xdg-desktop-portal-gnome"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/g/gnome-shell/gnome-shell_50.1.orig.tar.xz"
+sha256 = "1b47760172c14f3f4edd1c9aff365f4de45583517bf0f80df4d3acbd4e4cb294"

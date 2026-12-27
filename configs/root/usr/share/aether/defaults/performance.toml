@@ -1,0 +1,6 @@
+# Copy to /etc/aether/performance.toml to change, or use Aether Control.
+schema = 1
+mode = "auto"             # auto, lite, balanced or performance
+hot_celsius = 90.0        # step down a level at this CPU temperature...
+cool_celsius = 75.0       # ...and back up once it has cooled to this
+low_battery_percent = 20  # auto mode uses Lite at or below this charge

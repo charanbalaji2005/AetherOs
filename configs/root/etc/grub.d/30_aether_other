@@ -1,0 +1,13 @@
+#!/bin/sh
+# Entries for other systems whose UEFI boot loader is on the same EFI partition.
+set -e
+. /usr/share/grub/grub-mkconfig_lib
+[ -d /sys/firmware/efi ] && mountpoint -q /boot/efi || exit 0
+uuid=$(grub-probe --target=fs_uuid /boot/efi 2>/dev/null) || exit 0
+for d in /boot/efi/EFI/*/; do n=$(basename "$d"); f=
+  case $n in Microsoft) f=EFI/Microsoft/Boot/bootmgfw.efi; t="Windows Boot Manager";; AetherOS|BOOT|Boot|boot) continue;;
+    *) for x in shimx64.efi grubx64.efi systemd-bootx64.efi; do [ -f "$d$x" ] && { f=EFI/$n/$x; t="$n"; break; }; done;; esac
+  [ -n "$f" ] && [ -f "/boot/efi/$f" ] || continue
+  printf "menuentry '%s' --class os {\n\tinsmod part_gpt\n\tinsmod fat\n\tsearch --no-floppy --fs-uuid --set=root %s\n\tchainloader /%s\n}\n" "$(printf %s "$t" | tr -d "'\\\\{}")" "$uuid" "$f"
+  echo "Found $t" >&2
+done

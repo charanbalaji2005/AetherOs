@@ -1,0 +1,18 @@
+name = "libndp"
+version = "1.9"
+release = 1
+summary = "IPv6 neighbour discovery"
+license = "LGPL-2.1-or-later"
+url = "http://libndp.org"
+build = "autotools"
+configure = [
+  "--disable-static",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libn/libndp/libndp_1.9.orig.tar.gz"
+sha256 = "e564f5914a6b1b799c3afa64c258824a801c1b79a29e2fe6525b682249c65261"
+
+[script]
+prepare = "cd $S; [ -f configure ] || NOCONFIGURE=1 autoreconf -fi"

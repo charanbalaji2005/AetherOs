@@ -1,0 +1,14 @@
+name = "openjpeg"
+version = "2.5.4"
+release = 1
+summary = "JPEG 2000"
+license = "BSD-2-Clause"
+build = "cmake"
+configure = [
+  "-DBUILD_CODEC=OFF",
+]
+makedepends = ["cmake", "pkgconf"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/o/openjpeg2/openjpeg2_2.5.4.orig.tar.xz"
+sha256 = "6f6cf917e9587bc2df83aee5b51aa22dd56111640b3bad290b93443b6a4682b7"

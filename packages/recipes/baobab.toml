@@ -1,0 +1,11 @@
+name = "baobab"
+version = "49.1"
+release = 1
+summary = "Disk usage"
+license = "GPL-2.0-or-later"
+build = "meson"
+makedepends = ["meson", "pkgconf", "itstool-stub", "libadwaita", "vala", "blueprint-compiler"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/b/baobab/baobab_49.1.orig.tar.xz"
+sha256 = "6243c92002be7e91f5decd249612face2a4a12d3742afd88b086a94b875dffe0"

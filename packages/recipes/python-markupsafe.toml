@@ -1,0 +1,12 @@
+name = "python-markupsafe"
+version = "3.0.3"
+release = 1
+summary = "HTML escaping"
+license = "BSD-3-Clause"
+url = "https://palletsprojects.com/p/markupsafe/"
+build = "python"
+makedepends = ["python-setuptools", "python-wheel"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/m/markupsafe/markupsafe_3.0.3.orig.tar.gz"
+sha256 = "722695808f4b6457b320fdc131280796bdceb04ab50fe1795cd540799ebe1698"

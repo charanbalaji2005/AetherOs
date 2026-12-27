@@ -1,0 +1,33 @@
+name = "glibc"
+version = "2.43"
+release = 1
+summary = "GNU C library"
+license = "LGPL-2.1-or-later"
+url = "https://www.gnu.org/software/libc/libc.html"
+build = "script"
+makedepends = ["linux-headers"]
+host_bootstrap = true
+unset = ["LDFLAGS"]
+keep_dev = true
+
+[env]
+CFLAGS = "-O2 -pipe -march=x86-64-v2"
+CXXFLAGS = "-O2 -pipe -march=x86-64-v2"
+LDFLAGS = ""
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.43.orig.tar.xz"
+sha256 = "d9c86c6b5dbddb43a3e08270c5844fc5177d19442cf5b8df4be7c07cd5fa3831"
+
+[script]
+configure = '''
+mkdir -p $S/b && cd $S/b
+echo rootsbindir=/usr/bin > configparms
+../configure --prefix=/usr --libdir=/usr/lib --libexecdir=/usr/lib --sbindir=/usr/bin --disable-werror --disable-nscd --enable-kernel=5.15 --enable-stack-protector=strong --enable-cet --without-selinux --with-headers=$W/../../usr/include libc_cv_slibdir=/usr/lib
+'''
+build = "make -C $S/b -j$J"
+install = '''
+make -C $S/b DESTDIR=$D install
+sed -i "/RTLDLIST=/s@/usr@@g" $D/usr/bin/ldd
+rm -rf $D/etc/ld.so.cache $D/etc/rpc
+'''

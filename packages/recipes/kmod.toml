@@ -1,0 +1,18 @@
+name = "kmod"
+version = "34.2"
+release = 1
+summary = "Kernel module tools"
+license = "LGPL-2.1-or-later"
+build = "meson"
+configure = [
+  "-Dmanpages=false",
+  "-Dbashcompletiondir=no",
+  "-Dfishcompletiondir=no",
+  "-Dzshcompletiondir=no",
+  "-Ddocs=false",
+]
+makedepends = ["meson", "pkgconf", "zstd", "xz", "zlib", "openssl"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/k/kmod/kmod_34.2.orig.tar.xz"
+sha256 = "012d16e2099115486d8aa9f2c2a23d058d3d0cad83113a60512647d25d3869e8"

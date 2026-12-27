@@ -1,0 +1,19 @@
+name = "ibus"
+version = "1.5.34rc2"
+release = 1
+summary = "Input methods"
+license = "LGPL-2.1-or-later"
+build = "script"
+makedepends = ["gtk4", "glib", "dconf", "vala", "libnotify", "iso-codes", "python-gobject", "automake", "libtool", "gettext", "autotools-gtkdoc-stub", "libxkbcommon", "wayland-protocols", "systemd"]
+depends = ["iso-codes"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/i/ibus/ibus_1.5.34~rc2.orig.tar.gz"
+sha256 = "6b94af30b257cb8d54fcbb0e72d56d0f2b7a4a62f4632459ee88ba078d28793d"
+
+[script]
+configure = '''
+cd $S; [ -f configure ] || { echo "EXTRA_DIST=" > /dev/null; mkdir -p m4; SAVE_DIST_FILES=1 NOCONFIGURE=1 ./autogen.sh || autoreconf -fi; }; ./configure --prefix=/usr --libdir=/usr/lib --libexecdir=/usr/lib/ibus --sysconfdir=/etc --disable-static --disable-gtk2 --disable-gtk3 --enable-gtk4 --disable-xim --disable-appindicator --disable-ui --disable-setup --disable-emoji-dict --disable-unicode-dict --disable-python2 --disable-tests --disable-gtk-doc --enable-systemd-services --disable-python-library
+'''
+build = "make -C $S -j$J"
+install = "make -C $S DESTDIR=$D install"

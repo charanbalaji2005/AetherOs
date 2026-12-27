@@ -1,0 +1,15 @@
+name = "libdaemon"
+version = "0.14"
+release = 1
+summary = "Helpers for background services"
+license = "LGPL-2.1-or-later"
+url = "http://0pointer.de/lennart/projects/libdaemon/"
+build = "autotools"
+configure = [
+  "--disable-static",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "linux-headers"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libd/libdaemon/libdaemon_0.14.orig.tar.gz"
+sha256 = "fd23eb5f6f986dcc7e708307355ba3289abe03cc381fc47a80bca4a50aa6b834"

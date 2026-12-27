@@ -1,0 +1,21 @@
+name = "flac"
+version = "1.5.0"
+release = 1
+summary = "FLAC codec"
+license = "BSD-3-Clause"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--disable-doxygen-docs",
+  "--disable-thorough-tests",
+  "--disable-examples",
+  "--disable-programs",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "libogg"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/f/flac/flac_1.5.0+ds.orig.tar.xz"
+sha256 = "51d6a5bf5a37b67f9af847daa07c07091f6bf1583d5abb7fbb064bc68428b0f1"
+
+[script]
+prepare = "cd $S; [ -f configure ] || NOCONFIGURE=1 autoreconf -fi"

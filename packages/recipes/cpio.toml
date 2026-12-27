@@ -1,0 +1,17 @@
+name = "cpio"
+version = "2.15"
+release = 1
+summary = "cpio archiver"
+license = "GPL-3.0-or-later"
+build = "autotools"
+makedepends = ["gcc"]
+
+[env]
+CFLAGS = "-O2 -std=gnu17"
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/c/cpio/cpio_2.15+dfsg.orig.tar.bz2"
+sha256 = "9d699d5abad667f5571296190e6739a644ceb24f67677ccb128bb52ae620c579"
+
+[script]
+prepare = "cd $S; [ -f doc/cpio.texi ] || touch doc/cpio.texi doc/cpio.info; true"

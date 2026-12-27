@@ -1,0 +1,17 @@
+name = "libxcb"
+version = "1.17.0"
+release = 1
+summary = "X protocol C binding"
+license = "X11"
+url = "https://xcb.freedesktop.org"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--without-doxygen",
+  "--disable-devel-docs",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "xcb-proto", "libxau", "libxdmcp"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libx/libxcb/libxcb_1.17.0.orig.tar.gz"
+sha256 = "2c69287424c9e2128cb47ffe92171e10417041ec2963bceafb65cb3fcf8f0b85"

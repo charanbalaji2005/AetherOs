@@ -1,0 +1,29 @@
+name = "appstream"
+version = "1.1.2"
+release = 1
+summary = "Software metadata"
+license = "LGPL-2.1-or-later"
+build = "meson"
+configure = [
+  "-Dstemming=false",
+  "-Dapidocs=false",
+  "-Dinstall-docs=false",
+  "-Ddocs=false",
+  "-Dman=false",
+  "-Dvapi=false",
+  "-Dsystemd=true",
+  "-Dgir=true",
+  "-Dsvg-support=false",
+  "-Dbash-completion=false",
+]
+makedepends = ["meson", "pkgconf", "itstool-stub", "libxmlb", "libfyaml", "curl", "glib", "gettext", "gperf", "systemd", "libxslt"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/a/appstream/appstream_1.1.2.orig.tar.xz"
+sha256 = "46b4257100e25a6468ceed7b3ab82441f47b119da3398d30aea6d7b91174b586"
+strip = 2
+
+[script]
+prepare = '''
+cd $S; sed -i "/subdir(.docs\/.)/d" meson.build; true
+'''

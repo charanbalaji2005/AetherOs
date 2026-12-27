@@ -1,0 +1,68 @@
+name = "systemd"
+version = "259.5"
+release = 1
+summary = "System and service manager"
+license = "LGPL-2.1-or-later"
+url = "https://systemd.io"
+build = "meson"
+configure = [
+  "-Dmode=release",
+  "-Dversion-tag=259.5-aether",
+  "-Dsbat-distro=aetheros",
+  "-Dsplit-bin=false",
+  "-Dman=disabled",
+  "-Dhtml=disabled",
+  "-Dtests=false",
+  "-Dinstall-tests=false",
+  "-Dldconfig=false",
+  "-Drpmmacrosdir=no",
+  "-Dfirstboot=true",
+  "-Dhomed=disabled",
+  "-Duserdb=true",
+  "-Dbootloader=disabled",
+  "-Defi=true",
+  "-Dukify=disabled",
+  "-Dpstore=true",
+  "-Doomd=true",
+  "-Dcoredump=true",
+  "-Dgnutls=disabled",
+  "-Dqrencode=disabled",
+  "-Dmicrohttpd=disabled",
+  "-Dlibcurl=disabled",
+  "-Dimportd=disabled",
+  "-Dremote=disabled",
+  "-Dpwquality=disabled",
+  "-Dpasswdqc=disabled",
+  "-Dtpm2=disabled",
+  "-Dlibfido2=disabled",
+  "-Dp11kit=disabled",
+  "-Dselinux=disabled",
+  "-Daudit=disabled",
+  "-Dbpf-framework=disabled",
+  "-Dvmlinux-h=disabled",
+  "-Dpolkit=enabled",
+  "-Ddns-over-tls=openssl",
+  "-Ddefault-dnssec=no",
+  "-Ddefault-kill-user-processes=false",
+  "-Dntp-servers=time.cloudflare.com",
+  "-Ddns-servers=",
+  "-Dgroup-render-mode=0660",
+  "-Ddev-kvm-mode=0660",
+  "-Dadm-gid=4",
+  "-Dsysusers=true",
+  "-Dnobody-group=nogroup",
+  "-Dcreate-log-dirs=false",
+  "-Dpamconfdir=no",
+  "-Dpamlibdir=/usr/lib/security",
+]
+makedepends = ["meson", "libcap", "util-linux", "gperf", "python-jinja2", "libxcrypt", "pam", "cryptsetup", "kmod", "libseccomp", "apparmor", "openssl", "zstd", "xz", "lz4", "acl", "libarchive", "expat", "elfutils", "libudev-bootstrap", "bash", "coreutils", "perl"]
+depends = ["dbus", "kmod", "util-linux", "shadow", "libseccomp", "cryptsetup", "libxcrypt", "acl", "pam", "apparmor", "elfutils", "lz4", "xz", "zstd", "libarchive", "openssl"]
+replaces = ["libudev-bootstrap"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/s/systemd/systemd_259.5.orig.tar.gz"
+sha256 = "80ed55a8a69c4bd1fb12a36659303372b37baf9ee224ef4f032db4b748be0f76"
+
+[script]
+configure = "cd $S && meson setup _b --prefix=/usr --libdir=lib --sysconfdir=/etc --localstatedir=/var --buildtype=plain --wrap-mode=nodownload $CONF"
+post = "rm -rf $D/etc/{xinit,X11}; rm -rf $D/etc/init.d; mkdir -p $D/var/log/journal; ln -s ../lib/systemd/systemd $D/usr/bin/init 2>/dev/null || true"

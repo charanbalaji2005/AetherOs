@@ -1,0 +1,24 @@
+name = "xdg-desktop-portal"
+version = "1.21.1"
+release = 1
+summary = "Desktop portals"
+license = "LGPL-2.1-or-later"
+url = "https://flatpak.github.io/xdg-desktop-portal/"
+build = "meson"
+configure = [
+  "-Ddocumentation=disabled",
+  "-Dman-pages=disabled",
+  "-Dtests=disabled",
+  "-Dgeoclue=enabled",
+  "-Dsandboxed-image-validation=disabled",
+  "-Dsandboxed-sound-validation=disabled",
+  "-Dgudev=enabled",
+  "-Dsystemd=enabled",
+  "-Dinstalled-tests=false",
+]
+makedepends = ["meson", "pkgconf", "pipewire", "wireplumber", "fuse3", "geoclue", "json-glib", "gdk-pixbuf", "libgudev", "systemd", "glib", "bubblewrap", "gst-plugins-base"]
+depends = ["xdg-desktop-portal-gnome"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/x/xdg-desktop-portal/xdg-desktop-portal_1.21.1+ds.orig.tar.xz"
+sha256 = "21586f1612520a707b3675c50a34350a44566c67b9faeddf7ac15743ff23a457"

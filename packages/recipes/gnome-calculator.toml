@@ -1,0 +1,17 @@
+name = "gnome-calculator"
+version = "50.0"
+release = 1
+summary = "Calculator"
+license = "GPL-3.0-or-later"
+url = "https://apps.gnome.org/Calculator/"
+build = "meson"
+configure = [
+  "-Ddoc=false",
+  "-Dgcalc=true",
+  "-Dgci=true",
+]
+makedepends = ["meson", "pkgconf", "itstool-stub", "libadwaita", "gtksourceview", "libgee", "mpc", "mpfr", "libsoup", "libxml2", "vala", "blueprint-compiler"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/g/gnome-calculator/gnome-calculator_50.0.orig.tar.xz"
+sha256 = "8053d6891565e882874b65c1db51c5bf310005eb788b8bac3546390743350a90"

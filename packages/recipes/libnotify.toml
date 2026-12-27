@@ -1,0 +1,17 @@
+name = "libnotify"
+version = "0.8.8"
+release = 1
+summary = "Notifications"
+license = "LGPL-2.1-or-later"
+build = "meson"
+configure = [
+  "-Dtests=false",
+  "-Dman=false",
+  "-Dgtk_doc=false",
+  "-Ddocbook_docs=disabled",
+]
+makedepends = ["meson", "pkgconf", "gdk-pixbuf", "glib"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libn/libnotify/libnotify_0.8.8.orig.tar.xz"
+sha256 = "79d3c302cc76b8337cb8c342c5308efbca11d0a95aa5fbcd2e7371a3e85ca2a2"

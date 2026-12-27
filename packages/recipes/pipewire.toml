@@ -1,0 +1,61 @@
+name = "pipewire"
+version = "1.6.2"
+release = 1
+summary = "Audio and video server"
+license = "MIT"
+url = "https://pipewire.org/"
+build = "meson"
+configure = [
+  "-Dexamples=disabled",
+  "-Dtests=disabled",
+  "-Dman=disabled",
+  "-Ddocs=disabled",
+  "-Dgstreamer=enabled",
+  "-Dsession-managers=[]",
+  "-Dbluez5=enabled",
+  "-Dbluez5-codec-aac=disabled",
+  "-Dbluez5-codec-aptx=disabled",
+  "-Dbluez5-codec-ldac=disabled",
+  "-Dbluez5-codec-lc3=disabled",
+  "-Dbluez5-codec-lc3plus=disabled",
+  "-Dbluez5-codec-opus=enabled",
+  "-Djack=disabled",
+  "-Dpipewire-jack=enabled",
+  "-Dlibjack-path=/usr/lib/pipewire-0.3/jack",
+  "-Dv4l2=enabled",
+  "-Dlibcamera=disabled",
+  "-Dffmpeg=disabled",
+  "-Droc=disabled",
+  "-Dlibpulse=enabled",
+  "-Dreadline=enabled",
+  "-Dsndfile=enabled",
+  "-Dudev=enabled",
+  "-Dudevrulesdir=/usr/lib/udev/rules.d",
+  "-Dvulkan=disabled",
+  "-Davahi=disabled",
+  "-Decho-cancel-webrtc=disabled",
+  "-Dlv2=disabled",
+  "-Dx11=enabled",
+  "-Dx11-xfixes=enabled",
+  "-Dlibcanberra=disabled",
+  "-Dlegacy-rtkit=false",
+  "-Drtprio-client=83",
+  "-Dsystemd-user-service=enabled",
+  "-Dselinux=disabled",
+  "-Dsnap=disabled",
+  "-Debur128=disabled",
+  "-Dfftw=disabled",
+  "-Dopus=enabled",
+  "-Donnxruntime=disabled",
+]
+makedepends = ["meson", "pkgconf", "dbus", "systemd", "alsa-lib", "bluez", "sbc", "libsndfile", "pulseaudio-libs", "gst-plugins-base", "readline", "libdrm", "opus", "openssl", "libx11", "libxfixes", "ncurses", "libusb"]
+depends = ["wireplumber"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/p/pipewire/pipewire_1.6.2.orig.tar.gz"
+sha256 = "13eaaf67558ddccf3d61ab7826f202d53538de422b015dd841ec92e1b7f5c0d8"
+
+[script]
+prepare = '''
+sed -i "/-Werror=discarded-qualifiers/d" $S/meson.build
+'''

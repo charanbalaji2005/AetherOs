@@ -1,0 +1,18 @@
+name = "findutils"
+version = "4.10.0"
+release = 1
+summary = "File search"
+license = "GPL-3.0-or-later"
+url = "https://savannah.gnu.org/projects/findutils/"
+build = "autotools"
+configure = [
+  "--localstatedir=/var/lib/locate",
+]
+makedepends = ["gcc"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/f/findutils/findutils_4.10.0.orig.tar.xz"
+sha256 = "1387e0b67ff247d2abde998f90dfbf70c1491391a59ddfecb8ae698789f0a4f5"
+
+[script]
+prepare = ""

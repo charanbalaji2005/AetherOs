@@ -1,0 +1,7 @@
+# The GNOME desktop, added to base.txt.
+aether-apps gnome-shell gdm gnome-session gnome-settings-daemon gnome-control-center mutter xwayland mesa vulkan-loader
+networkmanager-openvpn pipewire wireplumber rtkit bluez cups power-profiles-daemon upower udisks gvfs gnome-keyring accountsservice geoclue
+nautilus localsearch gnome-console gnome-text-editor gnome-calculator loupe baobab gnome-disk-utility gnome-logs gnome-font-viewer
+gnome-software flatpak xdg-desktop-portal xdg-desktop-portal-gnome xdg-desktop-portal-gtk xdg-user-dirs xdg-utils
+adwaita-icon-theme adwaita-fonts noto-fonts plymouth ibus tecla git gst-plugins-base alsa-ucm-conf sound-theme-freedesktop
+avahi cups-filters papers iio-sensor-proxy switcheroo-control exfatprogs dnsmasq

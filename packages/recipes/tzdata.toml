@@ -1,0 +1,17 @@
+name = "tzdata"
+version = "2026a"
+release = 1
+summary = "Time zone data"
+license = "CC-PDDC"
+build = "script"
+makedepends = ["glibc", "coreutils"]
+unset = ["CFLAGS"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/t/tzdata/tzdata_2026a.orig.tar.gz"
+sha256 = "77b541725937bb53bd92bd484c0b43bec8545e2d3431ee01f04ef8f2203ba2b7"
+strip = 0
+
+[script]
+build = "cd $S; mkdir z; for f in etcetera southamerica northamerica europe africa antarctica asia australasia backward; do zic -b fat -d z $f; done"
+install = "mkdir -p $D/usr/share/zoneinfo; cp -r $S/z/* $D/usr/share/zoneinfo/; cd $S; cp zone.tab zone1970.tab iso3166.tab $D/usr/share/zoneinfo/; [ -f tzdata.zi ] && cp tzdata.zi $D/usr/share/zoneinfo/ || true"

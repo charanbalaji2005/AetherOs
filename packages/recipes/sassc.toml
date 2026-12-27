@@ -1,0 +1,18 @@
+name = "sassc"
+version = "3.6.2"
+release = 1
+summary = "Sass compiler"
+license = "MIT"
+url = "https://github.com/sass/sassc"
+build = "autotools"
+configure = [
+  "--disable-static",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "libsass"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/universe/s/sassc/sassc_3.6.1+20201027.orig.tar.xz"
+sha256 = "8377ba728fc94cd32a13fc31a6da06891984e8e5bc36b1ddd0c15be403c48791"
+
+[script]
+prepare = "cd $S; echo 3.6.2 > VERSION; [ -f configure ] || autoreconf -fi"

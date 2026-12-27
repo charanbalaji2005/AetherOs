@@ -1,0 +1,18 @@
+name = "libhandy"
+version = "1.8.3"
+release = 1
+summary = "Adaptive GTK 3 widgets"
+license = "LGPL-2.1-or-later"
+url = "https://gnome.pages.gitlab.gnome.org/libhandy/"
+build = "meson"
+configure = [
+  "-Dglade_catalog=disabled",
+  "-Dexamples=false",
+  "-Dtests=false",
+  "-Dvapi=true",
+]
+makedepends = ["meson", "pkgconf", "gtk3", "vala"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libh/libhandy-1/libhandy-1_1.8.3.orig.tar.xz"
+sha256 = "5848987a94b2c7998635bfb46a726234537ad077027c8f7cecbbd7a5fbc2ffcc"
