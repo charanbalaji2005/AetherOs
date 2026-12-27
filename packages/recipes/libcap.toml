@@ -1,0 +1,16 @@
+name = "libcap"
+version = "2.75"
+release = 1
+summary = "POSIX capabilities"
+license = "BSD-3-Clause"
+url = "https://sites.google.com/site/fullycapable/"
+build = "script"
+makedepends = ["acl-attr"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libc/libcap2/libcap2_2.75.orig.tar.xz"
+sha256 = "de4e7e064c9ba451d5234dd46e897d7c71c96a9ebf9a0c445bc04f4742d83632"
+
+[script]
+build = "make -C $S prefix=/usr lib=lib sbindir=bin GOLANG=no PAM_CAP=no"
+install = "make -C $S prefix=/usr lib=lib SBINDIR=/usr/bin sbindir=bin GOLANG=no PAM_CAP=no DESTDIR=$D RAISE_SETFCAP=no install; rm -f $D/usr/lib/*.a"

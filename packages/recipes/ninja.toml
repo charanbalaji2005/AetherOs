@@ -1,0 +1,15 @@
+name = "ninja"
+version = "1.13.2"
+release = 1
+summary = "Small build system"
+license = "Apache-2.0"
+build = "script"
+makedepends = ["python"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/universe/n/ninja-build/ninja-build_1.13.2.orig.tar.gz"
+sha256 = "974d6b2f4eeefa25625d34da3cb36bdcebe7fbce40f4c16ac0835fd1c0cbae17"
+
+[script]
+build = "cd $S && python3 configure.py --bootstrap"
+install = "install -Dm755 $S/ninja $D/usr/bin/ninja"

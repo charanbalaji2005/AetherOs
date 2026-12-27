@@ -1,0 +1,37 @@
+name = "gcc"
+version = "15.2.0"
+release = 1
+summary = "GNU C and C++ compilers"
+license = "GPL-3.0-or-later WITH GCC-exception-3.1"
+url = "http://gcc.gnu.org/"
+build = "script"
+makedepends = ["binutils", "mpc", "gmp"]
+depends = ["binutils", "glibc"]
+keep_dev = true
+
+[env]
+CFLAGS = "-O2 -pipe -march=x86-64-v2"
+CXXFLAGS = "-O2 -pipe -march=x86-64-v2"
+LDFLAGS = ""
+
+[split]
+"gcc-libs" = ["usr/lib/lib(gcc_s|stdc\\+\\+|atomic|gomp|quadmath|ssp|itm)\\.so\\.\\d.*"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-15/gcc-15_15.2.0.orig.tar.gz"
+sha256 = "3063dafdeed9fb9565f099b2560379bce08dae2b461ed4e30dd8d999f5f5747c"
+
+[script]
+prepare = '''
+cd $S; [ -f gcc-15.2.0.tar.xz ] && tar xf gcc-15.2.0.tar.xz --strip-components=1; ls | head -50
+sed -e '/m64=/s/lib64/lib/' -i gcc/config/i386/t-linux64
+sed -i 's/ char \*q = strchr (p + 1/ const char *q = strchr (p + 1/' libgomp/affinity-fmt.c
+'''
+configure = "mkdir -p $S/b && cd $S/b && ../configure --prefix=/usr --libdir=/usr/lib --libexecdir=/usr/lib LD=ld --enable-languages=c,c++ --enable-default-pie --enable-default-ssp --enable-cet=auto --disable-multilib --disable-bootstrap --disable-fixincludes --disable-libsanitizer --disable-nls --with-system-zlib --enable-checking=release --disable-werror --with-arch=x86-64-v2"
+build = "make -C $S/b -j$J"
+install = '''
+make -C $S/b DESTDIR=$D install
+ln -sr $D/usr/bin/cpp $D/usr/lib/cpp; ln -s gcc $D/usr/bin/cc
+mkdir -p $D/usr/lib/bfd-plugins; ln -s ../gcc/x86_64-pc-linux-gnu/15.2.0/liblto_plugin.so $D/usr/lib/bfd-plugins/
+mkdir -p $D/usr/share/gdb/auto-load/usr/lib; mv $D/usr/lib/*gdb.py $D/usr/share/gdb/auto-load/usr/lib/
+'''

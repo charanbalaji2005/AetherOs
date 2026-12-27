@@ -1,0 +1,16 @@
+name = "vulkan-loader"
+version = "1.4.341"
+release = 1
+summary = "Vulkan loader"
+license = "Apache-2.0"
+url = "https://www.khronos.org/vulkan"
+build = "cmake"
+configure = [
+  "-DBUILD_TESTS=OFF",
+]
+makedepends = ["cmake", "pkgconf", "vulkan-headers", "libx11", "libxrandr", "wayland"]
+
+[[source]]
+url = "https://codeload.github.com/KhronosGroup/Vulkan-Loader/tar.gz/refs/tags/v1.4.341"
+sha256 = "9a8c6f1aace4a03641429a09bc823073f2375abf2d62ac5a4d38c46e732b2d85"
+file = "Vulkan-Loader-1.4.341.tar.gz"

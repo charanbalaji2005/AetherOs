@@ -1,0 +1,16 @@
+name = "hwdata"
+version = "0.394"
+release = 1
+summary = "PCI and USB id databases"
+license = "GPL-2.0-or-later"
+url = "https://github.com/vcrhonek/hwdata"
+build = "script"
+makedepends = ["gcc", "make"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/h/hwdata/hwdata_0.394.orig.tar.gz"
+sha256 = "b7c3fd7214a3b7c49d2661db127a712dc11cffd1799f793947aa1cb20aaf3298"
+
+[script]
+build = "cd $S && ./configure --prefix=/usr --datadir=/usr/share --libdir=/usr/lib"
+install = "make -C $S DESTDIR=$D install"

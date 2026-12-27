@@ -1,0 +1,22 @@
+name = "libxml2"
+version = "2.15.2"
+release = 1
+summary = "XML library"
+license = "MIT"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--without-python",
+  "--without-readline",
+  "--with-history=no",
+  "--with-legacy=no",
+  "--without-icu",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "zlib", "xz"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libx/libxml2/libxml2_2.15.2+dfsg.orig.tar.xz"
+sha256 = "f1e80b8c76041d45840b96da2a5c0ddfb7ffcc923ef6687260e7ebb0fdaa26a5"
+
+[script]
+prepare = "cd $S; [ -f configure ] || NOCONFIGURE=1 autoreconf -fi"

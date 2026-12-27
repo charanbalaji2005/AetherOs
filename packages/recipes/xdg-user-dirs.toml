@@ -1,0 +1,17 @@
+name = "xdg-user-dirs"
+version = "0.19"
+release = 1
+summary = "User folders"
+license = "GPL-2.0-or-later"
+build = "autotools"
+configure = [
+  "--disable-documentation",
+]
+makedepends = ["gettext", "pkgconf", "automake", "libtool"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/x/xdg-user-dirs/xdg-user-dirs_0.19.orig.tar.xz"
+sha256 = "e92deb929c10d4b29329397af8a2585101247f7e6177ac6f1d28e82130ed8c19"
+
+[script]
+prepare = "cd $S; [ -f configure ] || NOCONFIGURE=1 autoreconf -fi; true"

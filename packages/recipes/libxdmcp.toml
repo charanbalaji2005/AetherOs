@@ -1,0 +1,14 @@
+name = "libxdmcp"
+version = "1.1.5"
+release = 1
+summary = "X display manager protocol"
+license = "MIT-open-group"
+build = "autotools"
+configure = [
+  "--disable-static",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "xorgproto"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libx/libxdmcp/libxdmcp_1.1.5.orig.tar.gz"
+sha256 = "31a7abc4f129dcf6f27ae912c3eedcb94d25ad2e8f317f69df6eda0bc4e4f2f3"

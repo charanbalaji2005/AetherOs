@@ -1,0 +1,18 @@
+name = "libxfixes"
+version = "6.0.0"
+release = 1
+summary = "X11 xfixes library"
+license = "MIT"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--disable-specs",
+  "--disable-docs",
+  "--without-xmlto",
+  "--without-fop",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "xorgproto", "libx11"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libx/libxfixes/libxfixes_6.0.0.orig.tar.gz"
+sha256 = "82045da5625350838390c9440598b90d69c882c324ca92f73af9f0e992cb57c7"

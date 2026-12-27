@@ -1,0 +1,18 @@
+name = "libarchive"
+version = "3.8.5"
+release = 1
+summary = "Archive library"
+license = "BSD-2-Clause"
+url = "https://www.libarchive.org/"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--without-xml2",
+  "--without-nettle",
+  "--without-libb2",
+]
+makedepends = ["acl", "openssl", "zstd", "xz", "bzip2", "lz4", "zlib", "expat"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/liba/libarchive/libarchive_3.8.5.orig.tar.xz"
+sha256 = "d68068e74beee3a0ec0dd04aee9037d5757fcc651591a6dcf1b6d542fb15a703"

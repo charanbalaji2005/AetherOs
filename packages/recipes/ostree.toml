@@ -1,0 +1,29 @@
+name = "ostree"
+version = "2025.7"
+release = 1
+summary = "Content addressed deployment store"
+license = "LGPL-2.0-or-later"
+url = "https://github.com/ostreedev/ostree/"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--disable-man",
+  "--with-openssl",
+  "--with-curl",
+  "--without-soup3",
+  "--without-selinux",
+  "--without-avahi",
+  "--without-libarchive",
+  "--disable-gtk-doc",
+  "--with-builtin-grub2-mkconfig=no",
+  "--with-systemdsystemunitdir=/usr/lib/systemd/system",
+  "--without-ed25519-libsodium",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "gpgme", "curl", "openssl", "glib", "e2fsprogs", "fuse3", "util-linux", "libarchive", "systemd", "bison", "xz", "zlib"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/universe/o/ostree/ostree_2025.7.orig.tar.xz"
+sha256 = "af8d080b9585e7fd1faba8f022967e1c268ae62e20ecf32ee7b364c1e307570b"
+
+[script]
+prepare = "cd $S; [ -f configure ] || NOCONFIGURE=1 ./autogen.sh"

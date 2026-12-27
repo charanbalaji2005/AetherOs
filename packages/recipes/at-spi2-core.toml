@@ -1,0 +1,16 @@
+name = "at-spi2-core"
+version = "2.60.0"
+release = 1
+summary = "Accessibility"
+license = "LGPL-2.1-or-later"
+build = "meson"
+configure = [
+  "-Ddocs=false",
+  "-Ddefault_bus=dbus-daemon",
+  "-Dintrospection=enabled",
+]
+makedepends = ["meson", "pkgconf", "glib", "dbus", "libxtst", "libxi", "systemd", "libxml2", "gsettings-desktop-schemas"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/a/at-spi2-core/at-spi2-core_2.60.0.orig.tar.xz"
+sha256 = "80e50c1a97d8fd660a3fadb02ca35876df881c266d3d6108fc5b4c113614cb99"

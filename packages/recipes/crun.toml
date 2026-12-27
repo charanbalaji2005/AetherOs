@@ -1,0 +1,16 @@
+name = "crun"
+version = "1.21"
+release = 1
+summary = "Container runtime"
+license = "GPL-2.0-or-later AND LGPL-2.1-or-later"
+url = "https://github.com/containers/crun"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--disable-criu",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "yajl", "libcap", "libseccomp", "systemd", "python", "linux-headers"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/universe/c/crun/crun_1.21.orig.tar.gz"
+sha256 = "4bfb700e764a4804a4de3ecf07753f4c391005356d60356df65d80ae0914c486"

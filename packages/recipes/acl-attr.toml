@@ -1,0 +1,15 @@
+name = "acl-attr"
+version = "2.5.2"
+release = 1
+summary = "Extended attributes library"
+license = "LGPL-2.1-or-later"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--sysconfdir=/etc",
+]
+makedepends = ["gcc"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/a/attr/attr_2.5.2.orig.tar.xz"
+sha256 = "f2e97b0ab7ce293681ab701915766190d607a1dba7fae8a718138150b700a70b"

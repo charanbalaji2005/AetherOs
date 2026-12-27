@@ -1,0 +1,19 @@
+name = "loupe"
+version = "50.0"
+release = 1
+summary = "Image viewer"
+license = "GPL-3.0-or-later"
+url = "https://apps.gnome.org/Loupe/"
+build = "script"
+makedepends = ["meson", "libadwaita", "glycin", "lcms2", "libseccomp", "libgweather", "blueprint-compiler", "gettext"]
+depends = ["glycin"]
+network = true
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/l/loupe/loupe_50.0.orig.tar.xz"
+sha256 = "7ae4fbae5e19316aa640c56f80dc5a791448a62dd8f0ff06e29a58bad813a994"
+
+[script]
+configure = "cd $S && meson setup _b --prefix=/usr --libdir=lib --buildtype=release -Dprofile=release"
+build = "ninja -C $S/_b -j$J"
+install = "DESTDIR=$D ninja -C $S/_b install"

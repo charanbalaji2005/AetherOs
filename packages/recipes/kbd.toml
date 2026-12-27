@@ -1,0 +1,20 @@
+name = "kbd"
+version = "2.7.1"
+release = 1
+summary = "Console keyboard tools"
+license = "GPL-2.0-or-later"
+url = "https://kbd-project.org/"
+build = "autotools"
+configure = [
+  "--disable-vlock",
+  "--disable-static",
+  "--disable-tests",
+]
+makedepends = ["pkgconf", "zlib", "zstd", "gettext", "flex", "bison"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/k/kbd/kbd_2.7.1.orig.tar.gz"
+sha256 = "1fd74ac647c5ba5b3ebe09a204483544c5f1ef89ff42f37a11eab040cac9595d"
+
+[script]
+prepare = "cd $S; [ -f configure ] || autoreconf -fi"

@@ -1,0 +1,14 @@
+name = "acl"
+version = "2.3.2"
+release = 1
+summary = "Access control lists"
+license = "LGPL-2.1-or-later"
+build = "autotools"
+configure = [
+  "--disable-static",
+]
+makedepends = ["acl-attr"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/a/acl/acl_2.3.2.orig.tar.xz"
+sha256 = "97203a72cae99ab89a067fe2210c1cbf052bc492b479eca7d226d9830883b0bd"

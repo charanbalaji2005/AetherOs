@@ -1,0 +1,16 @@
+name = "glibc-locales"
+version = "2.43"
+release = 1
+summary = "Locale data for the C library"
+license = "LGPL-2.1-or-later"
+build = "script"
+makedepends = ["glibc"]
+depends = ["glibc"]
+unset = ["LC_ALL"]
+
+[script]
+install = '''
+mkdir -p $D/usr/lib/locale; gunzip -k /usr/share/i18n/charmaps/UTF-8.gz 2>/dev/null || true
+for l in C en_US en_GB en_IN hi_IN ta_IN te_IN kn_IN ml_IN mr_IN bn_IN gu_IN pa_IN ur_PK de_DE fr_FR es_ES es_MX it_IT pt_BR pt_PT nl_NL pl_PL ru_RU uk_UA tr_TR sv_SE da_DK nb_NO fi_FI cs_CZ el_GR hu_HU ro_RO ja_JP ko_KR zh_CN zh_TW ar_SA fa_IR he_IL id_ID vi_VN th_TH; do localedef --no-warnings=ascii --no-archive -c -i $l -f UTF-8 $D/usr/lib/locale/$l.utf8 || { [ $? = 1 ]; }; done
+test -f $D/usr/lib/locale/en_US.utf8/LC_CTYPE; test -f $D/usr/lib/locale/hi_IN.utf8/LC_CTYPE
+'''

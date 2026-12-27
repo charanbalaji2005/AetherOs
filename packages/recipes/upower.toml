@@ -1,0 +1,19 @@
+name = "upower"
+version = "1.91.1"
+release = 1
+summary = "Battery information"
+license = "GPL-2.0-or-later"
+build = "meson"
+configure = [
+  "-Dman=false",
+  "-Dgtk-doc=false",
+  "-Dintrospection=enabled",
+  "-Didevice=disabled",
+  "-Dpolkit=enabled",
+  "-Dinstalled_tests=false",
+]
+makedepends = ["meson", "pkgconf", "libgudev", "polkit", "systemd"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/u/upower/upower_1.91.1.orig.tar.bz2"
+sha256 = "d568638d670a63a1886335b7b136f4888cb38a3b28f3f4bcdeaffcca0b0f6df8"

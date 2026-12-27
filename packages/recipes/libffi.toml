@@ -1,0 +1,18 @@
+name = "libffi"
+version = "3.5.2"
+release = 1
+summary = "Foreign function interface"
+license = "MIT"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--disable-exec-static-tramp",
+]
+makedepends = ["gcc"]
+
+[env]
+CFLAGS = "-O2 -fstack-protector-strong"
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libf/libffi/libffi_3.5.2.orig.tar.gz"
+sha256 = "dd19253d3007f366319a51d248a40c9e5fcace4498cbea990b566291844e4e30"

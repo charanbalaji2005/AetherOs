@@ -1,0 +1,19 @@
+name = "libsm"
+version = "1.2.6"
+release = 1
+summary = "X11 sm library"
+license = "MIT"
+url = "https://www.x.org"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--disable-specs",
+  "--disable-docs",
+  "--without-xmlto",
+  "--without-fop",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "xorgproto", "libx11", "libice", "util-linux"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libs/libsm/libsm_1.2.6.orig.tar.gz"
+sha256 = "166b4b50d606cdd83f1ddc61b5b9162600034f848b3e32ccbb0e63536b7d6cdd"

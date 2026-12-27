@@ -1,0 +1,24 @@
+name = "linux-headers"
+version = "6.18.40"
+release = 1
+summary = "Linux kernel headers for userspace"
+license = "GPL-2.0-only WITH Linux-syscall-note"
+url = "https://www.kernel.org"
+build = "script"
+host_bootstrap = true
+nosplit = true
+
+[[source]]
+url = "https://codeload.github.com/gregkh/linux/tar.gz/refs/tags/v6.18.40"
+sha256 = "0800eb7facf0094f661c9e3a63643a99a69ebfb586a3b896d6ce3c933658c286"
+file = "linux-6.18.40.tar.gz"
+
+[script]
+install = '''
+unset CFLAGS LDFLAGS
+make -C $S mrproper
+make -C $S headers
+find $S/usr/include -type f ! -name "*.h" -delete
+mkdir -p $D/usr
+cp -r $S/usr/include $D/usr/
+'''

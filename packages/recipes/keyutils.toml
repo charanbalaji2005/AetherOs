@@ -1,0 +1,18 @@
+name = "keyutils"
+version = "1.6.3"
+release = 1
+summary = "Kernel key management"
+license = "GPL-2.0-or-later AND LGPL-2.1-or-later"
+url = "https://git.kernel.org/pub/scm/linux/kernel/git/dhowells/keyutils.git"
+build = "script"
+makedepends = ["gcc", "make"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/k/keyutils/keyutils_1.6.3.orig.tar.gz"
+sha256 = "a61d5706136ae4c05bd48f86186bcfdbd88dd8bd5107e3e195c924cfc1b39bb4"
+
+[script]
+build = '''
+make -C $S CFLAGS="-O2 -fPIC -std=gnu17" NO_ARLIB=1 LIBDIR=/usr/lib USRLIBDIR=/usr/lib
+'''
+install = "make -C $S NO_ARLIB=1 LIBDIR=/usr/lib USRLIBDIR=/usr/lib BINDIR=/usr/bin SBINDIR=/usr/bin DESTDIR=$D install"

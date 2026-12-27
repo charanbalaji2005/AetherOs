@@ -1,0 +1,21 @@
+name = "nss"
+version = "3.120"
+release = 1
+summary = "Certificates and S/MIME"
+license = "MPL-2.0"
+url = "https://developer.mozilla.org/en-US/docs/Mozilla/Projects/NSS"
+build = "script"
+makedepends = ["nspr", "sqlite", "zlib", "perl", "python"]
+unset = ["CFLAGS", "CXXFLAGS", "LDFLAGS"]
+nostrip = true
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/n/nss/nss_3.120.orig.tar.gz"
+sha256 = "7ce5f5b3a172a41539ffc118d8ef4834974d0a6a782743e4a05a4e208dd6d22f"
+
+[script]
+build = "cd $S; d=nss; [ -d $d ] || { mkdir ../n; mv * ../n/; mv ../n nss; }; make -C nss -j1 BUILD_OPT=1 NSPR_INCLUDE_DIR=/usr/include/nspr USE_SYSTEM_ZLIB=1 ZLIB_LIBS=-lz NSS_ENABLE_WERROR=0 USE_64=1 NSS_USE_SYSTEM_SQLITE=1 NSS_DISABLE_GTESTS=1"
+install = '''
+cd $S/dist; mkdir -p $D/usr/lib/pkgconfig $D/usr/include/nss $D/usr/bin; cp -L Linux*/lib/*.so Linux*/lib/*.chk $D/usr/lib/; cp -RL public/nss/. $D/usr/include/nss/; cp -L Linux*/bin/certutil Linux*/bin/pk12util $D/usr/bin/
+printf 'prefix=/usr\nName: NSS\nDescription: Network Security Services\nVersion: 3.120\nRequires: nspr\nLibs: -lssl3 -lsmime3 -lnss3 -lnssutil3\nCflags: -I/usr/include/nss\n' > $D/usr/lib/pkgconfig/nss.pc
+'''

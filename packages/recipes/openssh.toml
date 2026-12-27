@@ -1,0 +1,19 @@
+name = "openssh"
+version = "10.2p1"
+release = 1
+summary = "Secure remote login"
+license = "BSD-2-Clause AND ISC"
+url = "https://www.openssh.com/"
+build = "script"
+makedepends = ["openssl", "zlib", "pam", "pkgconf", "perl"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/o/openssh/openssh_10.2p1.orig.tar.gz"
+sha256 = "ccc42c0419937959263fa1dbd16dafc18c56b984c03562d2937ce56a60f798b2"
+
+[script]
+configure = "cd $S && ./configure --prefix=/usr --sbindir=/usr/bin --libexecdir=/usr/lib/ssh --sysconfdir=/etc/ssh --with-privsep-path=/var/empty/sshd --with-privsep-user=nobody --with-pam --with-pid-dir=/run --without-zlib-version-check --with-default-path=/usr/bin --with-xauth=/usr/bin/xauth"
+build = "make -C $S -j$J"
+install = '''
+make -C $S DESTDIR=$D install-nokeys; rm -rf $D/var; printf "[Unit]\nDescription=SSH server\nAfter=network.target\n[Service]\nExecStartPre=/usr/bin/ssh-keygen -A\nExecStart=/usr/bin/sshd -D\nRuntimeDirectory=sshd\nRestart=on-failure\n[Install]\nWantedBy=multi-user.target\n" | install -Dm644 /dev/stdin $D/usr/lib/systemd/system/sshd.service; sed -i "s/^#PermitRootLogin.*/PermitRootLogin no/; s/^#UsePAM.*/UsePAM yes/" $D/etc/ssh/sshd_config
+'''

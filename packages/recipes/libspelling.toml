@@ -1,0 +1,18 @@
+name = "libspelling"
+version = "0.4.9"
+release = 1
+summary = "Spell checking for text editors"
+license = "LGPL-2.1-or-later"
+url = "https://gitlab.gnome.org/chergert/libspelling"
+build = "meson"
+configure = [
+  "-Ddocs=false",
+  "-Dsysprof=false",
+  "-Dvapi=true",
+  "-Dintrospection=enabled",
+]
+makedepends = ["meson", "pkgconf", "gtksourceview", "enchant", "icu", "libadwaita", "vala"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libs/libspelling/libspelling_0.4.9.orig.tar.xz"
+sha256 = "d093fd35ae0f1c98fb58876505287fc0a885e47da9d2411d6d7cd595f34d4ebf"

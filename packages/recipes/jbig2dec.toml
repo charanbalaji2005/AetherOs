@@ -1,0 +1,20 @@
+name = "jbig2dec"
+version = "0.20"
+release = 1
+summary = "JBIG2 images in PDF files"
+license = "AGPL-3.0-or-later"
+url = "https://jbig2dec.com/"
+build = "script"
+makedepends = ["gcc", "make", "automake"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/j/jbig2dec/jbig2dec_0.20.orig.tar.gz"
+sha256 = "a9705369a6633aba532693450ec802c562397e1b824662de809ede92f67aff21"
+
+[script]
+build = '''
+cd $S; CC=gcc; F="$CFLAGS -fPIC -DHAVE_STDINT_H -DHAVE_STRING_H"; O=; for f in jbig2 jbig2_arith jbig2_arith_iaid jbig2_arith_int jbig2_generic jbig2_halftone jbig2_huffman jbig2_hufftab jbig2_image jbig2_mmr jbig2_page jbig2_refinement jbig2_segment jbig2_symbol_dict jbig2_text; do $CC $F -c $f.c; O="$O $f.o"; done; $CC -shared -Wl,-z,defs -Wl,-soname,libjbig2dec.so.0 $LDFLAGS -o libjbig2dec.so.0.0.0 $O -lm
+'''
+install = '''
+install -Dm755 -t $D/usr/lib $S/libjbig2dec.so.0.0.0; ln -s libjbig2dec.so.0.0.0 $D/usr/lib/libjbig2dec.so.0; ln -s libjbig2dec.so.0 $D/usr/lib/libjbig2dec.so; install -Dm644 $S/jbig2.h $D/usr/include/jbig2.h; mkdir -p $D/usr/lib/pkgconfig; printf "prefix=/usr\nName: jbig2dec\nDescription: JBIG2 decoder\nVersion: 0.20\nLibs: -L/usr/lib -ljbig2dec\nCflags: -I/usr/include\n" > $D/usr/lib/pkgconfig/jbig2dec.pc
+'''

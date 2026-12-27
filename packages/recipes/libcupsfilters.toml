@@ -1,0 +1,21 @@
+name = "libcupsfilters"
+version = "2.1.1"
+release = 1
+summary = "Print file conversion"
+license = "Apache-2.0"
+url = "http://www.openprinting.org/"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--disable-mutool",
+  "--with-test-font-path=/usr/share/fonts/adwaita/AdwaitaSans-Regular.ttf",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "cups", "qpdf", "ghostscript", "poppler", "lcms2", "fontconfig", "dbus", "libexif", "libjpeg-turbo", "libpng", "libtiff"]
+depends = ["ghostscript", "poppler"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libc/libcupsfilters/libcupsfilters_2.1.1.orig.tar.xz"
+sha256 = "6c303e36cfde05a6c88fb940c62b6a18e7cdbfb91f077733ebc98f104925ce36"
+
+[script]
+prepare = "cd $S; [ -f configure ] || NOCONFIGURE=1 autoreconf -fi"

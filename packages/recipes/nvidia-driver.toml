@@ -1,0 +1,71 @@
+name = "nvidia-driver"
+version = "595.112.13"
+release = 1
+summary = "NVIDIA graphics driver and CUDA runtime for RTX, GTX 16 and newer cards"
+license = "LicenseRef-NVIDIA"
+url = "https://www.nvidia.com/drivers"
+build = "script"
+makedepends = ["linux", "python", "kmod", "elfutils", "zstd"]
+depends = ["linux = 6.18.40-3", "libglvnd", "vulkan-loader", "wayland", "libdrm", "mesa"]
+nosplit = true
+nostrip = true
+unset = ["CFLAGS", "CXXFLAGS", "LDFLAGS"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/restricted/n/nvidia-graphics-drivers-595/nvidia-graphics-drivers-595_595.112.13.orig-amd64.tar.gz"
+sha256 = "1061e4973af32bfd0f34a1899d12d18a110f7a2573d44c56a46673b4ca4d1ac2"
+file = "nvidia-595.112.13-amd64.tar.gz"
+
+[script]
+build = '''
+cd $S; sh NVIDIA-Linux-x86_64-*.run --extract-only --target x > /dev/null; cd x; R=$(ls /usr/lib/modules | head -1)
+make -C kernel-open -j$J SYSSRC=/usr/lib/modules/$R/build SYSOUT=/usr/lib/modules/$R/build modules
+'''
+install = '''
+cd $S/x; R=$(ls /usr/lib/modules | head -1); install -Dm644 -t $D/usr/lib/modules/$R/extra/nvidia kernel-open/*.ko
+# NVIDIA's own list says what each file is. The binaries are installed unmodified, as the licence requires.
+python3 - $D <<'PY'
+import os, shutil, sys
+D = sys.argv[1]; L = D + "/usr/lib"
+def put(src, dst, mode=0o644): os.makedirs(os.path.dirname(dst), exist_ok=True); shutil.copyfile(src, dst); os.chmod(dst, mode)
+def link(t, dst): os.makedirs(os.path.dirname(dst), exist_ok=True); os.path.lexists(dst) or os.symlink(t, dst)
+SKIP = ("libnvidia-gtk", "libnvidia-wayland-client", "libglxserver", "libnvidia-vksc", "libGLX_indirect", "libnvidia-pkcs11.so")
+LIB = {"CUDA_LIB", "OPENCL_LIB", "OPENCL_WRAPPER_LIB", "OPENGL_LIB", "TLS_LIB", "UTILITY_LIB", "NVCUVID_LIB", "ENCODEAPI_LIB"}
+for l in open(".manifest").read().splitlines()[8:]:
+    f = l.split()
+    if len(f) < 3 or "COMPAT32" in f or f[0].startswith(SKIP): continue
+    n, k = f[0], f[2]; b = os.path.basename(n)
+    if k in LIB: put(n, f"{L}/{b}", 0o755)
+    elif k == "VDPAU_LIB": put(n, f"{L}/vdpau/{b}", 0o755)
+    elif k == "GBM_BACKEND_LIB_SYMLINK": link("../libnvidia-allocator.so.1", f"{L}/gbm/{b}")
+    elif k == "VDPAU_SYMLINK":
+        if b.endswith(".1"): link(f[-2], f"{L}/vdpau/{b}")
+    elif k.endswith("_SYMLINK") and k[:-8] in LIB and "NATIVE" in f: link(f[-2], f"{L}/{b}")
+    elif k == "GLVND_EGL_ICD_JSON": put(n, f"{D}/usr/share/glvnd/egl_vendor.d/{b}")
+    elif k == "EGL_EXTERNAL_PLATFORM_JSON": put(n, f"{D}/usr/share/egl/egl_external_platform.d/{b}")
+    elif k == "VULKAN_ICD_JSON": put(n, f"{D}/usr/share/vulkan/{f[3]}{b}")
+    elif k == "CUDA_ICD": put(n, f"{D}/etc/OpenCL/vendors/{b}")
+    elif k == "FIRMWARE": put(n, f"{L}/firmware/nvidia/595.112.13/{b}")
+for n in ("nvidia-smi", "nvidia-debugdump", "nvidia-persistenced", "nvidia-powerd", "nvidia-cuda-mps-control", "nvidia-cuda-mps-server"): put(n, f"{D}/usr/bin/{n}", 0o755)
+put("nvidia-modprobe", f"{D}/usr/bin/nvidia-modprobe", 0o4755)
+put("nvoptix.bin", f"{D}/usr/share/nvidia/nvoptix.bin"); put("nvidia-application-profiles-595.112.13-rc", f"{D}/usr/share/nvidia/nvidia-application-profiles-595.112.13-rc")
+put("nvidia-dbus.conf", f"{D}/usr/share/dbus-1/system.d/nvidia-dbus.conf"); put("LICENSE", f"{D}/usr/share/licenses/nvidia-driver/LICENSE")
+put("systemd/nvidia-sleep.sh", f"{D}/usr/bin/nvidia-sleep.sh", 0o755); put("systemd/system-sleep/nvidia", f"{L}/systemd/system-sleep/nvidia", 0o755)
+for r, _, fs in os.walk("systemd/system"):
+    for n in fs: put(f"{r}/{n}", f"{L}/systemd/system/{os.path.relpath(r, 'systemd/system')}/{n}".replace("/./", "/"))
+for u, ts in {"suspend": ["suspend"], "hibernate": ["hibernate"], "resume": ["suspend", "hibernate"]}.items():
+    for t in ts: link(f"../nvidia-{u}.service", f"{L}/systemd/system/systemd-{t}.service.wants/nvidia-{u}.service")
+PY
+mkdir -p $D/usr/lib/modprobe.d; cat > $D/usr/lib/modprobe.d/nvidia-driver.conf <<'EOF'
+# NVIDIA's driver and nouveau cannot share a card.
+blacklist nouveau
+options nvidia_drm modeset=1 fbdev=1
+options nvidia NVreg_PreserveVideoMemoryAllocations=1 NVreg_TemporaryFilePath=/var/tmp NVreg_DynamicPowerManagement=0x02
+EOF
+mkdir -p $D/usr/lib/udev/rules.d; cat > $D/usr/lib/udev/rules.d/71-nvidia.rules <<'EOF'
+# Let an idle laptop card switch off, and create the CUDA device nodes.
+ACTION=="add|bind", SUBSYSTEM=="pci", DRIVER=="nvidia", ATTR{class}=="0x03*", TEST=="power/control", ATTR{power/control}="auto"
+ACTION=="add", DEVPATH=="/bus/pci/drivers/nvidia", RUN+="/usr/bin/nvidia-modprobe -c0 -u"
+EOF
+test $(ls $D/usr/lib/modules/$R/extra/nvidia/*.ko | wc -l) = 5
+'''

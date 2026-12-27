@@ -1,0 +1,18 @@
+name = "libxxf86vm"
+version = "1.1.4"
+release = 1
+summary = "X11 xxf86vm library"
+license = "MIT"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--disable-specs",
+  "--disable-docs",
+  "--without-xmlto",
+  "--without-fop",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "xorgproto", "libx11", "libxext"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libx/libxxf86vm/libxxf86vm_1.1.4.orig.tar.gz"
+sha256 = "5108553c378a25688dcb57dca383664c36e293d60b1505815f67980ba9318a99"

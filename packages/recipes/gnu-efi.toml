@@ -1,0 +1,18 @@
+name = "gnu-efi"
+version = "4.0.0"
+release = 1
+summary = "Build EFI programs"
+license = "BSD-3-Clause"
+build = "script"
+makedepends = ["gcc", "make"]
+nosplit = true
+nostrip = true
+unset = ["CFLAGS", "CXXFLAGS", "LDFLAGS"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/g/gnu-efi/gnu-efi_4.0.0.orig.tar.gz"
+sha256 = "b03f559d7c9f21d2bf5fb1bc6e84da1e98345abe49f062a80d81255e73f280f8"
+
+[script]
+build = "make -C $S -j1 PREFIX=/usr LIBDIR=/usr/lib"
+install = "make -C $S PREFIX=/usr LIBDIR=/usr/lib INSTALLROOT=$D install"

@@ -1,0 +1,19 @@
+name = "netavark"
+version = "2.1.0"
+release = 1
+summary = "Container networks"
+license = "Apache-2.0"
+url = "https://github.com/containers/netavark"
+build = "script"
+makedepends = ["gcc", "protobuf"]
+depends = ["nftables"]
+network = true
+
+[[source]]
+url = "https://codeload.github.com/containers/netavark/tar.gz/refs/tags/v2.1.0"
+sha256 = "96677048168ddd1abe313e4c2e17f1cace72b60ee1bac8ca12a4bd7dfcadfbbb"
+file = "netavark-2.1.0.tar.gz"
+
+[script]
+build = "cd $S; cargo build --release --locked"
+install = "install -Dm755 $S/target/release/netavark $D/usr/lib/podman/netavark"

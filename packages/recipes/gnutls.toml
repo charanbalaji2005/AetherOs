@@ -1,0 +1,30 @@
+name = "gnutls"
+version = "3.8.12"
+release = 1
+summary = "TLS library"
+license = "LGPL-2.1-or-later"
+url = "https://www.gnutls.org/"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--disable-doc",
+  "--disable-tests",
+  "--disable-guile",
+  "--with-default-trust-store-file=/etc/ssl/certs/ca-certificates.crt",
+  "--without-tpm",
+  "--without-tpm2",
+  "--without-zlib",
+  "--without-brotli",
+  "--without-zstd",
+  "--disable-cxx",
+  "--without-idn",
+  "--without-unbound-root-key-file",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "nettle", "libtasn1", "p11-kit", "libunistring", "python"]
+
+[env]
+GTKDOCIZE = "true"
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/g/gnutls28/gnutls28_3.8.12.orig.tar.xz"
+sha256 = "a7b341421bfd459acf7a374ca4af3b9e06608dcd7bd792b2bf470bea012b8e51"

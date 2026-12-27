@@ -1,0 +1,24 @@
+name = "sudo"
+version = "1.9.17p2"
+release = 1
+summary = "Privilege delegation"
+license = "ISC"
+url = "https://www.sudo.ws/"
+build = "autotools"
+configure = [
+  "--with-secure-path=/usr/bin",
+  "--with-env-editor",
+  "--with-passprompt=[sudo]_password_for_%p:",
+  "--disable-nls",
+  "--with-pam",
+]
+makedepends = ["pam", "zlib", "openssl"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/s/sudo/sudo_1.9.17p2.orig.tar.gz"
+sha256 = "4a38a1ab3adb1199257edc2a7c4a2bd714665eb605b04368843b06dada2cfcfb"
+
+[script]
+post = '''
+rm -rf $D/run; chmod 755 $D/usr/lib/sudo; chmod 4755 $D/usr/bin/sudo; sed -i "s/^# %wheel ALL=(ALL:ALL) ALL$/%wheel ALL=(ALL:ALL) ALL/" $D/etc/sudoers
+'''

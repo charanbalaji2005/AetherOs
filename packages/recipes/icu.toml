@@ -1,0 +1,17 @@
+name = "icu"
+version = "78.2"
+release = 1
+summary = "Unicode library"
+license = "Unicode-3.0"
+url = "https://icu.unicode.org/"
+build = "script"
+makedepends = ["gcc", "python"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/i/icu/icu_78.2.orig.tar.gz"
+sha256 = "3e99687b5c435d4b209630e2d2ebb79906c984685e78635078b672e03c89df35"
+
+[script]
+configure = "cd $S; d=$(find . -maxdepth 3 -name runConfigureICU | head -1); cd $(dirname $d); pwd > $W/icu; ./configure --prefix=/usr --libdir=/usr/lib --sbindir=/usr/bin --disable-samples --disable-tests"
+build = "make -C $(cat $W/icu) -j$J"
+install = "make -C $(cat $W/icu) DESTDIR=$D install"

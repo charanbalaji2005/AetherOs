@@ -1,0 +1,19 @@
+name = "opus"
+version = "1.6.1"
+release = 1
+summary = "Opus codec"
+license = "BSD-3-Clause"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--disable-doc",
+  "--disable-extra-programs",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/o/opus/opus_1.6.1.orig.tar.xz"
+sha256 = "001ac615b9f8f8994b229ad2b1a5969ed12ab48b0d154d0af1016a5899cd6ba1"
+
+[script]
+prepare = "cd $S; [ -f configure ] || NOCONFIGURE=1 autoreconf -fi"

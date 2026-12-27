@@ -1,0 +1,24 @@
+name = "power-profiles-daemon"
+version = "0.30"
+release = 1
+summary = "Power profile switching"
+license = "GPL-3.0-or-later"
+build = "meson"
+configure = [
+  "-Dgtk_doc=false",
+  "-Dpylint=disabled",
+  "-Dtests=false",
+  "-Dmanpage=disabled",
+  "-Dbashcomp=disabled",
+  "-Dzshcomp=",
+]
+makedepends = ["meson", "pkgconf", "upower", "polkit", "libgudev", "python-gobject"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/p/power-profiles-daemon/power-profiles-daemon_0.30.orig.tar.bz2"
+sha256 = "528ee5b8ca0a27d8d66128ebf850e23be9571dc130cf2a82dd2463dac7d3a92f"
+
+[script]
+post = '''
+sed -i "/^After=multi-user.target/d" $D/usr/lib/systemd/system/power-profiles-daemon.service
+'''

@@ -1,0 +1,26 @@
+name = "tinysparql"
+version = "3.11.0"
+release = 1
+summary = "Search database"
+license = "LGPL-2.1-or-later"
+build = "meson"
+configure = [
+  "-Dman=false",
+  "-Ddocs=false",
+  "-Dtests=false",
+  "-Dstemmer=disabled",
+  "-Dintrospection=enabled",
+  "-Dvapi=enabled",
+  "-Davahi=disabled",
+  "-Dbash_completion=false",
+]
+makedepends = ["meson", "pkgconf", "sqlite", "glib", "libxml2", "json-glib", "libsoup", "icu", "vala", "python-gobject", "gettext", "dbus", "systemd"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/t/tinysparql/tinysparql_3.11.0.orig.tar.xz"
+sha256 = "95046bdcc1952875a119bc5f3f4a4cda5a1dc7c2659e343d5408a58aaedd6cf5"
+
+[script]
+prepare = '''
+cd $S; sed -i "/subdir(.docs.)/d" meson.build; sed -i "s/^subdir(.web-ide.)/web_ide_gresources = []\nweb_ide_dep = []/" src/meson.build; sed -i "/tracker-webide/d" src/cli/meson.build; sed -i "/tracker-webide.h\|tracker_webide/d" src/cli/tracker-main.c
+'''

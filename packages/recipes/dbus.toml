@@ -1,0 +1,27 @@
+name = "dbus"
+version = "1.16.2"
+release = 1
+summary = "D-Bus message bus"
+license = "GPL-2.0-or-later"
+url = "https://dbus.freedesktop.org/"
+build = "meson"
+configure = [
+  "-Dx11_autolaunch=disabled",
+  "-Ddoxygen_docs=disabled",
+  "-Dxml_docs=disabled",
+  "-Dmodular_tests=disabled",
+  "-Dselinux=disabled",
+  "-Dlibaudit=disabled",
+  "-Dapparmor=enabled",
+  "-Druntime_dir=/run",
+  "-Dsystem_pid_file=/run/dbus/pid",
+  "-Dsystem_socket=/run/dbus/system_bus_socket",
+]
+makedepends = ["systemd", "expat", "apparmor"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/d/dbus/dbus_1.16.2.orig.tar.xz"
+sha256 = "0ba2a1a4b16afe7bceb2c07e9ce99a8c2c3508e5dec290dbb643384bd6beb7e2"
+
+[script]
+post = "chmod 4754 $D/usr/lib/dbus/dbus-daemon-launch-helper 2>/dev/null || true; rm -rf $D/run"

@@ -1,0 +1,24 @@
+name = "btrfs-progs"
+version = "6.17.1"
+release = 1
+summary = "Btrfs tools"
+license = "GPL-2.0-only"
+url = "http://btrfs.wiki.kernel.org/"
+build = "autotools"
+configure = [
+  "--disable-documentation",
+  "--disable-python",
+  "--disable-lzo",
+  "--disable-zoned",
+  "--disable-convert",
+  "--disable-libudev",
+]
+makedepends = ["util-linux", "zlib", "zstd", "pkgconf"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/b/btrfs-progs/btrfs-progs_6.17.1.orig.tar.xz"
+sha256 = "6928c45f6b1c1c26d45924cf4aa51abdb4f21a987e76fcc580a40c86008fcd0f"
+
+[script]
+prepare = "cd $S; [ -f configure ] || ./autogen.sh"
+post = "rm -f $D/usr/lib/*.a"

@@ -1,0 +1,15 @@
+name = "iio-sensor-proxy"
+version = "3.8"
+release = 1
+summary = "Screen rotation and ambient light"
+license = "GPL-3.0-or-later"
+build = "meson"
+configure = [
+  "-Dgtk_doc=false",
+  "-Dgtk-tests=false",
+]
+makedepends = ["meson", "pkgconf", "glib", "libgudev", "polkit", "systemd"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/i/iio-sensor-proxy/iio-sensor-proxy_3.8.orig.tar.bz2"
+sha256 = "cdf9bdb6ef125d6189069d3f6dc9afb301ce5a17213971e65c5e20a57494593d"

@@ -1,0 +1,17 @@
+name = "dracut"
+version = "110"
+release = 1
+summary = "Initramfs generator"
+license = "GPL-2.0-or-later"
+build = "script"
+makedepends = ["kmod", "pkgconf", "cpio", "systemd"]
+depends = ["cpio", "kmod", "systemd", "util-linux", "device-mapper"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/d/dracut/dracut_110.orig.tar.gz"
+sha256 = "6afbc8e02df55a54540c79b4ee77fcb90ed274cd4619cf224449cd1ccee8c59e"
+
+[script]
+configure = "cd $S && ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --systemdsystemunitdir=/usr/lib/systemd/system --disable-documentation"
+build = "make -C $S -j$J enable_documentation=no enable_test=no"
+install = "make -C $S DESTDIR=$D enable_documentation=no enable_test=no install"

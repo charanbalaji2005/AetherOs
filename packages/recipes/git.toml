@@ -1,0 +1,19 @@
+name = "git"
+version = "2.53.0"
+release = 1
+summary = "Version control"
+license = "GPL-2.0-only"
+url = "https://git-scm.com/"
+build = "script"
+makedepends = ["curl", "expat", "openssl", "zlib", "pcre2", "perl", "python", "gettext"]
+depends = ["perl", "curl"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/g/git/git_2.53.0.orig.tar.xz"
+sha256 = "5818bd7d80b061bbbdfec8a433d609dc8818a05991f731ffc4a561e2ca18c653"
+
+[script]
+build = '''
+make -C $S -j$J prefix=/usr gitexecdir=lib/git-core USE_LIBPCRE2=1 NO_TCLTK=1 NO_INSTALL_HARDLINKS=1 CFLAGS="$CFLAGS" LDFLAGS="$LDFLAGS" PERL_PATH=/usr/bin/perl PYTHON_PATH=/usr/bin/python3 all
+'''
+install = "make -C $S prefix=/usr gitexecdir=lib/git-core USE_LIBPCRE2=1 NO_TCLTK=1 NO_INSTALL_HARDLINKS=1 PERL_PATH=/usr/bin/perl PYTHON_PATH=/usr/bin/python3 DESTDIR=$D install"

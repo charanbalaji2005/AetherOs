@@ -1,0 +1,25 @@
+name = "modemmanager"
+version = "1.25.95"
+release = 1
+summary = "Mobile broadband"
+license = "GPL-2.0-or-later"
+url = "https://www.freedesktop.org/wiki/Software/ModemManager/"
+build = "meson"
+configure = [
+  "-Dqmi=false",
+  "-Dmbim=false",
+  "-Dqrtr=false",
+  "-Dtests=false",
+  "-Dgtk_doc=false",
+  "-Dman=false",
+  "-Dintrospection=true",
+  "-Dvapi=true",
+  "-Dbash_completion=false",
+  "-Dpolkit=permissive",
+  "-Dbuiltin_plugins=false",
+]
+makedepends = ["meson", "pkgconf", "libgudev", "polkit", "systemd", "vala", "dbus"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/m/modemmanager/modemmanager_1.25.95.orig.tar.xz"
+sha256 = "4d93ffd677b4c9f7f773197a77bfe2cc40f3a6fea94409f91ffd51dd7c20c64d"

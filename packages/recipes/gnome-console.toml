@@ -1,0 +1,14 @@
+name = "gnome-console"
+version = "49.2"
+release = 1
+summary = "Terminal"
+license = "GPL-3.0-or-later"
+build = "meson"
+configure = [
+  "-Dtests=false",
+]
+makedepends = ["meson", "pkgconf", "vte", "itstool-stub", "libadwaita", "libgtop", "pcre2", "gsettings-desktop-schemas"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/universe/g/gnome-console/gnome-console_49.2.orig.tar.xz"
+sha256 = "27b02ce8e890ff8f53ca85db786b1ae35903f0b6327812f0224dc0b54b1088db"

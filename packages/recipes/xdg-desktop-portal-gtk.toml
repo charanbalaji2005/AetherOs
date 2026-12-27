@@ -1,0 +1,18 @@
+name = "xdg-desktop-portal-gtk"
+version = "1.15.3"
+release = 1
+summary = "GTK portal backend"
+license = "LGPL-2.1-or-later"
+url = "https://flatpak.org/"
+build = "meson"
+configure = [
+  "-Dwallpaper=disabled",
+  "-Dsettings=enabled",
+  "-Dappchooser=enabled",
+  "-Dlockdown=enabled",
+]
+makedepends = ["meson", "pkgconf", "xdg-desktop-portal", "gtk3", "gsettings-desktop-schemas"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/x/xdg-desktop-portal-gtk/xdg-desktop-portal-gtk_1.15.3.orig.tar.xz"
+sha256 = "47a3743d2419a8601e691db37e85bb5fac5ae4b26842177065cd5f22ada23b37"

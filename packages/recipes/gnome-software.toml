@@ -1,0 +1,34 @@
+name = "gnome-software"
+version = "50.0"
+release = 1
+summary = "Application store"
+license = "GPL-2.0-or-later"
+build = "meson"
+configure = [
+  "-Dtests=false",
+  "-Dgudev=true",
+  "-Dpackagekit=false",
+  "-Dpackagekit_autoremove=false",
+  "-Dflatpak=true",
+  "-Dfwupd=false",
+  "-Dmalcontent=false",
+  "-Dsnap=false",
+  "-Drpm_ostree=false",
+  "-Dwebapps=false",
+  "-Dhardcoded_foss_webapps=false",
+  "-Dhardcoded_proprietary_webapps=false",
+  "-Dgtk_doc=false",
+  "-Dman=false",
+  "-Dsysprof=disabled",
+  "-Dexternal_appstream=false",
+  "-Dmogwai=false",
+  "-Deos_updater=false",
+  "-Dopensuse-distro-upgrade=false",
+  "-Ddefault_featured_apps=true",
+]
+makedepends = ["meson", "pkgconf", "flatpak", "appstream", "libxmlb", "itstool-stub", "libadwaita", "libsoup", "json-glib", "gsettings-desktop-schemas", "polkit", "libgudev", "gdk-pixbuf", "glycin"]
+depends = ["flatpak"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/universe/g/gnome-software/gnome-software_50.0.orig.tar.xz"
+sha256 = "3515e2015f235b6abb7a342806008acb1f184c29d9c4ced3581f8ed4c1f1c241"

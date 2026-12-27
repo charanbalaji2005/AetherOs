@@ -1,0 +1,20 @@
+name = "automake"
+version = "1.18.1"
+release = 1
+summary = "Makefile generator"
+license = "GPL-3.0-or-later"
+url = "https://www.gnu.org/software/automake/"
+build = "autotools"
+makedepends = ["perl", "m4", "autoconf"]
+nosplit = true
+
+[env]
+CFLAGS = "-O2 -std=gnu17"
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/a/automake/automake_1.18.1.orig.tar.xz"
+sha256 = "168aa363278351b89af56684448f525a5bce5079d0b6842bd910fdd3f1646887"
+
+[script]
+prepare = ""
+post = ""

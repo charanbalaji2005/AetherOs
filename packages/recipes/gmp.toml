@@ -1,0 +1,26 @@
+name = "gmp"
+version = "6.3.0"
+release = 1
+summary = "Arbitrary precision arithmetic"
+license = "LGPL-3.0-or-later"
+url = "https://gmplib.org/"
+build = "autotools"
+configure = [
+  "--enable-cxx",
+  "--disable-static",
+  "--enable-fat",
+]
+makedepends = ["glibc"]
+
+[env]
+CFLAGS = "-O2 -std=gnu17"
+CXXFLAGS = "-O2"
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/g/gmp/gmp_6.3.0+dfsg.orig.tar.xz"
+sha256 = "bd2966e6d277f79328e894a5a9f3ba3fbf2ed2be81def5f48623e30c23fb1572"
+
+[script]
+prepare = '''
+cd $S && [ -f doc/Makefile.in ] || { sed -i "s@ doc/Makefile@@" configure; sed -i "s/ doc$//;s/ doc / /" Makefile.in; }; true
+'''

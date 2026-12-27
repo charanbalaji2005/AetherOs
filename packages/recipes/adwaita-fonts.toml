@@ -1,0 +1,15 @@
+name = "adwaita-fonts"
+version = "49.0"
+release = 1
+summary = "GNOME interface fonts"
+license = "OFL-1.1"
+build = "script"
+makedepends = ["fontconfig"]
+
+[[source]]
+url = "https://codeload.github.com/GNOME/adwaita-fonts/tar.gz/refs/tags/49.0"
+sha256 = "28000b417bfd3b5ad47df530fb2e7c389f7844a5e9e9392a02d145265a9fa7b3"
+file = "adwaita-fonts-49.0.tar.gz"
+
+[script]
+install = "install -Dm644 -t $D/usr/share/fonts/adwaita $S/mono/*.ttf $S/sans/*.ttf"

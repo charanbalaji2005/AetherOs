@@ -1,0 +1,20 @@
+name = "iputils"
+version = "20250605"
+release = 1
+summary = "ping and friends"
+license = "BSD-3-Clause"
+url = "https://github.com/iputils/iputils/"
+build = "meson"
+configure = [
+  "-DBUILD_MANS=false",
+  "-DUSE_IDN=false",
+  "-DNO_SETCAP_OR_SUID=true",
+  "-DSKIP_TESTS=true",
+  "-DBUILD_ARPING=false",
+  "-DUSE_GETTEXT=false",
+]
+makedepends = ["libcap", "openssl", "meson"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/i/iputils/iputils_20250605.orig.tar.xz"
+sha256 = "2343570656f3cfc191eedd887fd8b5b78f68d0b68e59f2d45b17209cdcfd35a3"

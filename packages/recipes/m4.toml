@@ -1,0 +1,11 @@
+name = "m4"
+version = "1.4.21"
+release = 1
+summary = "Macro processor"
+license = "GPL-3.0-or-later"
+build = "autotools"
+makedepends = ["gcc"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/m/m4/m4_1.4.21.orig.tar.xz"
+sha256 = "f25c6ab51548a73a75558742fb031e0625d6485fe5f9155949d6486a2408ab66"

@@ -1,0 +1,16 @@
+name = "libgweather"
+version = "4.4.4"
+release = 1
+summary = "Weather library"
+license = "GPL-2.0-or-later"
+build = "meson"
+configure = [
+  "-Dgtk_doc=false",
+  "-Dtests=false",
+  "-Denable_vala=true",
+]
+makedepends = ["meson", "pkgconf", "geocode-glib", "libsoup", "libxml2", "gtk4", "python-gobject", "vala"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libg/libgweather4/libgweather4_4.4.4.orig.tar.xz"
+sha256 = "25fdac8cad877004f776b990d1909f0a470d9c2607c9998904fa125954b6b775"

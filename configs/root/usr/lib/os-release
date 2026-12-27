@@ -1,0 +1,10 @@
+NAME="AetherOS"
+ID=aetheros
+PRETTY_NAME="AetherOS 2.1 (Aurora)"
+VERSION="2.1 (Aurora)"
+VERSION_ID=2.1
+VERSION_CODENAME=aurora
+ANSI_COLOR="0;38;2;108;140;255"
+LOGO=aetheros
+HOME_URL="https://github.com/charanbalaji2005/AetherOs"
+BUG_REPORT_URL="https://github.com/charanbalaji2005/AetherOs/issues"

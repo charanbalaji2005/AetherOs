@@ -1,0 +1,17 @@
+name = "containers-config"
+version = "1"
+release = 1
+summary = "Where containers come from and how they are trusted"
+license = "CC0-1.0"
+build = "script"
+makedepends = ["bash"]
+nosplit = true
+
+[script]
+install = '''
+mkdir -p $D/etc/containers/registries.conf.d $D/usr/share/containers
+printf 'unqualified-search-registries = ["docker.io", "quay.io"]\nshort-name-mode = "enforcing"\n' > $D/etc/containers/registries.conf
+printf '{ "default": [ { "type": "insecureAcceptAnything" } ] }\n' > $D/etc/containers/policy.json
+printf '[engine]\nruntime = "crun"\nhelper_binaries_dir = ["/usr/lib/podman", "/usr/bin"]\nconmon_path = ["/usr/bin/conmon"]\n\n[network]\nfirewall_driver = "nftables"\n' > $D/usr/share/containers/containers.conf
+printf '# No paths here: they differ between the administrator and other users.\n[storage]\ndriver = "overlay"\n' > $D/usr/share/containers/storage.conf
+'''

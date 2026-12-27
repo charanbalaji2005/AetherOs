@@ -1,0 +1,15 @@
+name = "libunistring"
+version = "1.3"
+release = 1
+summary = "Unicode strings"
+license = "LGPL-3.0-or-later"
+url = "https://www.gnu.org/software/libunistring/"
+build = "autotools"
+configure = [
+  "--disable-static",
+]
+makedepends = ["gcc"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libu/libunistring/libunistring_1.3.orig.tar.xz"
+sha256 = "f245786c831d25150f3dfb4317cda1acc5e3f79a5da4ad073ddca58886569527"

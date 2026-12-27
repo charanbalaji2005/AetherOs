@@ -1,0 +1,15 @@
+name = "aether-tools"
+version = "2.1.0"
+release = 1
+summary = "AetherOS engine, package manager, installer and command line"
+license = "GPL-3.0-or-later"
+url = "https://github.com/charanbalaji2005/AetherOs"
+build = "script"
+makedepends = ["gcc", "sqlite", "zstd", "pkgconf"]
+depends = ["curl", "polkit", "rsync", "util-linux", "btrfs-progs", "cryptsetup"]
+network = true
+local = ["aether", "configs/root/usr/share/aether"]
+
+[script]
+build = "cd $L/aether && cargo test --release --locked -p aether-core -p aether-pkg -p aether-installer && cargo build --release --locked -p aether-pkg -p aether-engine -p aether-cli -p aether-installer"
+install = "cd $L/aether/target/release && for b in aether aether-pkg aetherd aether-session aether-install; do install -Dm755 $b $D/usr/bin/$b; done"

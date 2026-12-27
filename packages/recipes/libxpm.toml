@@ -1,0 +1,22 @@
+name = "libxpm"
+version = "3.5.17"
+release = 1
+summary = "X11 xpm library"
+license = "MIT"
+url = "https://www.x.org"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--disable-specs",
+  "--disable-docs",
+  "--without-xmlto",
+  "--without-fop",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "xorgproto", "libx11", "libxt", "libxext"]
+
+[env]
+CFLAGS = "-O2 -std=gnu17 -fstack-protector-strong"
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libx/libxpm/libxpm_3.5.17.orig.tar.gz"
+sha256 = "959466c7dfcfcaa8a65055bfc311f74d4c43d9257900f85ab042604d286df0c6"

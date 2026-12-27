@@ -1,0 +1,19 @@
+name = "exiv2"
+version = "0.28.8"
+release = 1
+summary = "Image metadata"
+license = "GPL-2.0-or-later"
+build = "cmake"
+configure = [
+  "-DEXIV2_ENABLE_VIDEO=OFF",
+  "-DEXIV2_ENABLE_NLS=OFF",
+  "-DEXIV2_BUILD_SAMPLES=OFF",
+  "-DEXIV2_BUILD_UNIT_TESTS=OFF",
+  "-DEXIV2_ENABLE_INIH=OFF",
+  "-DEXIV2_ENABLE_BROTLI=OFF",
+]
+makedepends = ["cmake", "pkgconf", "expat", "zlib"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/e/exiv2/exiv2_0.28.8+dfsg.orig.tar.xz"
+sha256 = "2bdac1d276d45c95109f358790ee5192556de32952435894623f51f420936f7d"

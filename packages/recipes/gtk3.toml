@@ -1,0 +1,24 @@
+name = "gtk3"
+version = "3.24.52"
+release = 1
+summary = "GTK 3 toolkit"
+license = "LGPL-2.1-or-later"
+url = "https://www.gtk.org/"
+build = "meson"
+configure = [
+  "-Dbroadway_backend=false",
+  "-Ddemos=false",
+  "-Dexamples=false",
+  "-Dtests=false",
+  "-Dprint_backends=cups,file",
+  "-Dcolord=no",
+  "-Dman=false",
+  "-Dgtk_doc=false",
+  "-Dintrospection=true",
+]
+makedepends = ["meson", "pkgconf", "pango", "cairo", "gdk-pixbuf", "at-spi2-core", "libepoxy", "libxkbcommon", "wayland-protocols", "libxrandr", "libxi", "libxcursor", "libxdamage", "libxinerama", "libxcomposite", "cups", "fribidi"]
+depends = ["adwaita-icon-theme", "gsettings-desktop-schemas", "dconf"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/g/gtk+3.0/gtk+3.0_3.24.52.orig.tar.xz"
+sha256 = "80931fa472a77b9a164f6740e3c0b444fac6770054632d35a7ff9d679e5e7b9f"

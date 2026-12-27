@@ -1,0 +1,18 @@
+name = "cmake"
+version = "4.2.3"
+release = 1
+summary = "CMake build system"
+license = "BSD-3-Clause"
+url = "https://cmake.org/"
+build = "script"
+makedepends = ["gcc", "openssl", "ninja"]
+nosplit = true
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/c/cmake/cmake_4.2.3.orig.tar.gz"
+sha256 = "7efaccde8c5a6b2968bad6ce0fe60e19b6e10701a12fce948c2bf79bac8a11e9"
+
+[script]
+configure = "cd $S && ./bootstrap --prefix=/usr --parallel=$J --no-qt-gui --generator=Ninja -- -DCMAKE_BUILD_TYPE=Release -DBUILD_CursesDialog=OFF"
+build = "ninja -C $S -j$J"
+install = "DESTDIR=$D ninja -C $S install; rm -rf $D/usr/doc"

@@ -1,0 +1,15 @@
+name = "less"
+version = "668"
+release = 1
+summary = "Pager"
+license = "GPL-3.0-or-later"
+url = "http://www.greenwoodsoftware.com/less/"
+build = "autotools"
+makedepends = ["ncurses"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/l/less/less_668.orig.tar.gz"
+sha256 = "2819f55564d86d542abbecafd82ff61e819a3eec967faa36cd3e68f1596a44b8"
+
+[script]
+prepare = "cd $S; [ -f configure ] || autoreconf -fi; [ -f funcs.h ] || make -f Makefile.aut distfiles || true"

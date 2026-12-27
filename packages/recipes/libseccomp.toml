@@ -1,0 +1,19 @@
+name = "libseccomp"
+version = "2.6.0"
+release = 1
+summary = "Syscall filtering"
+license = "LGPL-2.1-only"
+url = "https://github.com/seccomp/libseccomp"
+build = "script"
+makedepends = ["gperf", "automake", "libtool"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libs/libseccomp/libseccomp_2.6.0.orig.tar.gz"
+sha256 = "83b6085232d1588c379dc9b9cae47bb37407cf262e6e74993c61ba72d2a784dc"
+
+[script]
+configure = '''
+cd $S; [ -f configure ] || { sed -i "s/0\.0\.0/2.6.0/" configure.ac; autoreconf -fi; }; ./configure --prefix=/usr --libdir=/usr/lib --disable-static
+'''
+build = "make -C $S -j$J"
+install = "make -C $S DESTDIR=$D install"

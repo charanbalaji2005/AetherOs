@@ -1,0 +1,11 @@
+name = "hicolor-icon-theme"
+version = "0.18"
+release = 1
+summary = "Fallback icon theme"
+license = "GPL-2.0-only"
+build = "meson"
+makedepends = ["meson", "pkgconf"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/h/hicolor-icon-theme/hicolor-icon-theme_0.18.orig.tar.xz"
+sha256 = "db0e50a80aa3bf64bb45cbca5cf9f75efd9348cf2ac690b907435238c3cf81d7"

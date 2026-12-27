@@ -1,0 +1,16 @@
+name = "passt"
+version = "20260120"
+release = 1
+summary = "Networking for containers without administrator rights"
+license = "GPL-2.0-or-later AND BSD-3-Clause"
+url = "https://passt.top"
+build = "script"
+makedepends = ["linux-headers"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/universe/p/passt/passt_0.0~git20260120.386b5f5.orig.tar.xz"
+sha256 = "cc0a86b0ac28e1e5b2a4243bcf7fa84b14dd91c7dc883a78896060111e12d105"
+
+[script]
+build = "make -C $S -j$J prefix=/usr VERSION=20260120"
+install = "make -C $S prefix=/usr DESTDIR=$D VERSION=20260120 install"

@@ -1,0 +1,6 @@
+title = "DevOps"
+summary = "Podman for containers, kubectl for Kubernetes, Git, Go and Python."
+packages = ["podman", "kubectl", "git", "curl", "python", "go"]
+flatpaks = ["io.podman_desktop.PodmanDesktop"]
+extra_download_mib = 600
+notes = "Containers run without administrator rights: podman run -it docker.io/library/alpine. Helm is not packaged yet."

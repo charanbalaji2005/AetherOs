@@ -1,0 +1,15 @@
+name = "alsa-ucm-conf"
+version = "1.2.15.3"
+release = 1
+summary = "Sound card profiles"
+license = "BSD-3-Clause"
+url = "https://www.alsa-project.org/"
+build = "script"
+makedepends = ["gcc"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/a/alsa-ucm-conf/alsa-ucm-conf_1.2.15.3.orig.tar.bz2"
+sha256 = "9f79e813c08fc86cfa46dd75c4fcda1a4a51b482db2607e1fcfaafb92f588a31"
+
+[script]
+install = "mkdir -p $D/usr/share/alsa; cp -r $S/ucm2 $D/usr/share/alsa/"

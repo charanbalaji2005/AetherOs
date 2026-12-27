@@ -1,0 +1,15 @@
+name = "xcb-util-wm"
+version = "0.4.2"
+release = 1
+summary = "XCB helper library"
+license = "MIT"
+url = "https://xcb.freedesktop.org"
+build = "autotools"
+configure = [
+  "--disable-static",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "libxcb", "m4", "xcb-util"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/universe/x/xcb-util-wm/xcb-util-wm_0.4.2.orig.tar.xz"
+sha256 = "62c34e21d06264687faea7edbf63632c9f04d55e72114aa4a57bb95e4f888a0b"

@@ -1,0 +1,19 @@
+name = "bash"
+version = "5.3"
+release = 1
+summary = "The GNU Bourne-Again shell"
+license = "GPL-3.0-or-later"
+url = "http://tiswww.case.edu/php/chet/bash/bashtop.html"
+build = "autotools"
+configure = [
+  "--without-bash-malloc",
+  "--with-installed-readline",
+]
+makedepends = ["readline"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/b/bash/bash_5.3.orig.tar.xz"
+sha256 = "a70de6bb41f5e192534a5a1836b1d7fad9a8d4818a6e1506d70f38441552c17a"
+
+[script]
+post = "ln -s bash $D/usr/bin/sh"

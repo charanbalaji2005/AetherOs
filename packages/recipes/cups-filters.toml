@@ -1,0 +1,20 @@
+name = "cups-filters"
+version = "2.0.1"
+release = 1
+summary = "Print PDF files on any printer"
+license = "Apache-2.0"
+url = "http://www.openprinting.org/"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--disable-mutool",
+  "--disable-foomatic",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "cups", "libcupsfilters", "libppd", "glib", "dbus"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/c/cups-filters/cups-filters_2.0.1.orig.tar.xz"
+sha256 = "39e71de3ce06762b342749f1dc7cba6817738f7bf4d322c1bb9ab10b8569ab80"
+
+[script]
+prepare = "cd $S; [ -f configure ] || NOCONFIGURE=1 autoreconf -fi"

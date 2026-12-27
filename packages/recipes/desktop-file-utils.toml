@@ -1,0 +1,12 @@
+name = "desktop-file-utils"
+version = "0.28"
+release = 1
+summary = "Desktop entry tools"
+license = "GPL-2.0-or-later"
+url = "https://www.freedesktop.org/wiki/Software/desktop-file-utils"
+build = "meson"
+makedepends = ["meson", "pkgconf", "glib"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/d/desktop-file-utils/desktop-file-utils_0.28.orig.tar.xz"
+sha256 = "4401d4e231d842c2de8242395a74a395ca468cd96f5f610d822df33594898a70"

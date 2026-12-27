@@ -1,0 +1,15 @@
+name = "xdg-dbus-proxy"
+version = "0.1.7"
+release = 1
+summary = "D-Bus sandbox proxy"
+license = "LGPL-2.1-or-later"
+build = "meson"
+configure = [
+  "-Dman=disabled",
+  "-Dtests=false",
+]
+makedepends = ["meson", "pkgconf", "glib"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/x/xdg-dbus-proxy/xdg-dbus-proxy_0.1.7.orig.tar.xz"
+sha256 = "3ad3d27ba574e178acb5e4d438ba36ace25e3564f899c36f31c56f82c7adbbe7"

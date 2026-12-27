@@ -1,0 +1,20 @@
+name = "libsndfile"
+version = "1.2.2"
+release = 1
+summary = "Sound files"
+license = "LGPL-2.1-or-later"
+build = "cmake"
+configure = [
+  "-DBUILD_TESTING=OFF",
+  "-DBUILD_PROGRAMS=OFF",
+  "-DBUILD_EXAMPLES=OFF",
+  "-DENABLE_MPEG=OFF",
+  "-DENABLE_EXTERNAL_LIBS=ON",
+  "-DINSTALL_MANPAGES=OFF",
+  "-DENABLE_CPACK=OFF",
+]
+makedepends = ["cmake", "pkgconf", "flac", "libvorbis", "opus", "libogg", "python"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libs/libsndfile/libsndfile_1.2.2.orig.tar.gz"
+sha256 = "ffe12ef8add3eaca876f04087734e6e8e029350082f3251f565fa9da55b52121"

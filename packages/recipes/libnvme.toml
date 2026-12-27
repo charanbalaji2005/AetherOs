@@ -1,0 +1,19 @@
+name = "libnvme"
+version = "1.16.1"
+release = 1
+summary = "NVMe library"
+license = "LGPL-2.1-or-later"
+build = "meson"
+configure = [
+  "-Dpython=disabled",
+  "-Dtests=false",
+  "-Ddocs=false",
+  "-Dlibdbus=disabled",
+  "-Dkeyutils=disabled",
+  "-Dopenssl=enabled",
+]
+makedepends = ["meson", "pkgconf", "json-c", "openssl"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libn/libnvme/libnvme_1.16.1.orig.tar.xz"
+sha256 = "39570e89807296ade6985e08922f874d3799ce89ac1bcb05849a454cdc965710"

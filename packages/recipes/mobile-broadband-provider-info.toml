@@ -1,0 +1,12 @@
+name = "mobile-broadband-provider-info"
+version = "20251101"
+release = 1
+summary = "Mobile operator settings"
+license = "CC-PDDC"
+url = "https://wiki.gnome.org/Projects/NetworkManager/MobileBroadband/ServiceProviders"
+build = "meson"
+makedepends = ["meson", "pkgconf", "libxml2", "libxslt"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/m/mobile-broadband-provider-info/mobile-broadband-provider-info_20251101.orig.tar.bz2"
+sha256 = "6fa60b5e9860a648d7c5b8e4e3f87d6ce6a7622b8a7b5f2d567a9a0d9dddb9f7"

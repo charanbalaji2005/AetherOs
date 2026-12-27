@@ -1,0 +1,20 @@
+name = "libbytesize"
+version = "2.12"
+release = 1
+summary = "Byte size handling"
+license = "LGPL-2.1-or-later"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--without-python3",
+  "--without-gtk-doc",
+  "--without-tools",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "gmp", "mpfr", "pcre2"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libb/libbytesize/libbytesize_2.12.orig.tar.gz"
+sha256 = "e8b39afc6580f5777c9b1c8488e21fcbb60a3effdac7399eef0236185639bc41"
+
+[script]
+prepare = "cd $S; [ -f configure ] || NOCONFIGURE=1 autoreconf -fi"

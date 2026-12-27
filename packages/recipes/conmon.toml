@@ -1,0 +1,19 @@
+name = "conmon"
+version = "2.2.1"
+release = 1
+summary = "Container monitor"
+license = "Apache-2.0"
+url = "https://github.com/containers/conmon"
+build = "script"
+makedepends = ["glib", "systemd", "libseccomp", "pkgconf"]
+
+[[source]]
+url = "https://codeload.github.com/containers/conmon/tar.gz/refs/tags/v2.2.1"
+sha256 = "814fb5979a3a4b8576b1f901e606b482bebb41cb7e57926e6d5765ee786b96d3"
+file = "conmon-2.2.1.tar.gz"
+
+[script]
+build = '''
+make -C $S -j$J PREFIX=/usr CFLAGS="$CFLAGS -std=c17" bin/conmon
+'''
+install = "install -Dm755 $S/bin/conmon $D/usr/bin/conmon"

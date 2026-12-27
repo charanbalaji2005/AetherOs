@@ -1,0 +1,15 @@
+name = "wireless-regdb"
+version = "2026.02.04"
+release = 1
+summary = "Wi-Fi regulatory database"
+license = "ISC"
+url = "https://wireless.wiki.kernel.org/en/developers/regulatory/wireless-regdb"
+build = "script"
+makedepends = ["gcc"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/w/wireless-regdb/wireless-regdb_2026.02.04.orig.tar.gz"
+sha256 = "d7b4bcc83e9c136a241b20249582ddbd44556bd9c2f856818602269c73fe0185"
+
+[script]
+install = "install -Dm644 -t $D/usr/lib/firmware $S/regulatory.db $S/regulatory.db.p7s"

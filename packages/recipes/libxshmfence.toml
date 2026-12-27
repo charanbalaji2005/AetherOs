@@ -1,0 +1,19 @@
+name = "libxshmfence"
+version = "1.3.3"
+release = 1
+summary = "X11 xshmfence library"
+license = "MIT"
+url = "https://gitlab.freedesktop.org/xorg/lib/libxshmfence"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--disable-specs",
+  "--disable-docs",
+  "--without-xmlto",
+  "--without-fop",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "xorgproto", "libx11"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libx/libxshmfence/libxshmfence_1.3.3.orig.tar.gz"
+sha256 = "6233ccd9fa80198835efc3039cdf8086ab2b218b17e77ebdb0a19913fcee58d3"

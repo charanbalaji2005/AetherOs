@@ -1,0 +1,20 @@
+name = "exempi"
+version = "2.6.6"
+release = 1
+summary = "Document metadata"
+license = "BSD-3-Clause"
+url = "https://libopenraw.freedesktop.org/wiki/Exempi"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--disable-unittest",
+  "--disable-samples",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "expat", "zlib"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/e/exempi/exempi_2.6.6.orig.tar.xz"
+sha256 = "900fb9957be2095c78e5111b99c49378adac58161a358f52f93c55126f34eb8f"
+
+[script]
+prepare = "cd $S; [ -f configure ] || NOCONFIGURE=1 autoreconf -fi"

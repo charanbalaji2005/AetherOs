@@ -1,0 +1,4 @@
+auth sufficient pam_rootok.so
+account required pam_permit.so
+# Used by the installer and administrators only, so quality rules are not repeated here.
+password required pam_unix.so yescrypt shadow

@@ -1,0 +1,23 @@
+name = "llvm"
+version = "21.1.8"
+release = 1
+summary = "LLVM code generator (used by software rendering)"
+license = "Apache-2.0 WITH LLVM-exception"
+url = "https://www.llvm.org/"
+build = "script"
+makedepends = ["cmake", "ninja", "python", "zlib", "zstd", "libffi", "libxml2"]
+unset = ["CFLAGS", "CXXFLAGS"]
+
+[split]
+"llvm-libs" = ["usr/lib/libLLVM.*"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/l/llvm-toolchain-21/llvm-toolchain-21_21.1.8.orig.tar.xz"
+sha256 = "d983d6b6ffce1d413a1910a9fd00f794bb99a5ae4c4e7d23d18a99254640f4eb"
+
+[script]
+configure = '''
+cmake -S $S/llvm -B $S/_b -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS_RELEASE="-O2 -pipe -march=x86-64-v2 -DNDEBUG -fno-plt" -DCMAKE_C_FLAGS_RELEASE="-O2 -pipe -march=x86-64-v2 -DNDEBUG" -DLLVM_TARGETS_TO_BUILD=X86 -DLLVM_BUILD_LLVM_DYLIB=ON -DLLVM_LINK_LLVM_DYLIB=ON -DLLVM_ENABLE_RTTI=ON -DLLVM_ENABLE_ASSERTIONS=OFF -DLLVM_ENABLE_FFI=ON -DLLVM_INCLUDE_TESTS=OFF -DLLVM_INCLUDE_BENCHMARKS=OFF -DLLVM_INCLUDE_EXAMPLES=OFF -DLLVM_INCLUDE_DOCS=OFF -DLLVM_BUILD_TOOLS=OFF -DLLVM_BUILD_UTILS=OFF -DLLVM_ENABLE_LIBEDIT=OFF -DLLVM_ENABLE_LIBXML2=OFF -DLLVM_PARALLEL_LINK_JOBS=1 -DLLVM_HOST_TRIPLE=x86_64-pc-linux-gnu
+'''
+build = "ninja -C $S/_b -j$J LLVM llvm-config"
+install = "cd $S/_b; for c in LLVM llvm-headers; do DESTDIR=$D cmake -DCMAKE_INSTALL_COMPONENT=$c -P cmake_install.cmake; done; install -Dm755 bin/llvm-config $D/usr/bin/llvm-config; rm -f $D/usr/lib/libLLVM*.a; test -x $D/usr/bin/llvm-config"

@@ -1,0 +1,21 @@
+name = "libical"
+version = "3.0.20"
+release = 1
+summary = "Calendar library"
+license = "LGPL-2.1-only OR MPL-2.0"
+url = "https://github.com/libical/libical"
+build = "cmake"
+configure = [
+  "-DICAL_GLIB=true",
+  "-DGOBJECT_INTROSPECTION=true",
+  "-DICAL_GLIB_VAPI=true",
+  "-DICAL_BUILD_DOCS=false",
+  "-DLIBICAL_BUILD_TESTING=false",
+  "-DSHARED_ONLY=true",
+  "-DENABLE_GTK_DOC=false",
+]
+makedepends = ["cmake", "pkgconf", "glib", "libxml2", "vala", "perl"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libi/libical3/libical3_3.0.20.orig.tar.gz"
+sha256 = "e73de92f5a6ce84c1b00306446b290a2b08cdf0a80988eca0a2c9d5c3510b4c2"

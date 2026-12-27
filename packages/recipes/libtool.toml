@@ -1,0 +1,22 @@
+name = "libtool"
+version = "2.5.4"
+release = 1
+summary = "Library build helper"
+license = "GPL-3.0-or-later"
+build = "autotools"
+configure = [
+  "--disable-static",
+]
+makedepends = ["perl", "m4"]
+nosplit = true
+
+[env]
+CFLAGS = "-O2 -std=gnu17"
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libt/libtool/libtool_2.5.4.orig.tar.xz"
+sha256 = "d9189031edeaa6aa74695b2aeb80a8c26df50b29d8b72c991667e01adecea42c"
+
+[script]
+prepare = ""
+post = ""

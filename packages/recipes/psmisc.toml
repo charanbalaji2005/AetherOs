@@ -1,0 +1,15 @@
+name = "psmisc"
+version = "23.7"
+release = 1
+summary = "Process tools"
+license = "GPL-2.0-or-later"
+url = "http://psmisc.sf.net/"
+build = "autotools"
+configure = [
+  "--disable-selinux",
+]
+makedepends = ["ncurses"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/p/psmisc/psmisc_23.7.orig.tar.xz"
+sha256 = "58c55d9c1402474065adae669511c191de374b0871eec781239ab400b907c327"

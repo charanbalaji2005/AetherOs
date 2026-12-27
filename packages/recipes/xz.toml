@@ -1,0 +1,15 @@
+name = "xz"
+version = "5.8.3"
+release = 1
+summary = "XZ compression"
+license = "0BSD"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--disable-doc",
+]
+makedepends = ["gcc"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/x/xz-utils/xz-utils_5.8.3.orig.tar.xz"
+sha256 = "fff1ffcf2b0da84d308a14de513a1aa23d4e9aa3464d17e64b9714bfdd0bbfb6"

@@ -1,0 +1,22 @@
+name = "gnome-keyring"
+version = "50.0"
+release = 1
+summary = "Password keyring"
+license = "GPL-2.0-or-later"
+build = "meson"
+configure = [
+  "-Dmanpage=false",
+  "-Dssh-agent=false",
+  "-Ddebug-mode=false",
+  "-Dselinux=disabled",
+  "-Dpam=true",
+  "-Dsystemd=enabled",
+]
+makedepends = ["meson", "pkgconf", "gcr", "pam", "libgcrypt", "systemd", "glib"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/g/gnome-keyring/gnome-keyring_50.0.orig.tar.xz"
+sha256 = "cbd72062c53c9702bc2c4733991ad5f051ca682882b30905a2829bcf1a8ecc7c"
+
+[script]
+post = "rm -f $D/usr/lib/systemd/user/*.la; true"

@@ -1,0 +1,19 @@
+name = "libxcursor"
+version = "1.2.3"
+release = 1
+summary = "X11 xcursor library"
+license = "MIT"
+url = "https://www.x.org"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--disable-specs",
+  "--disable-docs",
+  "--without-xmlto",
+  "--without-fop",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "xorgproto", "libx11", "libxrender", "libxfixes"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libx/libxcursor/libxcursor_1.2.3.orig.tar.gz"
+sha256 = "74e72da27e61cc2cfd2e267c14f500ea47775850048ee0b00362a55c9b60ee9b"

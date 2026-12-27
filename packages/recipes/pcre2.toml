@@ -1,0 +1,22 @@
+name = "pcre2"
+version = "10.46"
+release = 1
+summary = "Regular expressions"
+license = "BSD-3-Clause"
+url = "https://github.com/PCRE2Project/pcre2"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--enable-jit",
+  "--enable-pcre2-16",
+  "--enable-pcre2-32",
+  "--enable-unicode",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/p/pcre2/pcre2_10.46.orig.tar.gz"
+sha256 = "8d28d7f2c3b970c3a4bf3776bcbb5adfc923183ce74bc8df1ebaad8c1985bd07"
+
+[script]
+prepare = "cd $S; [ -f configure ] || NOCONFIGURE=1 autoreconf -fi"

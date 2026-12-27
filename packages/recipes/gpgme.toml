@@ -1,0 +1,22 @@
+name = "gpgme"
+version = "2.0.1"
+release = 1
+summary = "GnuPG library"
+license = "LGPL-2.1-or-later"
+url = "https://gnupg.org/software/gpgme/"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--disable-gpg-test",
+  "--disable-gpgsm-test",
+  "--enable-languages=",
+  "--disable-fd-passing",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "gnupg", "libassuan"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/g/gpgme1.0/gpgme1.0_2.0.1.orig.tar.bz2"
+sha256 = "821ab0695c842eab51752a81980c92b0410c7eadd04103f791d5d2a526784966"
+
+[script]
+prepare = "cd $S; [ -f configure ] || NOCONFIGURE=1 autoreconf -fi"

@@ -1,0 +1,21 @@
+name = "curl"
+version = "8.18.0"
+release = 1
+summary = "URL transfer tool and library"
+license = "curl"
+url = "https://curl.se/"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--with-openssl",
+  "--enable-threaded-resolver",
+  "--with-ca-path=/etc/ssl/certs",
+  "--with-ca-bundle=/etc/ssl/certs/ca-certificates.crt",
+  "--without-libssh2",
+]
+makedepends = ["openssl", "nghttp2", "libpsl", "zlib", "zstd", "ca-certificates", "pkgconf"]
+depends = ["ca-certificates"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/c/curl/curl_8.18.0.orig.tar.gz"
+sha256 = "e9274a5f8ab5271c0e0e6762d2fce194d5f98acc568e4ce816845b2dcc0cf88f"

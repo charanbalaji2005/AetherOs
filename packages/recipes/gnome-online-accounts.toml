@@ -1,0 +1,20 @@
+name = "gnome-online-accounts"
+version = "3.58.0"
+release = 1
+summary = "Online accounts"
+license = "LGPL-2.1-or-later"
+build = "meson"
+configure = [
+  "-Dkerberos=false",
+  "-Dgoabackend=true",
+  "-Dman=false",
+  "-Ddocumentation=false",
+  "-Dvapi=true",
+  "-Dintrospection=true",
+  "-Dfedora=false",
+]
+makedepends = ["meson", "pkgconf", "libadwaita", "librest", "libsecret", "json-glib", "libsoup", "vala", "dbus", "gcr4"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/g/gnome-online-accounts/gnome-online-accounts_3.58.0.orig.tar.xz"
+sha256 = "344d4dff9149a1adc4539417193e1eccc2f76ef40ac24e104ccf58072be55999"

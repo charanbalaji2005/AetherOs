@@ -1,0 +1,20 @@
+name = "expat"
+version = "2.7.4"
+release = 1
+summary = "XML parser"
+license = "MIT"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--without-docbook",
+  "--without-tests",
+  "--without-examples",
+]
+makedepends = ["automake", "libtool"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/e/expat/expat_2.7.4.orig.tar.gz"
+sha256 = "5b356795b889d3e5b379433ece069b8781bf0727f6959ad3bbc9da0c22164f59"
+
+[script]
+prepare = "cd $S; [ -d expat ] && { mv expat .x; find . -maxdepth 1 ! -name .x ! -name . -exec rm -rf {} +; mv .x/* .; }; [ -f configure ] || ./buildconf.sh"

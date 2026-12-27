@@ -1,0 +1,24 @@
+name = "bc"
+version = "1.07.1"
+release = 1
+summary = "Calculator"
+license = "GPL-3.0-or-later"
+url = "https://www.gnu.org/software/bc/"
+build = "autotools"
+configure = [
+  "--with-readline",
+]
+makeargs = ["-j1"]
+makedepends = ["readline"]
+
+[env]
+CFLAGS = "-O2 -std=gnu17"
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/b/bc/bc_1.07.1.orig.tar.gz"
+sha256 = "62adfca89b0a1c0164c2cdca59ca210c1d44c3ffc46daf9931cf4942664cb02a"
+
+[script]
+prepare = '''
+printf '%s\n' '#!/bin/bash' "sed -e '1 s/^/{\"/' -e 's/\$/\",/' -e '2,\$ s/^/\"/' -e '\$ d' -i libmath.h" "sed -e '\$ s/\$/0}/' -i libmath.h" > $S/bc/fix-libmath_h
+'''

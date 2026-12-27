@@ -1,0 +1,14 @@
+name = "lcms2"
+version = "2.17"
+release = 1
+summary = "Colour management"
+license = "MIT"
+build = "meson"
+configure = [
+  "-Dtests=disabled",
+]
+makedepends = ["meson", "pkgconf", "libtiff", "libjpeg-turbo"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/l/lcms2/lcms2_2.17.orig.tar.gz"
+sha256 = "d11af569e42a1baa1650d20ad61d12e41af4fead4aa7964a01f93b08b53ab074"

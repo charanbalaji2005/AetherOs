@@ -1,0 +1,22 @@
+name = "libpsl"
+version = "0.21.2"
+release = 1
+summary = "Public suffix list"
+license = "MIT"
+build = "meson"
+configure = [
+  "-Dbuiltin=true",
+  "-Druntime=no",
+]
+makedepends = ["meson", "python"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libp/libpsl/libpsl_0.21.2.orig.tar.xz"
+sha256 = "11e34380f2c81d6e72c710464aae3b680df4ddcc1007826c630fb03c7ca6aa54"
+
+[[source]]
+url = "https://raw.githubusercontent.com/publicsuffix/list/fb7b2f6c14cfb03225337305b59adbc9a0fadc1e/public_suffix_list.dat"
+sha256 = "7ecd6f01abce58910eafb7c4c6995ef2110c2bb1c492e25744cc0c9f4546d041"
+
+[script]
+prepare = "mkdir -p $S/list; cp $W/public_suffix_list.dat $S/list/"

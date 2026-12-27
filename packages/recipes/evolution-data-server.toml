@@ -1,0 +1,34 @@
+name = "evolution-data-server"
+version = "3.56.2"
+release = 1
+summary = "Calendar and contacts backend"
+license = "LGPL-2.0-or-later"
+build = "cmake"
+configure = [
+  "-DSYSCONF_INSTALL_DIR=/etc",
+  "-DLIBEXEC_INSTALL_DIR=/usr/lib/evolution-data-server",
+  "-DENABLE_OAUTH2_WEBKITGTK=OFF",
+  "-DENABLE_OAUTH2_WEBKITGTK4=OFF",
+  "-DENABLE_GTK=OFF",
+  "-DENABLE_GTK4=OFF",
+  "-DENABLE_GOA=OFF",
+  "-DENABLE_WEATHER=OFF",
+  "-DENABLE_CANBERRA=OFF",
+  "-DENABLE_SMIME=ON",
+  "-DWITH_LIBDB=OFF",
+  "-DWITH_OPENLDAP=OFF",
+  "-DWITH_KRB5=OFF",
+  "-DWITH_PHONENUMBER=OFF",
+  "-DENABLE_INTROSPECTION=ON",
+  "-DENABLE_VALA_BINDINGS=OFF",
+  "-DENABLE_TESTS=OFF",
+  "-DENABLE_INSTALLED_TESTS=OFF",
+  "-DENABLE_GTK_DOC=OFF",
+  "-DENABLE_EXAMPLES=OFF",
+  "-DWITH_SYSTEMDUSERUNITDIR=/usr/lib/systemd/user",
+]
+makedepends = ["cmake", "pkgconf", "nss", "libical", "libsoup", "libsecret", "json-glib", "sqlite", "gperf", "icu", "libxml2", "gettext", "perl"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/e/evolution-data-server/evolution-data-server_3.56.2.orig.tar.xz"
+sha256 = "df4ec29950f29a76eac6fbe0f814c48d2cef7d3fdb905002a4a883dd761ce93c"

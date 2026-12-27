@@ -1,0 +1,24 @@
+name = "xwayland"
+version = "24.1.10"
+release = 1
+summary = "X11 applications on Wayland"
+license = "MIT"
+build = "meson"
+configure = [
+  "-Dxvfb=false",
+  "-Dglamor=true",
+  "-Dxkb_dir=/usr/share/X11/xkb",
+  "-Dxkb_output_dir=/var/lib/xkb",
+  "-Dsecure-rpc=false",
+  "-Dlibdecor=false",
+  "-Ddocs=false",
+  "-Dxwayland_ei=portal",
+  "-Dsystemd_notify=true",
+  "-Ddevel-docs=false",
+]
+makedepends = ["meson", "pkgconf", "libei", "mesa", "libepoxy", "libxfont2", "libxcvt", "libxkbfile", "wayland-protocols", "libdrm", "libxshmfence", "libxau", "libxdmcp", "pixman", "xkbcomp", "systemd", "openssl", "libxcb"]
+depends = ["xkbcomp", "xkeyboard-config"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/x/xwayland/xwayland_24.1.10.orig.tar.xz"
+sha256 = "459762be8ea046c94386687d77a87add6073868bee14f02913eafebb945b7aa0"

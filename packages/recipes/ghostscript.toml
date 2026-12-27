@@ -1,0 +1,20 @@
+name = "ghostscript"
+version = "10.06.0"
+release = 1
+summary = "PostScript and PDF interpreter for printing"
+license = "AGPL-3.0-or-later"
+url = "https://www.ghostscript.com/"
+build = "script"
+makedepends = ["pkgconf", "automake", "zlib", "libpng", "libjpeg-turbo", "libtiff", "freetype", "fontconfig", "lcms2", "openjpeg", "jbig2dec", "cups"]
+depends = ["fontconfig"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/g/ghostscript/ghostscript_10.06.0~dfsg.orig.tar.xz"
+sha256 = "9dbe9aad29de32c4567d607a2ee255fd7e50fb593e86b29695ba1b8ecbf5e515"
+
+[script]
+configure = '''
+cd $S; rm -rf freetype jpeg libpng openjpeg tiff zlib lcms2mt/doc cups/libs xps pcl gpdl; [ -f configure ] || NOCONFIGURE=1 ./autogen.sh; CFLAGS="$CFLAGS -std=gnu17" ./configure --prefix=/usr --sbindir=/usr/bin --sysconfdir=/etc --localstatedir=/var --disable-compile-inits --with-system-libtiff --without-x --disable-gtk --without-tesseract --enable-openjpeg --without-ijs --with-jbig2dec --enable-cups
+'''
+build = "make -C $S -j$J so && make -C $S -j$J"
+install = "make -C $S DESTDIR=$D soinstall install; rm -rf $D/usr/share/ghostscript/*/{doc,examples}; mv $D/usr/bin/gsc $D/usr/bin/gs 2>/dev/null || true"

@@ -1,0 +1,18 @@
+# Packages aether-pkg will never remove.
+aether-system
+aether-tools
+glibc
+bash
+coreutils
+systemd
+dbus
+linux
+util-linux
+gnome-shell
+gdm
+networkmanager
+polkit
+pam
+shadow
+grub
+dracut

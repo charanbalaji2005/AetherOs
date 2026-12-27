@@ -1,0 +1,15 @@
+name = "zstd"
+version = "1.5.7"
+release = 1
+summary = "Zstandard compression"
+license = "BSD-3-Clause"
+build = "script"
+makedepends = ["zlib"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libz/libzstd/libzstd_1.5.7+dfsg.orig.tar.xz"
+sha256 = "0c092ef267edce57ba7f3f2645c861f72eaf5e76273c6c3632869423464b90a5"
+
+[script]
+build = "make -C $S/lib -j$J prefix=/usr lib-release; make -C $S/programs -j$J prefix=/usr zstd-release"
+install = "make -C $S/lib prefix=/usr DESTDIR=$D install; make -C $S/programs prefix=/usr DESTDIR=$D install; rm -f $D/usr/lib/libzstd.a"

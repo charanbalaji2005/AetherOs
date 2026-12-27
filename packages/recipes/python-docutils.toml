@@ -1,0 +1,11 @@
+name = "python-docutils"
+version = "0.22.4"
+release = 1
+summary = "rst2man"
+license = "BSD-2-Clause"
+build = "python"
+makedepends = ["python-flit-core", "python-setuptools", "python-wheel"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/p/python-docutils/python-docutils_0.22.4+dfsg.orig.tar.xz"
+sha256 = "409e1db46b932a4e440fa42666bfb3c9549325d47d4a3c96af13893b65566bdc"

@@ -1,0 +1,20 @@
+name = "gexiv2"
+version = "0.16.0"
+release = 1
+summary = "Image metadata for GLib"
+license = "GPL-2.0-or-later"
+url = "https://gitlab.gnome.org/GNOME/gexiv2"
+build = "meson"
+configure = [
+  "-Dtests=false",
+  "-Dgtk_doc=false",
+  "-Dintrospection=true",
+  "-Dvapi=true",
+  "-Dpython3=false",
+]
+makedepends = ["meson", "pkgconf", "exiv2", "glib", "vala", "python-gobject"]
+
+[[source]]
+url = "https://codeload.github.com/GNOME/gexiv2/tar.gz/refs/tags/0.16.0"
+sha256 = "a4dc42309a3acad60126fca0effd4bd196b821e3e3d93b99b1b196252b0b04f6"
+file = "gexiv2-0.16.0.tar.gz"

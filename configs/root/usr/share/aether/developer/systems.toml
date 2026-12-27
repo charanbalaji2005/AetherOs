@@ -1,0 +1,4 @@
+title = "Systems programming"
+summary = "GCC, Make, CMake, Meson, Ninja and the C library headers."
+packages = ["gcc", "binutils", "make", "cmake", "meson", "ninja", "pkgconf", "git", "autoconf", "automake", "libtool", "glibc", "linux-headers"]
+notes = "Rust is best installed from https://rustup.rs; it uses the GCC linker installed here."

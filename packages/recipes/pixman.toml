@@ -1,0 +1,16 @@
+name = "pixman"
+version = "0.46.4"
+release = 1
+summary = "Pixel manipulation"
+license = "MIT"
+build = "meson"
+configure = [
+  "-Dtests=disabled",
+  "-Ddemos=disabled",
+  "-Dgtk=disabled",
+]
+makedepends = ["meson", "pkgconf"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/p/pixman/pixman_0.46.4.orig.tar.gz"
+sha256 = "d09c44ebc3bd5bee7021c79f922fe8fb2fb57f7320f55e97ff9914d2346a591c"

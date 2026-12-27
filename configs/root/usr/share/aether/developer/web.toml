@@ -1,0 +1,6 @@
+title = "Web development"
+summary = "Git, SQLite and Python, plus VS Code. Node.js, PostgreSQL and other servers run in containers."
+packages = ["git", "sqlite", "python", "curl"]
+flatpaks = ["com.visualstudio.code"]
+extra_download_mib = 450
+notes = "Install Node.js in your home folder with nvm or fnm so that projects can pin their own version."

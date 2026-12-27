@@ -1,0 +1,19 @@
+name = "gperf"
+version = "3.3"
+release = 1
+summary = "Perfect hash generator"
+license = "GPL-3.0-or-later"
+build = "autotools"
+makedepends = ["perl", "m4"]
+nosplit = true
+
+[env]
+CFLAGS = "-O2 -std=gnu17"
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/universe/g/gperf/gperf_3.3.orig.tar.gz"
+sha256 = "fd87e0aba7e43ae054837afd6cd4db03a3f2693deb3619085e6ed9d8d9604ad8"
+
+[script]
+prepare = ""
+post = ""

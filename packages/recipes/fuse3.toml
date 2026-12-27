@@ -1,0 +1,19 @@
+name = "fuse3"
+version = "3.18.2"
+release = 1
+summary = "Filesystems in userspace"
+license = "LGPL-2.1-only"
+build = "meson"
+configure = [
+  "-Dexamples=false",
+  "-Dtests=false",
+  "-Dinitscriptdir=",
+]
+makedepends = ["meson", "pkgconf", "systemd"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/f/fuse3/fuse3_3.18.2.orig.tar.gz"
+sha256 = "f01de85717e20adf5f98aff324acd85dd73d61a5ca3834d573dcf0bd6e54a298"
+
+[script]
+post = "chmod 4755 $D/usr/bin/fusermount3; rm -rf $D/dev"

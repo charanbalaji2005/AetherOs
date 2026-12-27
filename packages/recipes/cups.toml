@@ -1,0 +1,20 @@
+name = "cups"
+version = "2.4.16"
+release = 2
+summary = "Printing system"
+license = "Apache-2.0"
+url = "https://github.com/OpenPrinting/cups/"
+build = "script"
+makedepends = ["openssl", "pam", "zlib", "systemd", "dbus", "pkgconf", "avahi"]
+depends = ["avahi", "cups-filters"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/c/cups/cups_2.4.16.orig.tar.gz"
+sha256 = "0339587204b4f9428dd0592eb301dec0bf9ea6ea8dce5d9690d56be585aba92d"
+
+[script]
+configure = '''
+cd $S && ./configure --prefix=/usr --libdir=/usr/lib --sbindir=/usr/bin --sysconfdir=/etc --localstatedir=/var --with-tls=openssl --with-dnssd=avahi --disable-libusb --with-system-groups=wheel --with-rcdir=no --with-docdir=/usr/share/cups/doc --with-rundir=/run/cups --enable-systemd CFLAGS="$CFLAGS"
+'''
+build = "make -C $S -j$J"
+install = "make -C $S BUILDROOT=$D install; rm -rf $D/run $D/etc/init.d $D/etc/pam.d"

@@ -1,0 +1,12 @@
+name = "which-stub"
+version = "1"
+release = 1
+summary = "The which command"
+license = "0BSD"
+build = "script"
+makedepends = ["bash"]
+
+[script]
+install = '''
+mkdir -p $D/usr/bin; printf "#!/bin/sh\n# POSIX which\nr=0; for a; do case \$a in -*) ;; *) command -v \"\$a\" || r=1;; esac; done; exit \$r\n" > $D/usr/bin/which; chmod 755 $D/usr/bin/which
+'''

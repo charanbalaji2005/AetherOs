@@ -1,0 +1,17 @@
+name = "cairo"
+version = "1.18.4"
+release = 1
+summary = "2D graphics"
+license = "LGPL-2.1-only OR MPL-1.1"
+build = "meson"
+configure = [
+  "-Dtests=disabled",
+  "-Dgtk_doc=false",
+  "-Dspectre=disabled",
+  "-Dsymbol-lookup=disabled",
+]
+makedepends = ["meson", "pkgconf", "pixman", "fontconfig", "freetype", "libpng", "glib", "libx11", "libxext", "libxrender", "libxcb"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/c/cairo/cairo_1.18.4.orig.tar.xz"
+sha256 = "445ed8208a6e4823de1226a74ca319d3600e83f6369f99b14265006599c32ccb"

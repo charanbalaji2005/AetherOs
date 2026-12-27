@@ -1,0 +1,21 @@
+name = "lua"
+version = "5.4.8"
+release = 1
+summary = "Lua interpreter"
+license = "MIT"
+url = "http://www.lua.org"
+build = "script"
+makedepends = ["readline"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/l/lua5.4/lua5.4_5.4.8.orig.tar.gz"
+sha256 = "4f18ddae154e793e46eeab727c59ef1c0c0c2b744e7b94219710d76f530629ae"
+
+[script]
+build = '''
+cd $S; ls | head -40; f=$(find . -name Makefile -path "*src*" | head -1); d=$(dirname $f); make -C $d a CC=gcc MYCFLAGS="-fPIC $CFLAGS -DLUA_COMPAT_5_3 -DLUA_USE_LINUX" ; cd $d; gcc -shared -Wl,-soname,liblua5.4.so.5.4 -o liblua5.4.so.5.4.8 $(ls *.o | grep -vE "^(lua|luac)\.o") -lm -ldl; make lua CC=gcc MYCFLAGS="-fPIC $CFLAGS -DLUA_USE_LINUX" MYLIBS="-ldl -lm" MYLDFLAGS="-Wl,-E"; echo $PWD > $W/luadir
+'''
+install = '''
+cd $(cat $W/luadir); install -Dm755 liblua5.4.so.5.4.8 $D/usr/lib/liblua5.4.so.5.4.8; ln -s liblua5.4.so.5.4.8 $D/usr/lib/liblua5.4.so.5.4; ln -s liblua5.4.so.5.4 $D/usr/lib/liblua5.4.so; install -Dm755 lua $D/usr/bin/lua; install -Dm644 -t $D/usr/include lua.h luaconf.h lualib.h lauxlib.h $(find $S -name lua.hpp | head -1)
+mkdir -p $D/usr/lib/pkgconfig; printf 'prefix=/usr\nName: Lua\nDescription: Lua\nVersion: 5.4.8\nLibs: -llua5.4 -lm -ldl\nCflags: -I/usr/include\n' > $D/usr/lib/pkgconfig/lua5.4.pc; ln -s lua5.4.pc $D/usr/lib/pkgconfig/lua.pc
+'''

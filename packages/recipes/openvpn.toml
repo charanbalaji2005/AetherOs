@@ -1,0 +1,17 @@
+name = "openvpn"
+version = "2.7.0"
+release = 1
+summary = "OpenVPN client and server"
+license = "GPL-2.0-only"
+url = "https://openvpn.net/community/"
+build = "autotools"
+configure = [
+  "--disable-lzo",
+  "--enable-systemd",
+  "--enable-pam-auth-plugin",
+]
+makedepends = ["pkgconf", "openssl", "lz4", "libnl", "libcap-ng", "pam", "systemd", "linux-headers", "python-docutils"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/o/openvpn/openvpn_2.7.0.orig.tar.gz"
+sha256 = "2f0e10eb272be61e8fb25fe1cfa20875ff30ac857ef1418000c02290bd6dfa45"

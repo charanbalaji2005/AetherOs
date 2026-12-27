@@ -1,0 +1,21 @@
+name = "alsa-lib"
+version = "1.2.15.3"
+release = 1
+summary = "ALSA client library"
+license = "LGPL-2.1-or-later"
+url = "https://www.alsa-project.org/"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--without-debug",
+  "--disable-python",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext"]
+depends = ["alsa-ucm-conf"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/a/alsa-lib/alsa-lib_1.2.15.3.orig.tar.bz2"
+sha256 = "7b079d614d582cade7ab8db2364e65271d0877a37df8757ac4ac0c8970be861e"
+
+[script]
+prepare = "cd $S; [ -f configure ] || NOCONFIGURE=1 autoreconf -fi"

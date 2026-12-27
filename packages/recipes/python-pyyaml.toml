@@ -1,0 +1,20 @@
+name = "python-pyyaml"
+version = "6.0.3"
+release = 1
+summary = "YAML for Python"
+license = "MIT"
+url = "https://github.com/yaml/pyyaml"
+build = "python"
+makedepends = ["python-setuptools", "python-wheel"]
+
+[env]
+PYYAML_FORCE_LIBYAML = "0"
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/p/pyyaml/pyyaml_6.0.3.orig.tar.gz"
+sha256 = "d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f"
+
+[script]
+prepare = '''
+cd $S; sed -i "/requires/s/, 'cython[^']*'//; /requires/s/\"Cython[^\"]*\"//" pyproject.toml; rm -rf yaml/_yaml.pyx; true
+'''

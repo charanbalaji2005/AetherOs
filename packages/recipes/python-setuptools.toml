@@ -1,0 +1,12 @@
+name = "python-setuptools"
+version = "78.1.1"
+release = 1
+summary = "Python packaging"
+license = "MIT"
+url = "https://pypi.python.org/pypi/setuptools"
+build = "python"
+makedepends = ["python"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/s/setuptools/setuptools_78.1.1.orig.tar.gz"
+sha256 = "fcc17fd9cd898242f6b4adfaca46137a9edef687f43e6f78469692a5e70d851d"

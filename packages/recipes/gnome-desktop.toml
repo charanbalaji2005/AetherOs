@@ -1,0 +1,23 @@
+name = "gnome-desktop"
+version = "44.5"
+release = 1
+summary = "GNOME desktop library"
+license = "GPL-2.0-or-later AND LGPL-2.0-or-later"
+build = "meson"
+configure = [
+  "-Ddesktop_docs=false",
+  "-Dgtk_doc=false",
+  "-Dintrospection=true",
+  "-Dudev=enabled",
+  "-Dsystemd=enabled",
+  "-Dlegacy_library=false",
+  "-Dbuild_gtk4=true",
+  "-Dinstalled_tests=false",
+  "-Ddebug_tools=false",
+]
+makedepends = ["meson", "pkgconf", "gtk4", "libseccomp", "libxkbcommon", "xkeyboard-config", "iso-codes", "gsettings-desktop-schemas", "systemd", "fontconfig"]
+depends = ["bubblewrap", "iso-codes"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/g/gnome-desktop/gnome-desktop_44.5.orig.tar.xz"
+sha256 = "20e0995a6e3a03e8c1026c5a27bc3f45e69ffcc392ad743dcab6107a541d232f"

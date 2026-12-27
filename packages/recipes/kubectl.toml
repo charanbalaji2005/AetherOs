@@ -1,0 +1,21 @@
+name = "kubectl"
+version = "1.38.0"
+release = 1
+summary = "Control Kubernetes clusters"
+license = "Apache-2.0"
+url = "https://kubernetes.io"
+build = "script"
+makedepends = ["go"]
+nostrip = true
+jobs = 2
+
+[[source]]
+url = "https://codeload.github.com/kubernetes/kubernetes/tar.gz/refs/tags/v1.38.0"
+sha256 = "830b964b2f7a2c940c4f04dca24e15f2b47de40190f76d6a5be0e09dc8f949ac"
+file = "kubernetes-1.38.0.tar.gz"
+
+[script]
+build = '''
+export GOFLAGS="-mod=vendor -trimpath -buildvcs=false" GOTOOLCHAIN=local GOCACHE=/build/.gocache GOPATH=/build/.gopath CGO_ENABLED=1 CGO_CFLAGS="$CFLAGS" CGO_LDFLAGS="$LDFLAGS"; cd $S; X=k8s.io/component-base/version; go build -p $J -o kubectl.bin -ldflags "-s -w -X $X.gitVersion=v1.38.0 -X $X.gitMajor=1 -X $X.gitMinor=38 -X $X.gitTreeState=archive" ./cmd/kubectl
+'''
+install = "install -Dm755 $S/kubectl.bin $D/usr/bin/kubectl; mkdir -p $D/usr/share/bash-completion/completions; $D/usr/bin/kubectl completion bash > $D/usr/share/bash-completion/completions/kubectl"

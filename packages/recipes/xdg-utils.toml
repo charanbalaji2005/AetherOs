@@ -1,0 +1,18 @@
+name = "xdg-utils"
+version = "1.2.1"
+release = 1
+summary = "Desktop integration scripts"
+license = "MIT"
+url = "https://www.freedesktop.org/wiki/Software/xdg-utils/"
+build = "script"
+makedepends = ["coreutils", "sed", "grep", "gawk"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/x/xdg-utils/xdg-utils_1.2.1.orig.tar.gz"
+sha256 = "f6b648c064464c2636884c05746e80428110a576f8daacf46ef2e554dcfdae75"
+
+[script]
+build = '''
+cd $S/scripts; for f in xdg-*.in; do b=${f%.in}; awk '/#@xdg-utils-common@/{while((getline l < "xdg-utils-common.in")>0) print l; next} {print}' $f > $b; done
+'''
+install = "cd $S/scripts; for b in xdg-open xdg-mime xdg-email xdg-settings xdg-desktop-menu xdg-icon-resource xdg-screensaver xdg-desktop-icon; do install -Dm755 $b $D/usr/bin/$b; done"

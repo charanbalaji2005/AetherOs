@@ -1,0 +1,14 @@
+name = "manuals"
+version = "1"
+release = 1
+summary = "Manual pages for the command line"
+license = "CC0-1.0"
+build = "script"
+makedepends = ["bash"]
+depends = ["mandoc", "bash-doc", "coreutils-doc", "util-linux-doc", "grep-doc", "sed-doc", "gawk-doc", "findutils-doc", "diffutils-doc", "gzip-doc", "xz-doc", "less-doc", "nano-doc", "procps-doc", "psmisc-doc", "iproute2-doc", "curl-doc", "openssh-doc", "systemd-doc", "sudo-doc", "networkmanager-doc", "nftables-doc", "rsync-doc", "e2fsprogs-doc"]
+nosplit = true
+
+[script]
+install = '''
+mkdir -p $D/usr/share/doc/manuals; echo "Installs the manual pages of the usual commands. Read one with: man ls" > $D/usr/share/doc/manuals/README
+'''

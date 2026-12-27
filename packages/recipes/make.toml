@@ -1,0 +1,16 @@
+name = "make"
+version = "4.4.1"
+release = 1
+summary = "Build automation"
+license = "GPL-3.0-or-later"
+build = "autotools"
+makedepends = ["gcc"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/m/make-dfsg/make-dfsg_4.4.1.orig.tar.xz"
+sha256 = "3b16b00ea1079af9f8096bbc71ff7cc00c249fc6a862003da3c42308a0adb0fe"
+
+[script]
+prepare = '''
+cd $S; [ -f doc/Makefile.in ] || { mkdir -p doc; touch doc/make.1; sed -i "s@ doc/Makefile@@g" configure; sed -i -E "/^SUBDIRS|^DIST_SUBDIRS/s/ doc( |\$)/ /" Makefile.in; }; true
+'''

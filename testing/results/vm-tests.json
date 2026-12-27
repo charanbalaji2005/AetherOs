@@ -1,0 +1,194 @@
+{
+ "image": "AetherOS-2.1-beta1-x86_64.iso",
+ "sha256": "4a4847f1532c2d5805ac94d5d8bde4acbd94c1f1c378fd3b2e1216923c344aef",
+ "date": "2026-12-27",
+ "environment": "QEMU, software emulation (no KVM), 2 virtual CPUs, 3-4 GB memory",
+ "suites": {
+  "features": [
+   {
+    "test": "features: installs",
+    "ok": true
+   },
+   {
+    "test": "features: starts from its own disk with no failed services",
+    "ok": true
+   },
+   {
+    "test": "features: account, name and time zone set; live leftovers gone",
+    "ok": true
+   },
+   {
+    "test": "features: Podman, kubectl and Go install and run",
+    "ok": true
+   },
+   {
+    "test": "features: a container runs without administrator rights",
+    "ok": true
+   },
+   {
+    "test": "features: containers find each other by name",
+    "ok": true
+   },
+   {
+    "test": "features: a Go program compiles and runs",
+    "ok": true
+   },
+   {
+    "test": "features: manual pages",
+    "ok": true
+   },
+   {
+    "test": "features: an older version of a file comes back from a home snapshot",
+    "ok": true
+   },
+   {
+    "test": "features: an OpenVPN tunnel carries traffic",
+    "ok": true
+   },
+   {
+    "test": "features: GNOME's network settings accept an OpenVPN file",
+    "ok": true
+   },
+   {
+    "test": "features: a network printer is found and prints a PDF",
+    "ok": true
+   },
+   {
+    "test": "features: sharing a connection (hotspot) starts and opens the firewall for it",
+    "ok": true
+   },
+   {
+    "test": "features: PDF viewer",
+    "ok": true
+   },
+   {
+    "test": "features: NVIDIA modules match this kernel (no card here to drive)",
+    "ok": true
+   },
+   {
+    "test": "features: NVIDIA libraries have everything they need",
+    "ok": true
+   },
+   {
+    "test": "features: still starts cleanly with all of it installed",
+    "ok": true
+   }
+  ],
+  "encrypted": [
+   {
+    "test": "encrypted: installs",
+    "ok": true
+   },
+   {
+    "test": "encrypted: starts from its own disk with no failed services",
+    "ok": true
+   },
+   {
+    "test": "encrypted: account, name and time zone set; live leftovers gone",
+    "ok": true
+   },
+   {
+    "test": "encrypted: root is on LUKS2",
+    "ok": true
+   },
+   {
+    "test": "encrypted: start-up image has the splash, disk unlocking and microcode",
+    "ok": true
+   },
+   {
+    "test": "encrypted: shuts down cleanly",
+    "ok": true
+   }
+  ],
+  "live": [
+   {
+    "test": "live: starts from UEFI with no failed services",
+    "ok": true
+   },
+   {
+    "test": "live: identifies as AetherOS",
+    "ok": true
+   },
+   {
+    "test": "live: kernel mitigations active",
+    "ok": true
+   },
+   {
+    "test": "live: AppArmor on",
+    "ok": true
+   },
+   {
+    "test": "live: firewall loaded",
+    "ok": true
+   },
+   {
+    "test": "live: root is locked",
+    "ok": true
+   },
+   {
+    "test": "live: engine running and profile chosen",
+    "ok": true
+   },
+   {
+    "test": "live: compressed swap active",
+    "ok": true
+   },
+   {
+    "test": "live: network up",
+    "ok": true
+   },
+   {
+    "test": "live: GNOME Shell session running",
+    "ok": true
+   },
+   {
+    "test": "live: pipewire.service active",
+    "ok": true
+   },
+   {
+    "test": "live: wireplumber.service active",
+    "ok": true
+   },
+   {
+    "test": "live: aether-session.service active",
+    "ok": true
+   },
+   {
+    "test": "live: Wayland session",
+    "ok": true
+   },
+   {
+    "test": "live: sound card available",
+    "ok": true
+   },
+   {
+    "test": "live: boot time and memory recorded",
+    "ok": true
+   },
+   {
+    "test": "live: a second account can run programs",
+    "ok": true
+   },
+   {
+    "test": "live: another user cannot install packages",
+    "ok": true
+   },
+   {
+    "test": "live: another user cannot change settings",
+    "ok": true
+   },
+   {
+    "test": "live: another user cannot run the installer",
+    "ok": true
+   },
+   {
+    "test": "live: another user cannot use sudo",
+    "ok": true
+   }
+  ]
+ },
+ "not_repeated_on_this_image": {
+  "secureboot": "9 of 9 passed on an earlier 2.1 build of the same day",
+  "packages, ext4, bios, dualboot": "passed on 2.0; see vm-tests-2.0.json"
+ }
+}

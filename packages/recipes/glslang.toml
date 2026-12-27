@@ -1,0 +1,15 @@
+name = "glslang"
+version = "16.2.0"
+release = 1
+summary = "GLSL compiler"
+license = "BSD-3-Clause"
+build = "cmake"
+configure = [
+  "-DENABLE_OPT=OFF",
+  "-DGLSLANG_TESTS=OFF",
+]
+makedepends = ["cmake", "pkgconf"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/universe/g/glslang/glslang_16.2.0.orig.tar.gz"
+sha256 = "01985335785c97906a91afe3cb5ee015997696181ec6c125bab5555602ba08e2"

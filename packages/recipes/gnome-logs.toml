@@ -1,0 +1,14 @@
+name = "gnome-logs"
+version = "49.0"
+release = 1
+summary = "System log viewer"
+license = "GPL-3.0-or-later"
+build = "meson"
+configure = [
+  "-Dman=false",
+]
+makedepends = ["meson", "pkgconf", "itstool-stub", "libadwaita", "systemd", "gsettings-desktop-schemas", "blueprint-compiler"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/g/gnome-logs/gnome-logs_49.0.orig.tar.xz"
+sha256 = "f8f579eb0bb6d9a8d6ae5ee1423f9447af91200785178b50bbadd4ac2d255d45"

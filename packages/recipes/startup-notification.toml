@@ -1,0 +1,18 @@
+name = "startup-notification"
+version = "0.12"
+release = 1
+summary = "Startup feedback"
+license = "LGPL-2.0-or-later"
+url = "https://www.freedesktop.org/wiki/Software/startup-notification/"
+build = "autotools"
+configure = [
+  "--disable-static",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "libx11", "xcb-util", "libsm"]
+
+[env]
+CFLAGS = "-O2 -std=gnu17"
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/s/startup-notification/startup-notification_0.12.orig.tar.gz"
+sha256 = "3c391f7e930c583095045cd2d10eb73a64f085c7fde9d260f2652c7cb3cfbe4a"

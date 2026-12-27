@@ -1,0 +1,17 @@
+name = "gnome-bluetooth"
+version = "47.1"
+release = 1
+summary = "Bluetooth for GNOME"
+license = "GPL-2.0-or-later"
+build = "meson"
+configure = [
+  "-Dgtk_doc=false",
+  "-Dintrospection=true",
+  "-Dsendto=false",
+]
+makedepends = ["meson", "pkgconf", "gtk4", "libadwaita", "gsound", "libnotify", "upower", "systemd", "bluez"]
+depends = ["bluez"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/g/gnome-bluetooth/gnome-bluetooth_47.1.orig.tar.xz"
+sha256 = "03e3e7403a15108ffc1496210a1da5c2961b2834a5c07eccc7a3f493195daba3"

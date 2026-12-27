@@ -1,0 +1,17 @@
+name = "libfyaml"
+version = "0.9.4"
+release = 1
+summary = "YAML 1.2 library"
+license = "MIT"
+build = "autotools"
+configure = [
+  "--disable-static",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libf/libfyaml/libfyaml_0.9.4.orig.tar.gz"
+sha256 = "e76b79f0e98dc9a143c57bc4b7dfce27e0155deee4c373a86059d0599cbcc29e"
+
+[script]
+prepare = "cd $S; echo 0.9.4 > .tarball-version; [ -f configure ] || autoreconf -fi"

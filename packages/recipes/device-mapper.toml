@@ -1,0 +1,30 @@
+name = "device-mapper"
+version = "2.03.31"
+release = 1
+summary = "Device mapper library"
+license = "LGPL-2.1-only"
+url = "https://sourceware.org/lvm2/"
+build = "autotools"
+configure = [
+  "--enable-pkgconfig",
+  "--enable-udev_sync",
+  "--enable-udev_rules",
+  "--with-confdir=/etc",
+  "--with-default-dm-run-dir=/run",
+  "--with-udevdir=/usr/lib/udev/rules.d",
+  "--with-systemdsystemunitdir=/usr/lib/systemd/system",
+  "--disable-selinux",
+  "--disable-readline",
+]
+makedepends = ["libudev-bootstrap", "libaio", "util-linux"]
+
+[env]
+CFLAGS = "-O2 -std=gnu17"
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/l/lvm2/lvm2_2.03.31.orig.tar.xz"
+sha256 = "5541d15f739bc62263b551b1d8091ea8fc889a31ed20cdc58ff9f7192d8ecd4a"
+
+[script]
+build = "make -C $S -j$J device-mapper"
+install = "make -C $S DESTDIR=$D install_device-mapper"

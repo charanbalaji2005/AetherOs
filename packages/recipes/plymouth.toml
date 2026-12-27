@@ -1,0 +1,30 @@
+name = "plymouth"
+version = "24.004.60"
+release = 1
+summary = "Boot splash"
+license = "GPL-2.0-or-later"
+url = "https://www.freedesktop.org/wiki/Software/Plymouth"
+build = "meson"
+configure = [
+  "--libexecdir=/usr/lib",
+  "-Dgtk=disabled",
+  "-Dtracing=false",
+  "-Ddocs=false",
+  "-Dudev=enabled",
+  "-Dlogo=/usr/share/pixmaps/aetheros-logo.png",
+  "-Dsystemd-integration=true",
+  "-Drelease-file=/etc/os-release",
+  "-Dbackground-start-color-stop=0x0b1020",
+  "-Dbackground-end-color-stop=0x0b1020",
+]
+makedepends = ["meson", "pkgconf", "libpng", "freetype", "libdrm", "systemd", "pango", "libevdev", "libxkbcommon", "xkeyboard-config"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/p/plymouth/plymouth_24.004.60+git20250831.4a3c171d.orig.tar.xz"
+sha256 = "1ebcbc43814c21e6a9a5f2e6508b7cb7d8fe5a85c422040e87d5c426184d6a42"
+
+[script]
+prepare = '''
+printf "#!/bin/sh\necho 24.004.60\n" > $S/scripts/generate-version.sh
+'''
+post = "rm -f $D/etc/plymouth/plymouthd.conf; test -x $D/usr/lib/plymouth/plymouth-populate-initrd; echo UseSimpledrm=1 >> $D/usr/share/plymouth/plymouthd.defaults"

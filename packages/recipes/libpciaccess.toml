@@ -1,0 +1,11 @@
+name = "libpciaccess"
+version = "0.18.1"
+release = 1
+summary = "PCI access library"
+license = "MIT"
+build = "meson"
+makedepends = ["meson", "pkgconf"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libp/libpciaccess/libpciaccess_0.18.1.orig.tar.gz"
+sha256 = "f31889dfb54c1b0ba114ce0eebc360bdbe14392b209ca94cb019c2bb736a6b9a"

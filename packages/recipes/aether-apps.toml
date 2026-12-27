@@ -1,0 +1,15 @@
+name = "aether-apps"
+version = "2.1.0"
+release = 1
+summary = "Aether Welcome, Aether Control and the graphical installer"
+license = "GPL-3.0-or-later"
+url = "https://github.com/charanbalaji2005/AetherOs"
+build = "script"
+makedepends = ["gcc", "libadwaita", "gtk4"]
+depends = ["aether-tools", "aether-system", "libadwaita", "networkmanager", "accountsservice"]
+network = true
+local = ["aether"]
+
+[script]
+build = "cd $L/aether && cargo build --release --locked -p aether-apps"
+install = "cd $L/aether/target/release && for b in aether-welcome aether-control aether-installer; do install -Dm755 $b $D/usr/bin/$b; done"

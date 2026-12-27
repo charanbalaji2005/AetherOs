@@ -1,0 +1,23 @@
+name = "go"
+version = "1.27.5"
+release = 1
+summary = "Go programming language"
+license = "BSD-3-Clause"
+url = "https://go.dev"
+build = "script"
+makedepends = ["bash", "gcc"]
+depends = ["gcc"]
+nosplit = true
+nostrip = true
+unset = ["CFLAGS", "CXXFLAGS", "LDFLAGS"]
+
+[[source]]
+url = "https://codeload.github.com/golang/go/tar.gz/refs/tags/go1.27.5"
+sha256 = "1f980e9b0e461399874c1455738650dd6438b710c5f2c6fc33fc9f607dca7190"
+file = "go-1.27.5.tar.gz"
+
+[script]
+build = '''
+cd $S; [ -f VERSION ] || printf "go1.27.5\ntime 2026-12-01T00:00:00Z\n" > VERSION; cd src; export GOROOT_BOOTSTRAP=/seed/go GOROOT_FINAL=/usr/lib/go GOCACHE=/build/.gocache GOTOOLCHAIN=local; ./make.bash
+'''
+install = "mkdir -p $D/usr/lib/go $D/usr/bin; cd $S; rm -rf pkg/obj pkg/bootstrap; cp -a VERSION bin go.env lib misc pkg src $D/usr/lib/go/; ln -s ../lib/go/bin/go ../lib/go/bin/gofmt $D/usr/bin/"

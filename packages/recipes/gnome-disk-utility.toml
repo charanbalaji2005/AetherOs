@@ -1,0 +1,16 @@
+name = "gnome-disk-utility"
+version = "46.1"
+release = 1
+summary = "Disks"
+license = "GPL-2.0-or-later"
+url = "https://apps.gnome.org/DiskUtility/"
+build = "meson"
+configure = [
+  "-Dman=false",
+  "-Dlogind=libsystemd",
+]
+makedepends = ["meson", "pkgconf", "itstool-stub", "libdvdread", "udisks", "libsecret", "libpwquality", "libcanberra", "libhandy", "libnotify", "gtk3", "xz", "systemd", "gettext"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/g/gnome-disk-utility/gnome-disk-utility_46.1.orig.tar.xz"
+sha256 = "c24e9439a04d70bcfae349ca134c7005435fe2b6f452114df878bff0b89bbffe"

@@ -1,0 +1,16 @@
+name = "gsound"
+version = "1.0.3"
+release = 1
+summary = "GObject event sounds"
+license = "LGPL-2.1-or-later"
+build = "meson"
+configure = [
+  "-Denable_vala=true",
+  "-Dgtk_doc=false",
+  "-Dintrospection=true",
+]
+makedepends = ["meson", "pkgconf", "libcanberra", "glib", "vala"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/g/gsound/gsound_1.0.3.orig.tar.xz"
+sha256 = "ca2d039e1ebd148647017a7f548862350bc9af01986d39f10cfdc8e95f07881a"

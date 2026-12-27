@@ -1,0 +1,18 @@
+name = "aardvark-dns"
+version = "2.1.0"
+release = 1
+summary = "Names for containers"
+license = "Apache-2.0"
+url = "https://github.com/containers/aardvark-dns"
+build = "script"
+makedepends = ["gcc"]
+network = true
+
+[[source]]
+url = "https://codeload.github.com/containers/aardvark-dns/tar.gz/refs/tags/v2.1.0"
+sha256 = "daf871488603e659b0501224cf0731ac317809b1d1701fc061cb4f6ae39a894f"
+file = "aardvark-dns-2.1.0.tar.gz"
+
+[script]
+build = "cd $S; cargo build --release --locked"
+install = "install -Dm755 $S/target/release/aardvark-dns $D/usr/lib/podman/aardvark-dns"

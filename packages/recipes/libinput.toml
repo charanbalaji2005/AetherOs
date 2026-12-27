@@ -1,0 +1,17 @@
+name = "libinput"
+version = "1.31.1"
+release = 1
+summary = "Input device handling"
+license = "MIT"
+build = "meson"
+configure = [
+  "-Ddebug-gui=false",
+  "-Dtests=false",
+  "-Ddocumentation=false",
+  "-Dlua-plugins=disabled",
+]
+makedepends = ["meson", "pkgconf", "systemd", "libevdev", "mtdev", "libwacom"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libi/libinput/libinput_1.31.1.orig.tar.gz"
+sha256 = "72c7d62a117f89a0e611d76b0a28ba8bf08fc24083d2678060aee8de88c87953"

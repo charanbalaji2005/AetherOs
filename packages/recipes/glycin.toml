@@ -1,0 +1,19 @@
+name = "glycin"
+version = "2.1.1"
+release = 1
+summary = "Sandboxed image loading"
+license = "LGPL-2.1-or-later"
+url = "https://gitlab.gnome.org/GNOME/glycin"
+build = "script"
+makedepends = ["meson", "gtk4", "lcms2", "fontconfig", "libseccomp", "vala", "librsvg"]
+depends = ["bubblewrap", "librsvg"]
+network = true
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/g/glycin/glycin_2.1.1+ds.orig.tar.xz"
+sha256 = "a3b733c04743942257137693550f1f5ff97fd96352aa24ad207955c0ccd41fc1"
+
+[script]
+configure = "cd $S && meson setup _b --prefix=/usr --libdir=lib --libexecdir=lib --buildtype=release -Dglycin-loaders=true -Dloaders=glycin-image-rs,glycin-svg -Dtests=false -Dcapi_docs=false -Dvapi=true -Dlibglycin=true -Dlibglycin-gtk4=true -Dglycin-thumbnailer=true"
+build = "ninja -C $S/_b -j$J"
+install = "DESTDIR=$D ninja -C $S/_b install"

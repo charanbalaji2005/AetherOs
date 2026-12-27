@@ -1,0 +1,12 @@
+name = "usbutils"
+version = "019"
+release = 1
+summary = "USB tools"
+license = "GPL-2.0-only"
+build = "meson"
+makedepends = ["libusb", "systemd", "meson", "hwdata"]
+depends = ["hwdata"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/u/usbutils/usbutils_019.orig.tar.xz"
+sha256 = "659f40c440e31ba865c52c818a33d3ba6a97349e3353f8b1985179cb2aa71ec5"

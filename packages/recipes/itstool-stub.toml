@@ -1,0 +1,22 @@
+name = "itstool-stub"
+version = "1"
+release = 1
+summary = "Stands in for itstool while building: documents stay in English (never shipped)"
+license = "0BSD"
+build = "script"
+makedepends = ["bash", "coreutils"]
+internal = true
+
+[script]
+install = '''
+mkdir -p $D/usr/bin; cat > $D/usr/bin/itstool <<'EOF'
+#!/bin/sh
+# itstool needs libxml2's Python bindings, which need Doxygen. AetherOS has no help
+# viewer, so only application descriptions in the software catalogue are affected.
+[ "$1" = --version ] && { echo "itstool 2.0.6"; exit 0; }
+out= src= join= mo=
+while [ $# -gt 0 ]; do case $1 in -o) out=$2; shift;; -i|-l|--lang) shift;; -m) mo=$2; shift;; -j|--join) join=$2; shift;; -*) ;; *) src="$src $1";; esac; shift; done
+if [ -n "$join" ]; then cp "$join" "$out"; elif [ -d "$out" ]; then cp $src "$out"/; else set -- $src; if [ $# -gt 1 ]; then mkdir -p "$out"; cp "$@" "$out"/; else cp "$1" "${out:-/dev/stdout}"; fi; fi
+EOF
+chmod 755 $D/usr/bin/itstool
+'''

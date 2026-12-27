@@ -1,0 +1,23 @@
+name = "geoclue"
+version = "2.7.2"
+release = 1
+summary = "Location service"
+license = "GPL-2.0-or-later"
+url = "https://gitlab.freedesktop.org/geoclue/geoclue/wikis/home"
+build = "meson"
+configure = [
+  "-Dgtk-doc=false",
+  "-Ddemo-agent=false",
+  "-D3g-source=false",
+  "-Dcdma-source=false",
+  "-Dmodem-gps-source=false",
+  "-Dnmea-source=false",
+  "-Dvapi=true",
+  "-Dintrospection=true",
+  "-Ddbus-srv-user=geoclue",
+]
+makedepends = ["meson", "pkgconf", "json-glib", "libsoup", "libnotify", "vala", "systemd", "dbus"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/g/geoclue-2.0/geoclue-2.0_2.7.2.orig.tar.bz2"
+sha256 = "01d24a44a036769049411899ae83c9a86f73d272cca3df6af5a03bfac32456d2"

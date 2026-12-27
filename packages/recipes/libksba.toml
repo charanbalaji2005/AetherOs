@@ -1,0 +1,15 @@
+name = "libksba"
+version = "1.6.7"
+release = 1
+summary = "X.509 library"
+license = "LGPL-3.0-or-later"
+url = "https://www.gnupg.org/related_software/libksba/"
+build = "autotools"
+configure = [
+  "--disable-static",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "libgpg-error"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libk/libksba/libksba_1.6.7.orig.tar.bz2"
+sha256 = "cf72510b8ebb4eb6693eef765749d83677a03c79291a311040a5bfd79baab763"

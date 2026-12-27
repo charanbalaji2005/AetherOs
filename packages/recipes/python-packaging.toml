@@ -1,0 +1,11 @@
+name = "python-packaging"
+version = "26.0"
+release = 1
+summary = "Python version handling"
+license = "Apache-2.0"
+build = "python"
+makedepends = ["python-flit-core"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/p/python-packaging/python-packaging_26.0.orig.tar.gz"
+sha256 = "00243ae351a257117b6a241061796684b084ed1c516a08c48a3f7e147a9d80b4"

@@ -1,0 +1,14 @@
+name = "python-gobject"
+version = "3.56.2"
+release = 1
+summary = "GObject for Python"
+license = "LGPL-2.1-or-later"
+build = "meson"
+configure = [
+  "-Dtests=false",
+]
+makedepends = ["meson", "pkgconf", "glib", "python-cairo", "gobject-introspection"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/p/pygobject/pygobject_3.56.2.orig.tar.gz"
+sha256 = "b816098969544081de9eecedb94ad6ac59c77e4d571fe7051f18bebcec074313"

@@ -1,0 +1,16 @@
+name = "json-c"
+version = "0.18"
+release = 1
+summary = "JSON library"
+license = "MIT"
+build = "cmake"
+configure = [
+  "-DBUILD_STATIC_LIBS=OFF",
+  "-DDISABLE_WERROR=ON",
+  "-DBUILD_APPS=OFF",
+]
+makedepends = ["cmake"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/j/json-c/json-c_0.18+ds.orig.tar.xz"
+sha256 = "f6439962c9622c1f9f4746d5b3daf5e0800c335281b048fab00159f2a29d7daa"

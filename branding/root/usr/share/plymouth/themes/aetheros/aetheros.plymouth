@@ -1,0 +1,37 @@
+[Plymouth Theme]
+Name=AetherOS
+Description=The AetherOS logo and a quiet spinner
+ModuleName=two-step
+
+[two-step]
+Font=Adwaita Sans 12
+TitleFont=Adwaita Sans Light 24
+ImageDir=/usr/share/plymouth/themes/aetheros
+DialogHorizontalAlignment=.5
+DialogVerticalAlignment=.72
+TitleHorizontalAlignment=.5
+TitleVerticalAlignment=.60
+HorizontalAlignment=.5
+VerticalAlignment=.72
+WatermarkHorizontalAlignment=.5
+WatermarkVerticalAlignment=.44
+Transition=none
+TransitionDuration=0.0
+BackgroundStartColor=0x0b1020
+BackgroundEndColor=0x0b1020
+ProgressBarBackgroundColor=0x26304d
+ProgressBarForegroundColor=0x00d6e6
+MessageBelowAnimation=true
+
+[boot-up]
+UseEndAnimation=false
+[shutdown]
+UseEndAnimation=false
+[reboot]
+UseEndAnimation=false
+[updates]
+SuppressMessages=true
+ProgressBarShowPercentComplete=true
+UseProgressBar=true
+Title=Installing Updates...
+SubTitle=Do not turn off your computer

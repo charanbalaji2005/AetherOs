@@ -1,0 +1,15 @@
+name = "libwacom"
+version = "2.18.0"
+release = 1
+summary = "Tablet descriptions"
+license = "HPND"
+build = "meson"
+configure = [
+  "-Dtests=disabled",
+  "-Ddocumentation=disabled",
+]
+makedepends = ["meson", "pkgconf", "libgudev", "libevdev"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libw/libwacom/libwacom_2.18.0.orig.tar.gz"
+sha256 = "9038d27d9b6290d460d7c97376826adf181bfa2a8e25877ce1bc6595a604cb68"

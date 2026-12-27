@@ -1,0 +1,14 @@
+name = "gnome-text-editor"
+version = "50.0"
+release = 1
+summary = "Text editor"
+license = "GPL-3.0-or-later"
+build = "meson"
+configure = [
+  "-Deditorconfig=disabled",
+]
+makedepends = ["meson", "pkgconf", "libspelling", "gtksourceview", "itstool-stub", "libadwaita"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/g/gnome-text-editor/gnome-text-editor_50.0.orig.tar.xz"
+sha256 = "9dc299da4daa085423b5d48db59f0021ad55e74143a5cb8ab2e5ffe17967f45b"

@@ -1,0 +1,20 @@
+name = "gettext"
+version = "0.23.2"
+release = 1
+summary = "Translation tools"
+license = "GPL-3.0-or-later"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--disable-java",
+  "--disable-csharp",
+  "--without-emacs",
+  "--disable-libasprintf",
+  "--disable-openmp",
+]
+makedepends = ["ncurses", "acl"]
+nosplit = true
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/g/gettext/gettext_0.23.2.orig.tar.xz"
+sha256 = "86bec63472ae1e7a18871758a1358a9e9776f74643992a0276dd67e36de2da7d"

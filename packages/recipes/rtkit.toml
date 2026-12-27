@@ -1,0 +1,19 @@
+name = "rtkit"
+version = "0.14"
+release = 1
+summary = "Real-time scheduling for audio"
+license = "GPL-3.0-or-later AND MIT"
+build = "meson"
+configure = [
+  "-Dinstalled_tests=false",
+]
+makedepends = ["meson", "pkgconf", "dbus", "libcap", "polkit", "systemd", "python"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/r/rtkit/rtkit_0.14.orig.tar.gz"
+sha256 = "b896741902847f3b4934bf0c75536ace5b07364402adcc9b20568578e5bb45b3"
+
+[script]
+prepare = '''
+cd $S; python3 -c "d=open('org.freedesktop.RealtimeKit1.xml','rb').read(); open('xml-introspection.h','w').write(', '.join(map(str,d)))"
+'''

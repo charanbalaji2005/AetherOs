@@ -1,0 +1,17 @@
+name = "vulkan-headers"
+version = "1.4.341"
+release = 1
+summary = "Vulkan headers"
+license = "Apache-2.0"
+url = "https://www.khronos.org/vulkan"
+build = "cmake"
+configure = [
+  "-DVULKAN_HEADERS_ENABLE_MODULE=OFF",
+  "-DVULKAN_HEADERS_ENABLE_TESTS=OFF",
+]
+makedepends = ["cmake"]
+
+[[source]]
+url = "https://codeload.github.com/KhronosGroup/Vulkan-Headers/tar.gz/refs/tags/v1.4.341"
+sha256 = "8876aad926b2e72bdefddc34885472d5332e2d20aa3ed57313466f0bc982cf3f"
+file = "Vulkan-Headers-1.4.341.tar.gz"

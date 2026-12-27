@@ -1,0 +1,20 @@
+name = "sqlite"
+version = "3.50.4"
+release = 1
+summary = "Embedded SQL database"
+license = "blessing"
+url = "https://sqlite.org"
+build = "script"
+makedepends = ["readline", "zlib"]
+
+[[source]]
+url = "https://codeload.github.com/sqlite/sqlite/tar.gz/refs/tags/version-3.50.4"
+sha256 = "74ed9d2e5930d79564d92b838a61f943a9df01403b51f479fb64ce9aa5dca70d"
+file = "sqlite-ersion-3.50.4.tar.gz"
+
+[script]
+configure = '''
+cd $S && ./configure --prefix=/usr --libdir=/usr/lib --disable-static --enable-fts4 --enable-fts5 --enable-rtree --soname=legacy --disable-tcl CFLAGS="$CFLAGS -DSQLITE_ENABLE_COLUMN_METADATA=1 -DSQLITE_ENABLE_UNLOCK_NOTIFY=1 -DSQLITE_ENABLE_DBSTAT_VTAB=1 -DSQLITE_SECURE_DELETE=1"
+'''
+build = "make -C $S -j$J"
+install = "make -C $S DESTDIR=$D install"

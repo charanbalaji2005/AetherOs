@@ -1,0 +1,16 @@
+name = "iproute2"
+version = "6.19.0"
+release = 1
+summary = "Network configuration tools"
+license = "GPL-2.0-or-later"
+url = "https://wiki.linuxfoundation.org/networking/iproute2"
+build = "script"
+makedepends = ["libmnl", "libcap", "elfutils", "bison", "flex", "pkgconf"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/i/iproute2/iproute2_6.19.0.orig.tar.xz"
+sha256 = "9332213d35480b647086a70c302de8568de83455a98774d35de216c4ce191006"
+
+[script]
+build = "cd $S; sed -i /ARPD/d Makefile; ./configure --prefix /usr --libdir /usr/lib; make -j$J SBINDIR=/usr/bin KERNEL_INCLUDE=/usr/include"
+install = "make -C $S SBINDIR=/usr/bin DESTDIR=$D install"

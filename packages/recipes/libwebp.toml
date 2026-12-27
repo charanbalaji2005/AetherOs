@@ -1,0 +1,21 @@
+name = "libwebp"
+version = "1.5.0"
+release = 1
+summary = "WebP library"
+license = "BSD-3-Clause"
+url = "https://developers.google.com/speed/webp/"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--enable-libwebpmux",
+  "--enable-libwebpdemux",
+  "--disable-gif",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "libpng", "libjpeg-turbo"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libw/libwebp/libwebp_1.5.0.orig.tar.gz"
+sha256 = "7d6fab70cf844bf6769077bd5d7a74893f8ffd4dfb42861745750c63c2a5c92c"
+
+[script]
+prepare = "cd $S; [ -f configure ] || NOCONFIGURE=1 autoreconf -fi"

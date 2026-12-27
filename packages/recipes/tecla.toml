@@ -1,0 +1,11 @@
+name = "tecla"
+version = "49.0"
+release = 1
+summary = "Keyboard layout viewer"
+license = "GPL-2.0-or-later"
+build = "meson"
+makedepends = ["meson", "pkgconf", "gtk4", "libadwaita", "libxkbcommon"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/t/tecla/tecla_49.0.orig.tar.xz"
+sha256 = "2ca424e402baf60cd6b13777703b701ebb1faf8f3d0f2f971144d823f651249f"

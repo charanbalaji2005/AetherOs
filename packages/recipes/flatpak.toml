@@ -1,0 +1,30 @@
+name = "flatpak"
+version = "1.16.6"
+release = 1
+summary = "Sandboxed applications"
+license = "LGPL-2.1-or-later"
+build = "meson"
+configure = [
+  "-Ddocbook_docs=disabled",
+  "-Dgtkdoc=disabled",
+  "-Dman=disabled",
+  "-Dtests=false",
+  "-Dselinux_module=disabled",
+  "-Dsystem_bubblewrap=/usr/bin/bwrap",
+  "-Dsystem_dbus_proxy=/usr/bin/xdg-dbus-proxy",
+  "-Dhttp_backend=curl",
+  "-Dmalcontent=disabled",
+  "-Dgir=enabled",
+  "-Dseccomp=enabled",
+  "-Dxauth=disabled",
+  "-Dwayland_security_context=enabled",
+  "-Dsystem_helper=enabled",
+  "-Dsystem_helper_user=flatpak",
+  "-Ddconf=enabled",
+]
+makedepends = ["meson", "pkgconf", "ostree", "appstream", "bubblewrap", "xdg-dbus-proxy", "fuse3", "gpgme", "json-glib", "libarchive", "libseccomp", "libxml2", "polkit", "systemd", "curl", "dconf", "gdk-pixbuf", "wayland-protocols", "python-pyparsing", "libxslt", "zstd", "bison"]
+depends = ["bubblewrap", "xdg-dbus-proxy", "xdg-desktop-portal", "ca-certificates"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/universe/f/flatpak/flatpak_1.16.6.orig.tar.xz"
+sha256 = "1e63e7f3fe44b602f34d92a6fe46fd8a3bc6be9460c03c2681e57976c658eec3"

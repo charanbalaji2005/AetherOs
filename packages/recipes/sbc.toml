@@ -1,0 +1,19 @@
+name = "sbc"
+version = "2.1"
+release = 1
+summary = "Bluetooth audio codec"
+license = "LGPL-2.1-or-later"
+url = "https://www.bluez.org/"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--disable-tester",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "libsndfile"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/s/sbc/sbc_2.1.orig.tar.gz"
+sha256 = "8cf661b5463ff9b5a10986ba127cc90146d7b7a06aec6483247332d59d3e5cdd"
+
+[script]
+prepare = "cd $S; [ -f configure ] || NOCONFIGURE=1 autoreconf -fi"

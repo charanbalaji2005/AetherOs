@@ -1,0 +1,21 @@
+name = "duktape"
+version = "2.7.0"
+release = 1
+summary = "JavaScript engine for policy rules"
+license = "MIT"
+url = "https://duktape.org"
+build = "script"
+makedepends = ["gcc", "make"]
+
+[[source]]
+url = "https://codeload.github.com/svaarala/duktape-releases/tar.gz/refs/tags/v2.7.0"
+sha256 = "38ce0698e4d6837cadbd83fe5d6a5323f532c34962fd7e6f5cf3c71e5542f5e0"
+file = "duktape-releases-2.7.0.tar.gz"
+
+[script]
+build = '''
+cd $S; sed -i "s@^INSTALL_PREFIX.*@INSTALL_PREFIX=/usr@; s@/lib@/lib@" Makefile.sharedlibrary; make -f Makefile.sharedlibrary INSTALL_PREFIX=/usr
+'''
+install = '''
+mkdir -p $D/usr/lib $D/usr/include; make -C $S -f Makefile.sharedlibrary INSTALL_PREFIX=$D/usr install; rm -rf $D/usr/lib/pkgconfig; mkdir -p $D/usr/lib/pkgconfig; printf "Name: duktape\nDescription: JavaScript engine\nVersion: 2.7.0\nLibs: -lduktape\nCflags:\n" > $D/usr/lib/pkgconfig/duktape.pc
+'''

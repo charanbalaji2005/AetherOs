@@ -1,0 +1,18 @@
+name = "p11-kit"
+version = "0.26.2"
+release = 1
+summary = "PKCS#11 loader"
+license = "BSD-3-Clause"
+build = "meson"
+configure = [
+  "-Dtest=false",
+  "-Dtrust_paths=/etc/ssl/certs/ca-certificates.crt",
+  "-Dgtk_doc=false",
+  "-Dman=false",
+  "-Dsystemd=disabled",
+]
+makedepends = ["meson", "pkgconf", "libtasn1", "libffi"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/p/p11-kit/p11-kit_0.26.2.orig.tar.xz"
+sha256 = "09fd9f44da4813a3141e73d5e7cf7008e5660d0405f13d56c15e1da9dcecf828"

@@ -1,0 +1,25 @@
+name = "accountsservice"
+version = "23.13.9"
+release = 1
+summary = "User account service"
+license = "GPL-3.0-or-later"
+url = "https://www.freedesktop.org/wiki/Software/AccountsService/"
+build = "meson"
+configure = [
+  "-Dgtk_doc=false",
+  "-Dadmin_group=wheel",
+  "-Dvapi=true",
+  "-Dintrospection=true",
+]
+makedepends = ["meson", "pkgconf", "polkit", "systemd", "glib", "vala", "libxcrypt"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/a/accountsservice/accountsservice_23.13.9.orig.tar.xz"
+sha256 = "adda4cdeae24fa0992e7df3ffff9effa7090be3ac233a3edfdf69d5a9c9b924f"
+
+[script]
+prepare = '''
+cd $S; printf "#!/bin/sh
+echo $V
+" > generate-version.sh; sed -i "/subdir(.tests.)/d" meson.build; sed -i "/dbusmock/d" meson.build; true
+'''

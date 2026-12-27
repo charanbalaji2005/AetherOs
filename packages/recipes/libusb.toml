@@ -1,0 +1,15 @@
+name = "libusb"
+version = "1.0.29"
+release = 1
+summary = "USB access library"
+license = "LGPL-2.1-or-later"
+url = "http://www.libusb.info"
+build = "autotools"
+configure = [
+  "--disable-static",
+]
+makedepends = ["systemd"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libu/libusb-1.0/libusb-1.0_1.0.29.orig.tar.bz2"
+sha256 = "5977fc950f8d1395ccea9bd48c06b3f808fd3c2c961b44b0c2e6e29fc3a70a85"

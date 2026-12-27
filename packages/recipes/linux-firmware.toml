@@ -1,0 +1,112 @@
+name = "linux-firmware"
+version = "20260319"
+release = 1
+summary = "Device firmware and processor microcode"
+license = "LicenseRef-linux-firmware"
+url = "https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git"
+build = "script"
+makedepends = ["zstd", "python", "findutils"]
+nosplit = true
+nostrip = true
+
+[split]
+"linux-firmware-nvidia" = ["usr/lib/firmware/nvidia/.*"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/l/linux-firmware-amd-graphics/linux-firmware-amd-graphics_20260319.git217ca6e4.orig.tar.xz"
+sha256 = "56a8f8809667d6084ae20909296a877acdaf60078d9509263e08ceaca2f9d5bf"
+into = "linux-firmware-amd-graphics"
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/l/linux-firmware-amd-misc/linux-firmware-amd-misc_20260319.git217ca6e4.orig.tar.xz"
+sha256 = "b2f1178cc730ad870e7146c6550ac0bc545ef741d20893eaa2fbac1fa1d74d33"
+into = "linux-firmware-amd-misc"
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/l/linux-firmware-broadcom-wireless/linux-firmware-broadcom-wireless_20260319.git217ca6e4.orig.tar.xz"
+sha256 = "3b9d05f9c4977de6e6dddebc9b93d7446089d91e21294e545505a93a6c2e893c"
+into = "linux-firmware-broadcom-wireless"
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/l/linux-firmware-intel-graphics/linux-firmware-intel-graphics_20260319.git217ca6e4.orig.tar.xz"
+sha256 = "edbfe2c9e9b853b0a1ea7cbfb4044afe285a5ea25f2d9f0089469b1d9e732413"
+into = "linux-firmware-intel-graphics"
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/l/linux-firmware-intel-misc/linux-firmware-intel-misc_20260319.git217ca6e4.orig.tar.xz"
+sha256 = "37467235838ca0fba838de6f274f99dae47fdf30eb43afe9657cda1a89bfbdf2"
+into = "linux-firmware-intel-misc"
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/l/linux-firmware-intel-wireless/linux-firmware-intel-wireless_20260319.git217ca6e4.orig.tar.xz"
+sha256 = "cf66c75dd84505e794f97969afc0ec08a2848f08f64d9287ea07bba75f7e3998"
+into = "linux-firmware-intel-wireless"
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/l/linux-firmware-marvell-wireless/linux-firmware-marvell-wireless_20260319.git217ca6e4.orig.tar.xz"
+sha256 = "a5977285efc931439c79af5e978668a8f6f5f46d0e0a0ac1a8a770e570b17d24"
+into = "linux-firmware-marvell-wireless"
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/l/linux-firmware-mediatek/linux-firmware-mediatek_20260319.git217ca6e4.orig.tar.xz"
+sha256 = "c8e25e5d064c700f9d5c59290f9b6acce1152ef9e2cdae9eda72ed081c1f677a"
+into = "linux-firmware-mediatek"
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/l/linux-firmware-misc/linux-firmware-misc_20260319.git217ca6e4.orig.tar.xz"
+sha256 = "b3e9fdbc846d5d2582390d3af81c1f7049c3c3f4b9483ee7799efa5ebdaa6eb2"
+into = "linux-firmware-misc"
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/l/linux-firmware-nvidia-graphics/linux-firmware-nvidia-graphics_20260319.git217ca6e4.orig.tar.xz"
+sha256 = "027ffb4e063e318884a3ae57d796c5afa689d59a0a7befe574db022621e118f8"
+into = "linux-firmware-nvidia-graphics"
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/l/linux-firmware-qualcomm-wireless/linux-firmware-qualcomm-wireless_20260319.git217ca6e4.orig.tar.xz"
+sha256 = "655459d0854baf47d5cfbeced2b99e6323cd30e40ed7f2fe58eec9c56b03c4f6"
+into = "linux-firmware-qualcomm-wireless"
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/l/linux-firmware-realtek/linux-firmware-realtek_20260319.git217ca6e4.orig.tar.xz"
+sha256 = "755aa69734c1deb8d2682b9964b121cd30c9f4d2441f975a8fd8dd6721906837"
+into = "linux-firmware-realtek"
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/f/firmware-sof/firmware-sof_2025.12.2.orig.tar.gz"
+sha256 = "533f63e3a6d94c09ce05a782657b675fa683ff20787c0979226cf563ec79f517"
+into = "sof"
+
+[[source]]
+url = "https://codeload.github.com/intel/Intel-Linux-Processor-Microcode-Data-Files/tar.gz/refs/tags/microcode-20260210"
+sha256 = "252b4c2c1ed930b0422ee0cb843140c93f5e12a75bbbcca7d64e21b1bcf05bfa"
+file = "Intel-Linux-Processor-Microcode-Data-Files-microcode-20260210.tar.gz"
+into = "ucode"
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/a/amd64-microcode/amd64-microcode_3.20251202.1ubuntu2.tar.xz"
+sha256 = "bc9d78d47d93bc8b93bf1d8a6082726894f374320c84e21a3989cbc851ac5f9a"
+into = "amd"
+
+[script]
+install = '''
+F=$D/usr/lib/firmware; L2=$D/usr/share/licenses/linux-firmware; mkdir -p $F/intel $L2; cd $S
+for d in linux-firmware-*; do cp -a $d/. $F/; cat $d/WHENCE >> $W/WHENCE; done
+cp -a sof/sof* $F/intel/; cp -a ucode/intel-ucode $F/; mkdir -p $F/amd-ucode $F/amd; install -m644 $(find amd -name 'microcode_amd*.bin') $F/amd-ucode/; ls $F/amd-ucode/microcode_amd_fam19h.bin; mv $F/LICEN* $F/WHENCE* $L2/ 2>/dev/null || true; cp $W/WHENCE $L2/WHENCE; cp ucode/license $L2/LICENSE.intel-ucode 2>/dev/null || true
+rm -rf $F/{README*,*.py,*.sh,Makefile,contrib,qcom,mellanox,netronome,debian} $F/.[a-z]*
+# The kernel asks for some files under other names; WHENCE lists them.
+python3 - $F $W/WHENCE <<'PY'
+import os, re, sys
+root, whence = sys.argv[1:]
+for l in open(whence, encoding="utf-8", errors="replace"):
+    m = re.match(r"Link:\s*(.+?)\s*->\s*(.+)", l)
+    if not m: continue
+    a, b = (x.strip().replace("\\ ", " ") for x in m.groups()); p = os.path.join(root, a)
+    if os.path.lexists(p) or not os.path.exists(os.path.join(os.path.dirname(p), b)): continue
+    os.makedirs(os.path.dirname(p), exist_ok=True); os.symlink(b, p)
+PY
+# Compress; processor microcode stays plain because it is loaded before the decompressor exists.
+find $F -type f ! -path "*/intel-ucode/*" ! -path "*/amd-ucode/*" ! -name "*.zst" -print0 | xargs -0 -P $J -n 64 zstd -q --rm -19
+find $F -type l | while read -r l; do t=$(readlink "$l"); if [ ! -e "$l" ] && [ -e "$(dirname "$l")/$t.zst" ]; then rm "$l"; ln -s "$t.zst" "$l.zst"; fi; done
+find $F -xtype l -delete
+'''

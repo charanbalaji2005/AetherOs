@@ -1,0 +1,7 @@
+auth      required    pam_env.so
+auth      required    pam_faildelay.so delay=1500000
+auth      required    pam_faillock.so preauth silent deny=8 unlock_time=300
+auth      [success=1 default=bad] pam_unix.so try_first_pass nullok
+auth      [default=die] pam_faillock.so authfail deny=8 unlock_time=300
+auth      sufficient  pam_faillock.so authsucc deny=8 unlock_time=300
+auth      required    pam_deny.so

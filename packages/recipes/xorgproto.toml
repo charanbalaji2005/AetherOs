@@ -1,0 +1,11 @@
+name = "xorgproto"
+version = "2025.1"
+release = 1
+summary = "X11 protocol headers"
+license = "MIT"
+build = "meson"
+makedepends = ["meson", "pkgconf"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/x/xorgproto/xorgproto_2025.1.orig.tar.gz"
+sha256 = "d6f89f65bafb8c9b735e0515882b8a1511e8e864dde5e9513e191629369f2256"
