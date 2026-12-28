@@ -1,0 +1,23 @@
+name = "dnf"
+version = "44.20261227"
+release = 1
+summary = "Fedora's package manager, for programs from Fedora"
+license = "GPL-2.0-or-later AND GPL-3.0-or-later"
+url = "https://dnf5.readthedocs.io"
+build = "script"
+makedepends = ["zstd", "gzip", "tar"]
+depends = ["bash", "bubblewrap", "tar", "zstd", "coreutils"]
+nosplit = true
+local = ["dnf"]
+
+[[source]]
+url = "https://raw.githubusercontent.com/fedora-cloud/docker-brew-fedora/2043bd9adf89edbc5afea16360dd105974cae7b5/x86_64/fedora-20261227.tar"
+sha256 = "8d20fbc65c827f529680ff0f26c9a3082c21340d26a6cc4fe83bedd3b6a588d7"
+file = "fedora-44-20261227-x86_64.rootfs"
+extract = false
+
+[script]
+install = '''
+mkdir -p $D/usr/lib/blackbox/fedora $D/usr/lib/systemd/user-environment-generators; gzip -dc $W/fedora-44-20261227-x86_64.rootfs | zstd -19 -T0 -q -o $D/usr/lib/blackbox/fedora/base.tar.zst
+install -Dm755 $L/dnf/dnf $D/usr/bin/dnf; ln -s dnf $D/usr/bin/yum; install -m755 $L/dnf/fedora-run $D/usr/lib/blackbox/fedora-run; install -m755 $L/dnf/61-blackbox-fedora $D/usr/lib/systemd/user-environment-generators/61-blackbox-fedora
+'''

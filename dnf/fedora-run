@@ -1,0 +1,11 @@
+#!/bin/bash
+# Run a program that was installed with dnf: inside Fedora's files, with your own files, screen, sound and network.
+F=/var/lib/blackbox/fedora; [ -e "$F/.ready" ] || { echo "Nothing was installed with dnf yet." >&2; exit 1; }
+a=(--ro-bind "$F" / --dev-bind /dev /dev --proc /proc --ro-bind /sys /sys --bind /run /run --bind /tmp /tmp --bind /var/tmp /var/tmp --bind /home /home --die-with-parent)
+for d in /mnt /media /root; do [ -r "$d" ] && a+=(--bind "$d" "$d"); done
+for f in passwd group resolv.conf hosts localtime machine-id hostname; do [ -r "/etc/$f" ] && a+=(--ro-bind-try "$(readlink -f "/etc/$f")" "/etc/$f"); done
+a+=(--ro-bind-try /usr/share/fonts /usr/share/fonts)
+case $PWD/ in /home/*|/tmp/*|/mnt/*|/media/*|/run/*|/root/*) a+=(--chdir "$PWD");; *) a+=(--chdir /);; esac
+# Languages that were not installed in Fedora: use the neutral one.
+l=${LC_ALL:-${LANG:-}}; [ -n "$l" ] && [ -d "$F/usr/lib/locale/${l%.*}.utf8" ] || a+=(--unsetenv LC_ALL --setenv LANG C.UTF-8)
+exec bwrap "${a[@]}" --setenv PATH /usr/bin:/usr/sbin --setenv BLACKBOX_FEDORA 1 "$@"

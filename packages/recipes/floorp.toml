@@ -1,0 +1,69 @@
+name = "floorp"
+version = "12.21.6"
+release = 1
+summary = "Web browser based on Firefox"
+license = "MPL-2.0"
+url = "https://floorp.app/"
+build = "script"
+makedepends = ["gtk3"]
+depends = ["gtk3", "ffmpeg"]
+private_libs = true
+nosplit = true
+nostrip = true
+
+[[source]]
+url = "https://github.com/Floorp-Projects/Floorp/releases/download/v12.21.6/floorp-linux-x86_64.tar.xz"
+file = "floorp-12.21.6-x86_64.tar.xz"
+sha256 = "831699e2a04b7a1eefac12740f7b696536b78b32e314daa24c58fe9a81d212e3"
+
+[script]
+build = ":"
+install = '''
+mkdir -p $D/usr/lib/floorp $D/usr/bin $D/usr/share/applications; cp -a $S/. $D/usr/lib/floorp/; rm -f $D/usr/lib/floorp/updater $D/usr/lib/floorp/updater.ini
+cat > $D/usr/bin/floorp <<'EOF'
+#!/bin/sh
+# A virtual machine has no video decoder, so the browser is told not to ask for the format that needs the most work.
+systemd-detect-virt --vm --quiet && export BLACKBOX_VM=1
+exec /usr/lib/floorp/floorp "$@"
+EOF
+chmod 755 $D/usr/bin/floorp; mkdir -p $D/usr/lib/floorp/defaults/pref
+cat > $D/usr/lib/floorp/defaults/pref/blackbox.js <<'EOF'
+// Read /usr/lib/floorp/blackbox.cfg at start.
+pref("general.config.filename", "blackbox.cfg");
+pref("general.config.obscure_value", 0);
+EOF
+cat > $D/usr/lib/floorp/blackbox.cfg <<'EOF'
+// The first line of this file is always ignored. These are defaults: about:config can change them.
+if (getenv("BLACKBOX_VM") == "1") {
+  // YouTube then sends VP9 or H.264, which a processor decodes with less work than AV1.
+  defaultPref("media.av1.enabled", false);
+}
+EOF
+for i in 16 32 48 64 128; do install -Dm644 $D/usr/lib/floorp/browser/chrome/icons/default/default$i.png $D/usr/share/icons/hicolor/${i}x$i/apps/floorp.png; done
+mkdir -p $D/usr/lib/floorp/distribution
+cat > $D/usr/lib/floorp/distribution/policies.json <<'EOF'
+{"policies": {"DisableAppUpdate": true, "DisableTelemetry": true, "DisableFirefoxStudies": true, "DontCheckDefaultBrowser": true, "OverrideFirstRunPage": "", "OverridePostUpdatePage": "", "Preferences": {"browser.aboutwelcome.enabled": {"Value": false, "Status": "default"}}}}
+EOF
+cat > $D/usr/share/applications/floorp.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Floorp
+GenericName=Web Browser
+Comment=Browse the web
+Exec=floorp %u
+Icon=floorp
+Terminal=false
+StartupNotify=true
+StartupWMClass=floorp
+Categories=Network;WebBrowser;
+Keywords=Internet;Web;Browser;Firefox;
+MimeType=text/html;application/xhtml+xml;x-scheme-handler/http;x-scheme-handler/https;
+Actions=new-window;new-private-window;
+[Desktop Action new-window]
+Name=New Window
+Exec=floorp --new-window %u
+[Desktop Action new-private-window]
+Name=New Private Window
+Exec=floorp --private-window %u
+EOF
+'''

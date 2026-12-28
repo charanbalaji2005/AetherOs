@@ -1,0 +1,20 @@
+name = "gst-plugin-dav1d"
+version = "0.15.4"
+release = 1
+summary = "AV1 video in GNOME apps"
+license = "MPL-2.0"
+url = "https://gitlab.freedesktop.org/gstreamer/gst-plugins-rs"
+build = "script"
+makedepends = ["dav1d", "gst-plugins-base"]
+depends = ["dav1d"]
+network = true
+
+[[source]]
+url = "https://static.crates.io/crates/gst-plugin-dav1d/gst-plugin-dav1d-0.15.4.crate"
+sha256 = "7fb7daa1c1746763b29ca941453d74d447a2106f6fd5e4ad563e4ed4db93ee96"
+
+[script]
+build = "cd $S; cargo cbuild --release --prefix=/usr --libdir=/usr/lib"
+install = '''
+cd $S; cargo cinstall --release --prefix=/usr --libdir=/usr/lib --destdir=$D; find $D -name "*.a" -delete; find $D -name "*.so*" | grep .
+'''

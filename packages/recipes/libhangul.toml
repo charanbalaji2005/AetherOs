@@ -1,0 +1,18 @@
+name = "libhangul"
+version = "0.2.0"
+release = 1
+summary = "Korean typing library"
+license = "LGPL-2.1-or-later"
+url = "https://github.com/libhangul/libhangul"
+build = "autotools"
+configure = [
+  "--disable-static",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "expat"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libh/libhangul/libhangul_0.2.0.orig.tar.gz"
+sha256 = "db9a256ff1e2c639ea8168f5e8741dae95ad7ea563f257b1dbd098afd8e48487"
+
+[script]
+prepare = "cd $S; touch ChangeLog; [ -f configure ] || autoreconf -fi"

@@ -1,0 +1,18 @@
+name = "libsigc++"
+version = "3.6.0"
+release = 1
+summary = "C++ callbacks"
+license = "LGPL-2.1-or-later"
+url = "https://libsigcplusplus.github.io/libsigcplusplus/"
+build = "meson"
+configure = [
+  "-Dbuild-examples=false",
+  "-Dbuild-tests=false",
+  "-Dbuild-documentation=false",
+  "-Dmaintainer-mode=false",
+]
+makedepends = ["meson", "pkgconf"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libs/libsigc++-3.0/libsigc++-3.0_3.6.0.orig.tar.xz"
+sha256 = "103be20f0d4d0bfc3067f22e53824f6276543dfa824f6ba0e4946eb8044a4ed8"

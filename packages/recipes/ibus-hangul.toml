@@ -1,0 +1,18 @@
+name = "ibus-hangul"
+version = "1.5.5"
+release = 1
+summary = "Typing for Korean"
+license = "GPL-2.0-or-later"
+build = "autotools"
+configure = [
+  "--disable-static",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "ibus", "libhangul", "gtk4", "gtk3", "python"]
+depends = ["ibus"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/i/ibus-hangul/ibus-hangul_1.5.5.orig.tar.gz"
+sha256 = "f2f4967f90701c040a85657ea2ab9a1021d7d31f0061cf21b9dd90e026e49d2a"
+
+[script]
+prepare = "cd $S; [ -f configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi"

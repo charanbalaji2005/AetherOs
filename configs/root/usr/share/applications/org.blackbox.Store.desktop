@@ -1,0 +1,17 @@
+[Desktop Entry]
+Type=Application
+Name=BlackBox Store
+Comment=Find, install, update and remove applications
+Exec=blackbox-store %U
+Icon=org.blackbox.Store
+Categories=GNOME;GTK;System;PackageManager;
+Keywords=app;apps;store;software;install;uninstall;program;flatpak;flathub;update;
+MimeType=x-scheme-handler/appstream;application/vnd.flatpak.ref;
+StartupNotify=true
+Actions=updates;installed;
+[Desktop Action updates]
+Name=Check for Updates
+Exec=blackbox-store --updates
+[Desktop Action installed]
+Name=Installed Applications
+Exec=blackbox-store --installed

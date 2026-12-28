@@ -1,0 +1,13 @@
+name = "showtime"
+version = "50.0"
+release = 1
+summary = "Video player"
+license = "GPL-3.0-or-later"
+url = "https://apps.gnome.org/Showtime"
+build = "meson"
+makedepends = ["meson", "pkgconf", "gtk4", "libadwaita", "blueprint-compiler", "python", "python-gobject", "desktop-file-utils", "gst-plugins-bad"]
+depends = ["python", "python-gobject", "gst-plugin-gtk4", "gst-plugins-good", "gst-plugins-bad", "gst-libav", "libadwaita"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/s/showtime/showtime_50.0.orig.tar.xz"
+sha256 = "4399c9fa7f61e5984242e279acd1519beec246b98a676d44a4b2ab94e9eecb01"

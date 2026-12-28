@@ -1,0 +1,17 @@
+name = "perl-xml-parser"
+version = "2.47"
+release = 2
+summary = "XML for Perl"
+license = "Artistic-1.0-Perl OR GPL-1.0-or-later"
+url = "https://metacpan.org/release/XML-Parser"
+build = "script"
+makedepends = ["perl", "make", "expat"]
+depends = ["perl"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libx/libxml-parser-perl/libxml-parser-perl_2.47.orig.tar.gz"
+sha256 = "ad4aae643ec784f489b956abe952432871a622d4e2b5c619e8855accbfc4d1d8"
+
+[script]
+build = "cd $S; perl Makefile.PL INSTALLDIRS=vendor; make"
+install = "make -C $S DESTDIR=$D install; find $D -name perllocal.pod -delete"

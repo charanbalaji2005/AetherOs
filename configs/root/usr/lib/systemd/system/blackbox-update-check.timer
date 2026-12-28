@@ -1,0 +1,8 @@
+[Unit]
+Description=Look for BlackBox OS updates every day
+[Timer]
+OnBootSec=15min
+OnUnitActiveSec=1d
+RandomizedDelaySec=1h
+[Install]
+WantedBy=timers.target

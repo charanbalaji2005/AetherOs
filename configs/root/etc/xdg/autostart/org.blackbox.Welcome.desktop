@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Welcome
+Exec=blackbox-welcome --autostart
+Icon=org.blackbox.Welcome
+OnlyShowIn=GNOME;
+X-GNOME-Autostart-Delay=2
+NoDisplay=true

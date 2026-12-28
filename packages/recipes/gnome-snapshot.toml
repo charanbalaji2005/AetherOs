@@ -1,0 +1,14 @@
+name = "gnome-snapshot"
+version = "50.0"
+release = 1
+summary = "Camera"
+license = "GPL-3.0-or-later"
+url = "https://gitlab.gnome.org/GNOME/snapshot"
+build = "meson"
+makedepends = ["meson", "pkgconf", "gettext", "gtk4", "libadwaita", "glycin", "gst-plugins-base", "gst-plugins-bad", "lcms2", "libseccomp", "desktop-file-utils"]
+depends = ["gst-plugins-good", "gst-plugins-bad", "pipewire"]
+network = true
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/g/gnome-snapshot/gnome-snapshot_50.0.orig.tar.bz2"
+sha256 = "323bb12f091967124db0a2e6922c33df64630df2c5e8cc402b591782f06d50c4"

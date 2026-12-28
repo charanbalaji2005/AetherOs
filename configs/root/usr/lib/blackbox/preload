@@ -1,0 +1,19 @@
+#!/bin/bash
+# Reads the programs in the dock, and everything they load, while nobody waits for them. The memory used for it is
+# given back as soon as something else needs it.
+sleep "${1:-12}"
+free=$(awk '/^MemAvailable/{print $2}' /proc/meminfo); [ "$free" -gt 1200000 ] || exit 0
+apps=$(gsettings get org.gnome.shell favorite-apps 2>/dev/null | grep -oE "[A-Za-z0-9_.-]+\.desktop"); names=
+for d in $apps org.gnome.Settings.desktop org.gnome.TextEditor.desktop org.gnome.Calculator.desktop org.gnome.SystemMonitor.desktop org.gnome.Loupe.desktop; do
+  f=/usr/share/applications/$d; [ -r "$f" ] || continue
+  p=$(sed -n 's/^Exec=\([^ ]*\).*/\1/p' "$f" | head -1); p=$(command -v "$p") || continue; names="$names $p"
+done
+{ for p in $names; do echo "$p"; ldd "$p" 2>/dev/null | grep -oE '/[^ ]+'; done
+  find /usr/lib/ptyxis /usr/lib/gio/modules /usr/lib/gtk-4.0 /usr/lib/gdk-pixbuf-2.0 /usr/lib/glycin-loaders /usr/lib/nautilus -type f 2>/dev/null
+  ls /usr/share/icons/{hicolor,Adwaita}/icon-theme.cache /usr/share/mime/mime.cache /usr/share/glib-2.0/schemas/gschemas.compiled /usr/share/fonts/*/* /var/cache/fontconfig/* 2>/dev/null
+} | sort -u | while read -r f; do
+  [ -f "$f" ] && [ "$(stat -Lc %s "$f")" -lt 200000000 ] || continue
+  cat -- "$f" > /dev/null 2>&1
+  read -r _ free _ < <(grep MemAvailable /proc/meminfo); [ "$free" -gt 900000 ] || break
+done
+exit 0

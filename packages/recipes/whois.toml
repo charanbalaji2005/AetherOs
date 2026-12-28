@@ -1,0 +1,17 @@
+name = "whois"
+version = "5.6.6"
+release = 1
+summary = "Shows who owns a domain"
+license = "GPL-2.0-or-later"
+build = "script"
+makedepends = ["perl", "pkgconf"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/w/whois/whois_5.6.6.tar.xz"
+sha256 = "121a3b0467ad64a0e7034b44e71bd1cf28a2e4cca82886d40804ce1fac6494c0"
+
+[script]
+build = '''
+cd $S; make whois CFLAGS="$CFLAGS" LDFLAGS="$LDFLAGS"
+'''
+install = "install -Dm755 $S/whois $D/usr/bin/whois; install -Dm644 $S/whois.1 $D/usr/share/man/man1/whois.1"

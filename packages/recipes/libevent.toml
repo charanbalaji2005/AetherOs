@@ -1,0 +1,20 @@
+name = "libevent"
+version = "2.1.12-stable"
+release = 1
+summary = "Event loop"
+license = "BSD-3-Clause"
+url = "https://libevent.org/"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--disable-samples",
+  "--disable-libevent-regress",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "openssl", "python"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libe/libevent/libevent_2.1.12-stable.orig.tar.gz"
+sha256 = "92e6de1be9ec176428fd2367677e61ceffc2ee1cb119035037a27d346b0403bb"
+
+[script]
+prepare = "cd $S; [ -f configure ] || NOCONFIGURE=1 autoreconf -fi"

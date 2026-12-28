@@ -1,0 +1,18 @@
+name = "libuv"
+version = "1.51.0"
+release = 1
+summary = "Event loop"
+license = "MIT"
+url = "https://github.com/libuv/libuv"
+build = "autotools"
+configure = [
+  "--disable-static",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libu/libuv1/libuv1_1.51.0.orig.tar.gz"
+sha256 = "c6e84ceea0ae4e7649f8cf482280e78bbd9c2dad859b63567b9d4cc0845b88e7"
+
+[script]
+prepare = "cd $S; [ -f configure ] || ./autogen.sh"

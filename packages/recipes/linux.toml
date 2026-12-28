@@ -1,13 +1,13 @@
 name = "linux"
 version = "6.18.40"
-release = 3
+release = 6
 summary = "Linux kernel (long-term support)"
 license = "GPL-2.0-only"
 url = "https://www.kernel.org"
 build = "script"
 makedepends = ["bc", "perl", "python", "flex", "bison", "elfutils", "openssl", "kmod", "zstd", "cpio", "tar"]
 depends = ["kmod", "dracut"]
-local = ["packages/files/kernel.config"]
+local = ["kernel/blackbox.config"]
 nosplit = true
 unset = ["CFLAGS", "CXXFLAGS", "LDFLAGS"]
 
@@ -21,14 +21,14 @@ file = "linux-6.18.40.tar.gz"
 
 [script]
 configure = '''
-cd $S; make x86_64_defconfig; ./scripts/kconfig/merge_config.sh -m .config $L/packages/files/kernel.config; make olddefconfig
+cd $S; make x86_64_defconfig; ./scripts/kconfig/merge_config.sh -m .config $L/kernel/blackbox.config; make olddefconfig
 # Every option asked for must have survived dependency resolution.
-bad=0; while IFS='=' read -r k v; do case $k in CONFIG_*) grep -q "^$k=" .config || { [ "$v" = n ] || { echo "kernel option lost: $k=$v"; bad=1; }; };; esac; done < $L/packages/files/kernel.config; [ $bad = 0 ]
+bad=0; while IFS='=' read -r k v; do case $k in CONFIG_*) grep -q "^$k=" .config || { [ "$v" = n ] || { echo "kernel option lost: $k=$v"; bad=1; }; };; esac; done < $L/kernel/blackbox.config; [ $bad = 0 ]
 '''
-build = "cd $S; make -j$J KBUILD_BUILD_USER=aether KBUILD_BUILD_HOST=aetheros bzImage modules"
+build = "cd $S; make -j$J KBUILD_BUILD_VERSION=1-BlackBox KBUILD_BUILD_USER=blackbox KBUILD_BUILD_HOST=blackbox bzImage modules"
 install = '''
 cd $S; R=$(make -s kernelrelease); mkdir -p $D/usr/lib/modules; make INSTALL_MOD_PATH=$D/usr INSTALL_MOD_STRIP=1 DEPMOD=true modules_install
-rm -f $D/usr/lib/modules/$R/{build,source}; install -Dm644 arch/x86/boot/bzImage $D/usr/lib/modules/$R/vmlinuz; install -m644 .config $D/usr/lib/modules/$R/config; echo $R > $D/usr/lib/modules/$R/pkgbase
+rm -f $D/usr/lib/modules/$R/{build,source}; install -Dm600 arch/x86/boot/bzImage $D/usr/lib/modules/$R/vmlinuz; install -m600 .config $D/usr/lib/modules/$R/config; echo $R > $D/usr/lib/modules/$R/pkgbase
 # What a driver needs to be compiled for this exact kernel.
 B=$D/usr/lib/modules/$R/build; mkdir -p $B; { find . \( -name 'Makefile*' -o -name 'Kconfig*' -o -name '*.lds' \) ! -path './tools/*' ! -path './Documentation/*' ! -path './arch/*'; find arch/x86 \( -name 'Makefile*' -o -name 'Kconfig*' -o -name '*.lds' -o -name '*.tbl' \); find scripts include arch/x86/include arch/x86/tools security/*/include kernel/*.sh -type f -o -type l; echo .config; echo Module.symvers; echo System.map; echo tools/objtool/objtool; } | sort -u | grep -vE '\.(o|cmd|a)$' | cpio -pdmu --quiet $B
 rm -rf $B/include/ksym; find $B -type d -empty -delete

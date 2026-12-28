@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build Mesa's OpenCL-C shader compiler on the host and add it to /seed.
 # Mesa needs it at build time to precompile kernels for Intel GPUs. Doing this
-# here avoids compiling Clang inside AetherOS just to run it once.
+# here avoids compiling Clang inside BlackBox OS just to run it once.
 # Host needs: clang, LLVM and libclc dev files, SPIRV-LLVM-Translator, meson >= 1.4, mako, pyyaml.
 set -euo pipefail
 ROOT=${1:?usage: seed-mesa-clc.sh <buildroot> <mesa source tarball>}; SRC=${2:?}

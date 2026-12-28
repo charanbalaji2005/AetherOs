@@ -1,4 +1,4 @@
-"""Drive an AetherOS virtual machine: serial console, keyboard and screenshots."""
+"""Drive an BlackBox OS virtual machine: serial console, keyboard and screenshots."""
 import json, os, re, shutil, socket, subprocess, tempfile, time
 from pathlib import Path
 
@@ -10,10 +10,10 @@ SHIFT = {"_": "minus", ":": "semicolon", '"': "apostrophe", "|": "backslash", "?
 
 class VM:
     def __init__(s, iso=None, disks=(), uefi=True, mem=3072, cpus=2, vars=None, gpu="virtio-vga", extra=(), secboot=False):
-        s.dir = Path(tempfile.mkdtemp(prefix="aethervm-")); s.log = b""
+        s.dir = Path(tempfile.mkdtemp(prefix="blackboxvm-")); s.log = b""
         a = ["qemu-system-x86_64", "-m", str(mem), "-smp", str(cpus), "-display", "none", "-device", f"{gpu},xres=1280,yres=800" if gpu == "virtio-vga" else gpu, "-device", "virtio-rng-pci", "-usb", "-device", "usb-tablet", "-nic", "user,model=virtio-net-pci",
              "-audiodev", "none,id=a", "-device", "intel-hda", "-device", "hda-duplex,audiodev=a", "-serial", f"unix:{s.dir}/ser,server=on,wait=off", "-qmp", f"unix:{s.dir}/qmp,server=on,wait=off"]
-        a += ["-accel", "kvm", "-cpu", "host"] if os.access("/dev/kvm", os.W_OK) else ["-accel", "tcg,thread=multi,tb-size=1024", "-cpu", os.environ.get("AETHER_VM_CPU", "Westmere,+x2apic")]
+        a += ["-accel", "kvm", "-cpu", "host"] if os.access("/dev/kvm", os.W_OK) else ["-accel", "tcg,thread=multi,tb-size=1024", "-cpu", os.environ.get("BLACKBOX_VM_CPU", "Westmere,+x2apic")]
         if secboot: a += ["-machine", "q35,smm=on", "-global", "driver=cfi.pflash01,property=secure,value=on", "-global", "ICH9-LPC.disable_s3=1"]
         if uefi:
             code, v = (SECBOOT if secboot else None) or next(x for x in OVMF if os.path.exists(x[0])); s.vars = Path(vars) if vars else s.dir / "vars.fd"
@@ -70,7 +70,7 @@ class VM:
             s.qmp("system_powerdown")
             try: return s.p.wait(timeout / 3)
             except subprocess.TimeoutExpired: print(f"note: power button press {n + 1} had no effect within {timeout / 3:.0f} s", flush=True)
-        s.shot("/tmp/aethervm-powerdown.png"); s.p.kill(); raise TimeoutError("did not shut down")
+        s.shot("/tmp/blackboxvm-powerdown.png"); s.p.kill(); raise TimeoutError("did not shut down")
     def close(s):
         if s.p.poll() is None: s.p.kill(); s.p.wait()
         shutil.rmtree(s.dir, ignore_errors=True)

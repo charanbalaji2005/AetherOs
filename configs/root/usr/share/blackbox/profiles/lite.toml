@@ -1,0 +1,11 @@
+# BlackBox Lite: 4-8 GB laptops, or saving battery.
+power_profile = "power-saver"
+# Compressed swap gives small machines the most headroom.
+zram_percent = 100
+zram_max_mib = 8192
+# Swapping to zram is cheap, so the kernel may use it readily.
+swappiness = 150
+# The desktop itself turns them off where they stutter.
+animations = true
+background_cpu_weight = 20
+background_io_weight = 20

@@ -1,0 +1,22 @@
+name = "parted"
+version = "3.6"
+release = 1
+summary = "Changes partitions"
+license = "GPL-3.0-or-later"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--disable-device-mapper",
+  "--without-readline",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "util-linux", "gperf"]
+
+[env]
+CFLAGS = "-O2 -pipe -std=gnu17"
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/p/parted/parted_3.6.orig.tar.xz"
+sha256 = "3b43dbe33cca0f9a18601ebab56b7852b128ec1a3df3a9b30ccde5e73359e612"
+
+[script]
+prepare = "cd $S; [ -f configure ] || ./bootstrap --skip-po"

@@ -1,0 +1,15 @@
+name = "dav1d"
+version = "1.5.3"
+release = 1
+summary = "AV1 decoder"
+license = "BSD-2-Clause"
+build = "meson"
+configure = [
+  "-Denable_tests=false",
+  "-Denable_tools=false",
+]
+makedepends = ["meson", "pkgconf", "nasm"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/universe/d/dav1d/dav1d_1.5.3.orig.tar.xz"
+sha256 = "732010aa5ef461fa93355ed2c6c5fedb48ddc4b74e697eaabe8907eaeb943011"

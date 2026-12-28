@@ -1,0 +1,17 @@
+name = "zip"
+version = "3.0"
+release = 1
+summary = "Makes ZIP archives"
+license = "Info-ZIP"
+url = "https://infozip.sourceforge.net/Zip.html"
+build = "script"
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/z/zip/zip_3.0.orig.tar.gz"
+sha256 = "f0e8bb1f9b7eb0b01285495a2699df3a4b766784c1765a8f1aeedf63c0806369"
+
+[script]
+build = '''
+cd $S; make -f unix/Makefile generic prefix=/usr CC="gcc -std=gnu89"
+'''
+install = "cd $S; for i in zip zipcloak zipnote zipsplit; do install -Dm755 $i $D/usr/bin/$i; done; install -Dm644 man/zip.1 $D/usr/share/man/man1/zip.1"

@@ -1,0 +1,38 @@
+name = "qt6-base"
+version = "6.10.2"
+release = 1
+summary = "Qt toolkit"
+license = "LGPL-3.0-only"
+build = "cmake"
+configure = [
+  "-DQT_BUILD_TESTS=OFF",
+  "-DQT_BUILD_EXAMPLES=OFF",
+  "-DBUILD_WITH_PCH=ON",
+  "-DINSTALL_ARCHDATADIR=lib/qt6",
+  "-DINSTALL_DATADIR=share/qt6",
+  "-DINSTALL_INCLUDEDIR=include/qt6",
+  "-DINSTALL_MKSPECSDIR=lib/qt6/mkspecs",
+  "-DINSTALL_LIBEXECDIR=lib/qt6",
+  "-DINSTALL_BINDIR=lib/qt6/bin",
+  "-DINSTALL_PLUGINSDIR=lib/qt6/plugins",
+  "-DFEATURE_sql=OFF",
+  "-DFEATURE_printsupport=OFF",
+  "-DFEATURE_testlib=OFF",
+  "-DFEATURE_openssl_linked=ON",
+  "-DFEATURE_system_pcre2=ON",
+  "-DFEATURE_system_freetype=ON",
+  "-DFEATURE_system_harfbuzz=ON",
+  "-DFEATURE_system_zlib=ON",
+  "-DFEATURE_icu=OFF",
+  "-DFEATURE_gtk3=OFF",
+  "-DFEATURE_wayland=ON",
+  "-DFEATURE_xcb=OFF",
+  "-DFEATURE_vulkan=OFF",
+  "-DFEATURE_androiddeployqt=OFF",
+  "-DFEATURE_qmake=OFF",
+]
+makedepends = ["cmake", "pkgconf", "ninja", "perl", "python", "wayland", "wayland-protocols", "libxkbcommon", "mesa", "libglvnd", "fontconfig", "freetype", "harfbuzz", "openssl", "pcre2", "zlib", "libpng", "libjpeg-turbo", "dbus", "glib", "libinput", "systemd", "libdrm"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/universe/q/qt6-base/qt6-base_6.10.2+dfsg.orig.tar.xz"
+sha256 = "b5f8b150b1f0dd8a3ec51764cfd7817562f6b543b5f37dc5cab7c7f1823d313d"

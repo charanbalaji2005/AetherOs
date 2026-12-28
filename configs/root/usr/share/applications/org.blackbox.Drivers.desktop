@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=BlackBox Drivers
+Comment=Graphics, Wi-Fi and firmware
+Exec=blackbox-control --page hardware
+Icon=org.blackbox.Drivers
+Categories=GNOME;GTK;System;Settings;
+Keywords=driver;nvidia;gpu;wifi;firmware;
+StartupNotify=true

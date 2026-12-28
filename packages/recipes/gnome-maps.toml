@@ -1,0 +1,12 @@
+name = "gnome-maps"
+version = "49.3"
+release = 1
+summary = "Maps"
+license = "GPL-2.0-or-later"
+build = "meson"
+makedepends = ["meson", "pkgconf", "gjs", "gtk4", "libadwaita", "libshumate", "geoclue", "geocode-glib", "libgweather", "librest", "libsecret", "libportal", "gobject-introspection", "librsvg", "libxml2", "blueprint-compiler"]
+depends = ["gjs", "libshumate", "geoclue", "geocode-glib", "libgweather", "librest", "libportal"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/universe/g/gnome-maps/gnome-maps_49.3.orig.tar.xz"
+sha256 = "bfc8e937118e5963670bc3ef91c7669fac15edbd6bf6b214f8ad88171928bddf"

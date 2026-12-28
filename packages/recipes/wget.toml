@@ -1,0 +1,21 @@
+name = "wget"
+version = "1.25.0"
+release = 1
+summary = "Downloads files"
+license = "GPL-3.0-or-later"
+url = "https://www.gnu.org/software/wget/"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--with-ssl=openssl",
+  "--sysconfdir=/etc",
+  "--disable-nls",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "openssl", "libpsl", "pcre2", "zlib", "libunistring"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/w/wget/wget_1.25.0.orig.tar.gz"
+sha256 = "766e48423e79359ea31e41db9e5c289675947a7fcf2efdcedb726ac9d0da3784"
+
+[script]
+prepare = "cd $S; [ -f configure ] || NOCONFIGURE=1 autoreconf -fi"

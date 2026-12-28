@@ -2,8 +2,8 @@
 # hours, so it needs a self-hosted runner. Only packages whose recipes changed are
 # rebuilt after the first run.
 #
-# Repository secret AETHER_SIGNING_KEY: contents of the secret key made with
-# "aether-pkg keygen". Its public half is packages/files/aetheros.pub.
+# Repository secret BLACKBOX_SIGNING_KEY: contents of the secret key made with
+# "blackbox-pkg keygen". Its public half is packages/files/blackbox.pub.
 name: Build system image
 on:
   workflow_dispatch:
@@ -11,24 +11,24 @@ on:
 permissions: { contents: write }
 jobs:
   image:
-    runs-on: [self-hosted, linux, x64, aetheros-builder]
+    runs-on: [self-hosted, linux, x64, blackbox-builder]
     timeout-minutes: 2880
-    env: { AETHER_WORK: /var/lib/aether-build }
+    env: { BLACKBOX_WORK: /var/lib/blackbox-build }
     steps:
       - uses: actions/checkout@v4
-      - run: cargo build --release --locked --manifest-path aether/Cargo.toml -p aether-pkg
+      - run: cargo build --release --locked --manifest-path blackbox/Cargo.toml -p blackbox-pkg
       - run: sudo -E build/build-all.sh
       - name: Sign the repository
         env: { KEY: "${{ secrets.AETHER_SIGNING_KEY }}" }
         run: |
           umask 077; printf '%s\n' "$KEY" > "$RUNNER_TEMP/key"
           sudo -E build/mkrepo.sh "$RUNNER_TEMP/key"; rm -f "$RUNNER_TEMP/key"
-      - run: sudo -E build/mkiso.sh --set desktop --out "$AETHER_WORK/AetherOS.iso"
-      - run: sudo -E python3 testing/test_image.py "$AETHER_WORK/AetherOS.iso"
+      - run: sudo -E build/mkiso.sh --set desktop --out "$BLACKBOX_WORK/blackbox-os.iso"
+      - run: sudo -E python3 testing/test_image.py "$BLACKBOX_WORK/blackbox-os.iso"
       - name: Publish packages
         if: startsWith(github.ref, 'refs/tags/')
         env: { GH_TOKEN: "${{ github.token }}" }
-        run: build/publish-github.sh "$GITHUB_REPOSITORY" "$AETHER_WORK/repo"
+        run: build/publish-github.sh "$GITHUB_REPOSITORY" "$BLACKBOX_WORK/repo"
       - uses: softprops/action-gh-release@v2
         if: startsWith(github.ref, 'refs/tags/')
-        with: { files: "${{ env.AETHER_WORK }}/AetherOS.iso*", fail_on_unmatched_files: true, draft: true }
+        with: { files: "${{ env.AETHER_WORK }}/blackbox-os.iso*", fail_on_unmatched_files: true, draft: true }

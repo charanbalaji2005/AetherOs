@@ -1,0 +1,24 @@
+#!/bin/bash
+# Someone typed another system's package command (apt, dnf, pacman ...). Do the same with BlackBox OS's own, bpm.
+tool=$1; shift; cmd= yes=() names=() sync=
+for a in "$@"; do case $a in
+  -y|--yes|--assume-yes|--noconfirm) yes=(-y);;
+  -S|-Sy|-Syy) cmd=install; [ "$a" = -S ] || sync=1;; -Syu|-Syyu|-Su) cmd=upgrade;; -Ss) cmd=search;; -Si|-Qi) cmd=info;; -Q|-Qe) cmd=list;; -Ql) cmd=files;; -Qo) cmd=owner;; -R|-Rs|-Rns|-Rn) cmd=remove;;
+  -*) ;;
+  *) if [ -z "$cmd" ]; then cmd=$a; else names+=("$a"); fi;; esac; done
+case $cmd in
+  install|in|add) cmd=install;; remove|purge|erase|rm|autoremove|uninstall) [ "$cmd" = autoremove ] || cmd=remove;;
+  update) case $tool in apt|apt-get|aptitude) cmd=refresh;; *) cmd=upgrade;; esac;; upgrade|full-upgrade|dist-upgrade|system-upgrade|dup|up) cmd=upgrade;;
+  refresh|ref|makecache|check-update) cmd=refresh;; search|se) cmd=search;; show|info|if) cmd=info;; list) cmd=list;; clean) ;;
+  *) echo "$tool belongs to another system. BlackBox OS uses its own package manager, bpm:"; echo; echo "  sudo bpm install <name>    install"; echo "  sudo bpm remove <name>     remove"; echo "  sudo bpm upgrade           install all updates"; echo "  bpm search <text>          find"; exit 2;; esac
+# Collections and packages that are named differently elsewhere.
+for i in "${!names[@]}"; do n=${names[i]}; case $n in
+  build-essential|base-devel|@development-tools) n="gcc make binutils pkgconf patch git";; golang|golang-go) n=go;; python3) n=python;; python3-pip) n=python;; libssl-dev|openssl-devel) n=openssl-dev;;
+  dnsutils|bind9-dnsutils) n=bind-utils;; docker|docker.io|docker-ce|podman-docker) n=podman;; firefox|chromium|google-chrome-stable) n=floorp;; iputils-ping) n=iputils;; net-tools) n=iproute2;;
+  iperf) n=iperf3;; openjdk-*|default-jdk) ;; python3-*) n=python-${n#python3-};; *-devel) n=${n%-devel}-dev;; lib*-dev) blackbox-pkg info "$n" >/dev/null 2>&1 || { m=${n#lib}; blackbox-pkg info "$m" >/dev/null 2>&1 && n=$m; };; esac; names[i]=$n; done
+show="bpm $cmd${names[*]:+ ${names[*]}}"
+case $cmd in install|remove|upgrade|refresh|autoremove|clean) [ "$(id -u)" = 0 ] || { echo "On BlackBox OS this is:  sudo $show"; exit 1; };; esac
+echo "On BlackBox OS this is:  $show" >&2
+# shellcheck disable=SC2086  # a collection is several names
+if bpm "${yes[@]}" "$cmd" ${names[*]}; then exit 0; fi; rc=$?
+exit $rc

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=BlackBox Diagnostics
+Comment=Check the health of the system
+Exec=blackbox-control --page diagnostics
+Icon=org.blackbox.Diagnostics
+Categories=GNOME;GTK;System;Settings;
+Keywords=health;error;log;problem;
+StartupNotify=true

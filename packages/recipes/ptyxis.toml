@@ -1,0 +1,15 @@
+name = "ptyxis"
+version = "50.1"
+release = 1
+summary = "Terminal"
+license = "GPL-3.0-or-later"
+url = "https://devsuite.app/ptyxis/"
+build = "meson"
+configure = [
+  "-Dgeneric=terminal",
+]
+makedepends = ["meson", "pkgconf", "gtk4", "libadwaita", "vte", "json-glib", "libportal", "gsettings-desktop-schemas"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/p/ptyxis/ptyxis_50.1.orig.tar.xz"
+sha256 = "0e744cd275775189366dda654f572499721bfe5cf6e1cebb9a0c901b3ec1be4b"

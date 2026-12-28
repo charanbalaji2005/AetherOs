@@ -1,7 +1,0 @@
-<?xml version="1.0"?>
-<!DOCTYPE wallpapers SYSTEM "gnome-wp-list.dtd">
-<wallpapers>
-  <wallpaper deleted="false"><name>Aurora</name><filename>/usr/share/backgrounds/aetheros/aurora-light.jpg</filename><filename-dark>/usr/share/backgrounds/aetheros/aurora-dark.jpg</filename-dark><options>zoom</options><shade_type>solid</shade_type><pcolor>#0b1020</pcolor></wallpaper>
-  <wallpaper deleted="false"><name>Tide</name><filename>/usr/share/backgrounds/aetheros/tide-light.jpg</filename><filename-dark>/usr/share/backgrounds/aetheros/tide-dark.jpg</filename-dark><options>zoom</options><shade_type>solid</shade_type><pcolor>#0b1020</pcolor></wallpaper>
-  <wallpaper deleted="false"><name>Drift</name><filename>/usr/share/backgrounds/aetheros/drift-light.jpg</filename><filename-dark>/usr/share/backgrounds/aetheros/drift-dark.jpg</filename-dark><options>zoom</options><shade_type>solid</shade_type><pcolor>#0b1020</pcolor></wallpaper>
-</wallpapers>

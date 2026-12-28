@@ -1,0 +1,43 @@
+[Plymouth Theme]
+Name=BlackBox OS
+Description=The BlackBox OS logo on black with a loading bar
+ModuleName=two-step
+
+[two-step]
+Font=Adwaita Sans 12
+TitleFont=Adwaita Sans Light 24
+ImageDir=/usr/share/plymouth/themes/blackbox
+DialogHorizontalAlignment=.5
+DialogVerticalAlignment=.80
+TitleHorizontalAlignment=.5
+TitleVerticalAlignment=.70
+HorizontalAlignment=.5
+VerticalAlignment=.68
+ProgressBarHorizontalAlignment=.5
+ProgressBarVerticalAlignment=.66
+ProgressBarWidth=200
+ProgressBarHeight=4
+WatermarkHorizontalAlignment=.5
+WatermarkVerticalAlignment=.46
+Transition=none
+TransitionDuration=0.0
+BackgroundStartColor=0x000000
+BackgroundEndColor=0x000000
+ProgressBarBackgroundColor=0x242426
+ProgressBarForegroundColor=0xffffff
+MessageBelowAnimation=true
+
+[boot-up]
+UseEndAnimation=false
+UseAnimation=false
+UseProgressBar=true
+[shutdown]
+UseEndAnimation=false
+[reboot]
+UseEndAnimation=false
+[updates]
+SuppressMessages=true
+ProgressBarShowPercentComplete=true
+UseProgressBar=true
+Title=Installing Updates...
+SubTitle=Do not turn off your computer

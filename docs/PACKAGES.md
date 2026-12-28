@@ -2,7 +2,7 @@
 
 ## Format
 
-An `.apkg` file is a zstd-compressed tar. Its first member, `.AETHER/manifest.json`, lists the name, version, dependencies and every file with its mode, owner and SHA-256. Packages contain no scripts. System caches are rebuilt by a fixed list of triggers in `aether-pkg`.
+An `.apkg` file is a zstd-compressed tar. Its first member, `.AETHER/manifest.json`, lists the name, version, dependencies and every file with its mode, owner and SHA-256. Packages contain no scripts. System caches are rebuilt by a fixed list of triggers in `blackbox-pkg`.
 
 Library dependencies are found automatically: a program that needs `libz.so.1` depends on `so:libz.so.1`, which the `zlib` package provides. Headers go to `NAME-dev` and manuals to `NAME-doc`.
 
@@ -16,34 +16,31 @@ Library dependencies are found automatically: a program that needs `libz.so.1` d
 
 A failure at any step puts everything back. If power is lost, the next run reads the journal and does the same.
 
-Settings in `/etc` that you edited are kept, and the new version is saved as `NAME.aethernew`.
+Settings in `/etc` that you edited are kept, and the new version is saved as `NAME.blackboxnew`.
 
 ## Your own repository
 
 ```bash
-aether-pkg keygen ~/keys myrepo          # myrepo.key stays secret
-aether-pkg publish ./folder ~/keys/myrepo.key
+blackbox-pkg keygen ~/keys myrepo          # myrepo.key stays secret
+blackbox-pkg publish ./folder ~/keys/myrepo.key
 ```
 
-Upload the folder to any HTTPS server, then on each computer put `myrepo.pub` in `/usr/share/aether/keys/` and add `/etc/aether/repositories.d/myrepo.toml`:
+Upload the folder to any HTTPS server, then on each computer put `myrepo.pub` in `/usr/share/blackbox/keys/` and add `/etc/blackbox/repositories.d/myrepo.toml`:
 
 ```toml
 name = "myrepo"
-url = "https://example.com/aether"
-key = "/usr/share/aether/keys/myrepo.pub"
+url = "https://example.com/blackbox"
+key = "/usr/share/blackbox/keys/myrepo.pub"
 priority = 10        # above the official repository (0)
 ```
 
 ## The official repository
 
-It is a GitHub release named `repo` with every package attached. After signing it with `build/mkrepo.sh`, upload it with:
+Two GitHub releases, `packages` and `packages-extras` (development files and documentation), because one release holds at most 1000 files. How to fill them and give updates: [UPDATES.md](UPDATES.md). Until that has been done once, installed computers have nothing to download.
 
-```bash
-gh auth login
-build/publish-github.sh charanbalaji2005/AetherOs
-```
+## Commands of other systems
 
-The script uploads new packages first and the signed list last, so computers never see a list that names a missing file. Until this has been run once, installed computers have no packages to download and `aether upgrade` reports that the list could not be fetched. GitHub Pages is not suitable because its limit is about 1 GB per site.
+In a terminal, `apt`, `apt-get`, `dnf`, `yum`, `pacman` and `zypper` do the same with `bpm`: `sudo apt install nmap` runs `bpm install nmap`. Scripts do not see these names, so that no installer mistakes BlackBox OS for another system. An unknown command says which package has it.
 
 ## Writing a recipe
 
@@ -65,5 +62,5 @@ sha256 = "..."
 Scripts can use `$S` (source), `$D` (install here), `$L` (files from this repository), `$W` (work folder) and `$J` (parallel jobs). Then:
 
 ```bash
-sudo build/aether-build build hello
+sudo build/blackbox-build build hello
 ```

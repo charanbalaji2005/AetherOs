@@ -1,8 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Welcome
-Exec=aether-welcome --autostart
-Icon=org.aetheros.Welcome
-OnlyShowIn=GNOME;
-X-GNOME-Autostart-Delay=2
-NoDisplay=true

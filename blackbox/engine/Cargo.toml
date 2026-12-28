@@ -1,0 +1,24 @@
+[package]
+name = "blackbox-engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "blackboxd"
+path = "src/main.rs"
+[[bin]]
+name = "blackbox-session"
+path = "src/session.rs"
+
+[dependencies]
+blackbox-core.workspace = true
+blackbox-pkg.workspace = true
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+toml.workspace = true
+rustix.workspace = true
+tokio = { version = "1", features = ["rt", "macros", "sync", "time", "signal"] }
+zbus = { version = "5", default-features = false, features = ["tokio"] }
+futures-util = { version = "0.3", default-features = false }

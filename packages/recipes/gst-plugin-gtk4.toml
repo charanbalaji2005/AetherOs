@@ -1,0 +1,19 @@
+name = "gst-plugin-gtk4"
+version = "0.15.0"
+release = 1
+summary = "Show video in GNOME apps"
+license = "MPL-2.0"
+url = "https://gitlab.freedesktop.org/gstreamer/gst-plugins-rs"
+build = "script"
+makedepends = ["gtk4", "gst-plugins-base", "gst-plugins-bad"]
+network = true
+
+[[source]]
+url = "https://static.crates.io/crates/gst-plugin-gtk4/gst-plugin-gtk4-0.15.0.crate"
+sha256 = "e4618f271576021eca046c06efe799c92fa3806fc5c3c535f2e6622d01c9f34f"
+
+[script]
+build = "cd $S; cargo cbuild --release --prefix=/usr --libdir=/usr/lib --features wayland,dmabuf,gtk_v4_14"
+install = '''
+cd $S; cargo cinstall --release --prefix=/usr --libdir=/usr/lib --features wayland,dmabuf,gtk_v4_14 --destdir=$D; find $D -name "*.a" -delete; find $D -name "*.so*"
+'''

@@ -1,0 +1,4 @@
+#!/bin/sh
+# Programs that need a terminal ask for this name. Change the default here, or put your own in ~/.local/bin.
+[ $# -gt 0 ] || exec ptyxis --new-window
+exec ptyxis --new-window -- "$@"

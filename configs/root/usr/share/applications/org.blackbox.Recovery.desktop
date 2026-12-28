@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=BlackBox Recovery
+Comment=Go back to an earlier state of the system
+Exec=blackbox-control --page recovery
+Icon=org.blackbox.Recovery
+Categories=GNOME;GTK;System;Settings;
+Keywords=snapshot;rollback;restore;
+StartupNotify=true

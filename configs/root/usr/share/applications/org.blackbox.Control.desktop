@@ -1,0 +1,18 @@
+[Desktop Entry]
+Type=Application
+Name=BlackBox Settings
+Comment=Performance, drivers, updates and recovery
+Exec=blackbox-control
+Icon=org.blackbox.Control
+Categories=GNOME;GTK;Settings;System;
+Keywords=performance;profile;battery;driver;update;snapshot;firewall;temperature;
+StartupNotify=true
+Actions=updates;recovery;
+
+[Desktop Action updates]
+Name=Check for Updates
+Exec=blackbox-control --page updates
+
+[Desktop Action recovery]
+Name=Recovery
+Exec=blackbox-control --page recovery

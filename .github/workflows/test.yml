@@ -8,9 +8,9 @@ jobs:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y libsqlite3-dev libgtk-4-dev libadwaita-1-dev pkg-config
       - uses: actions/cache@v4
-        with: { path: "~/.cargo/registry\naether/target", key: "cargo-${{ hashFiles('aether/Cargo.lock') }}" }
-      - run: cargo test --locked --manifest-path aether/Cargo.toml
-      - run: cargo build --locked --manifest-path aether/Cargo.toml -p aether-apps
+        with: { path: "~/.cargo/registry\nblackbox/target", key: "cargo-${{ hashFiles('blackbox/Cargo.lock') }}" }
+      - run: cargo test --locked --manifest-path blackbox/Cargo.toml
+      - run: cargo build --locked --manifest-path blackbox/Cargo.toml -p blackbox-apps
   files:
     runs-on: ubuntu-24.04
     steps:

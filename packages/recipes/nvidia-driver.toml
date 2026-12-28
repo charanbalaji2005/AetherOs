@@ -6,7 +6,8 @@ license = "LicenseRef-NVIDIA"
 url = "https://www.nvidia.com/drivers"
 build = "script"
 makedepends = ["linux", "python", "kmod", "elfutils", "zstd"]
-depends = ["linux = 6.18.40-3", "libglvnd", "vulkan-loader", "wayland", "libdrm", "mesa"]
+depends = ["linux = 6.18.40-6", "libglvnd", "vulkan-loader", "wayland", "libdrm", "mesa"]
+conflicts = ["nvidia-driver-580"]
 nosplit = true
 nostrip = true
 unset = ["CFLAGS", "CXXFLAGS", "LDFLAGS"]
@@ -18,11 +19,11 @@ file = "nvidia-595.112.13-amd64.tar.gz"
 
 [script]
 build = '''
-cd $S; sh NVIDIA-Linux-x86_64-*.run --extract-only --target x > /dev/null; cd x; R=$(ls /usr/lib/modules | head -1)
+cd $S; sh NVIDIA-Linux-x86_64-*.run --extract-only --target x > /dev/null; cd x; R=$(ls /usr/lib/modules); test $(echo $R | wc -w) = 1
 make -C kernel-open -j$J SYSSRC=/usr/lib/modules/$R/build SYSOUT=/usr/lib/modules/$R/build modules
 '''
 install = '''
-cd $S/x; R=$(ls /usr/lib/modules | head -1); install -Dm644 -t $D/usr/lib/modules/$R/extra/nvidia kernel-open/*.ko
+cd $S/x; R=$(ls /usr/lib/modules); test $(echo $R | wc -w) = 1; install -Dm644 -t $D/usr/lib/modules/$R/extra/nvidia kernel-open/*.ko
 # NVIDIA's own list says what each file is. The binaries are installed unmodified, as the licence requires.
 python3 - $D <<'PY'
 import os, shutil, sys

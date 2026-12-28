@@ -1,0 +1,5 @@
+# The official BlackBox OS repository. To change it, copy this file to /etc/blackbox/repositories.d/ and edit it there.
+name = "blackbox"
+url = "https://github.com/charanbalaji2005/BlackBox-Os/releases/download/packages"
+key = "/usr/share/blackbox/keys/blackbox.pub"
+enabled = true

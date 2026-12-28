@@ -1,0 +1,96 @@
+#!/bin/bash
+# Secure Boot with keys made on this computer. Used by "blackbox secureboot", by the
+# kernel hook and after GRUB or shim are updated.
+#
+# Chain: firmware -> shim -> GRUB (all modules built in) -> kernel, each signed with
+# the local key. GRUB checks the kernel through shim. The initramfs and the kernel's
+# options are not signed; use disk encryption against someone with physical access.
+set -euo pipefail
+K=/var/lib/blackbox/secureboot; ESP=/boot/efi; OWN=$ESP/EFI/BlackBox; V=/sys/firmware/efi/efivars
+G=8be4df61-93ca-11d2-aa0d-00e098032b8c; DB=$V/db-d719b2cb-3d3a-4596-a3bc-dad00e67656f; MS=/usr/share/blackbox/secureboot/microsoft; MSG=77fa9abd-0359-4d32-bd60-28f4e78f784b
+die() { echo "$*" >&2; exit 1; }
+flag() { [ -r "$V/$1-$G" ] && od -An -tu1 -j4 -N1 "$V/$1-$G" | tr -d ' ' || echo 0; }
+hex() { od -An -v -tx1 "$1" | tr -d ' \n'; }
+enrolled() { [ -s $K/db.der ] && [ -r "$DB" ] && [[ $(hex "$DB") == *$(hex $K/db.der)* ]]; }
+sign() { # <file> [output]
+  local o=${2:-$1}; sbsign --key $K/db.key --cert $K/db.crt --output "$o.signing" "$1" 2>/dev/null
+  sbverify --cert $K/db.crt "$o.signing" >/dev/null 2>&1 || { rm -f "$o.signing"; die "$1 could not be signed"; }
+  mv "$o.signing" "$o"; }
+sign_kernels() { local f; for f in "${1:-}"/boot/vmlinuz-*; do [ -f "$f" ] || continue
+  sbverify --cert $K/db.crt "$f" >/dev/null 2>&1 || sign "$f"; done; }
+
+make_keys() {
+  [ -s $K/db.key ] && return
+  install -dm700 $K; umask 077; local n t; t=$(mktemp -d $K/new.XXXX); cat /proc/sys/kernel/random/uuid > "$t/guid"
+  for n in PK KEK db; do
+    openssl req -new -x509 -newkey rsa:2048 -nodes -sha256 -days 7300 -subj "/CN=BlackBox OS $n $(cut -c1-8 "$t/guid")/" -keyout "$t/$n.key" -out "$t/$n.crt" 2>/dev/null
+    openssl x509 -in "$t/$n.crt" -outform DER -out "$t/$n.der"
+  done
+  mv "$t"/* $K/; rmdir "$t"; }
+
+write_loader() {
+  mountpoint -q $ESP || die "the EFI partition is not mounted at $ESP"
+  local t; t=$(mktemp -d); trap 'rm -rf "$t"' RETURN
+  local ver; ver=$(grub-mkimage --version | awk '{print $NF}')
+  printf 'sbat,1,SBAT Version,sbat,1,https://github.com/rhboot/shim/blob/main/SBAT.md\ngrub,5,Free Software Foundation,grub,%s,https://www.gnu.org/software/grub/\ngrub.blackbox,1,BlackBox OS,grub,%s,https://github.com/charanbalaji2005/BlackBox-Os\n' "$ver" "$ver" > "$t/sbat.csv"
+  mkdir "$t/fonts"; cp /usr/share/grub/unicode.pf2 "$t/fonts/"; tar -C "$t" --format=ustar -cf "$t/mem.tar" fonts
+  printf 'loadfont (memdisk)/fonts/unicode.pf2\nsearch.fs_uuid %s root\nset prefix=($root)%s\n' "$(grub-probe --target=fs_uuid /boot/grub)" "$(grub-mkrelpath /boot/grub)" > "$t/early.cfg"
+  # With Secure Boot on GRUB refuses modules and fonts from the disk, so they are built in.
+  local m want="memdisk tar all_video boot bootmsg_ btrfs cat chain configfile cpuid cryptodisk echo efi_gop efi_uga efifwsetup ext2 fat font gcry_sha256 gcry_sha512 gettext gfxmenu gfxterm gfxterm_background gzio halt help jpeg keystatus linux loadenv loopback ls lsefi luks luks2 lvm minicmd normal part_gpt part_msdos password_pbkdf2 png probe reboot regexp search search_fs_file search_fs_uuid search_label sleep smbios test tpm true tr video xzio zstdio zstd bli blscfg play"
+  local have=; for m in $want; do [ -f /usr/lib/grub/x86_64-efi/$m.mod ] && have="$have $m"; done
+  grub-mkimage -O x86_64-efi -c "$t/early.cfg" -m "$t/mem.tar" -p /grub --sbat "$t/sbat.csv" -o "$t/grubx64.efi" $have
+  sign "$t/grubx64.efi"; sign /usr/lib/blackbox/efi/shimx64.efi "$t/shimx64.efi"
+  put() { local f; for f in grubx64.efi shimx64.efi; do cp "$t/$f" "$1/$f.new"; done; sync -f "$1"; for f in grubx64.efi shimx64.efi; do mv "$1/$f.new" "$1/$f"; done; }
+  mkdir -p $OWN; put $OWN
+  # The fallback path belongs to us only when no other system uses this partition.
+  if [ -z "$(ls $ESP/EFI | grep -viE '^(BlackBox|BOOT)$')" ]; then mkdir -p $ESP/EFI/BOOT; put $ESP/EFI/BOOT; mv $ESP/EFI/BOOT/shimx64.efi $ESP/EFI/BOOT/BOOTX64.EFI; fi; }
+
+entry() { # make the firmware start <file>
+  local src disk part id; src=$(findmnt -nvo SOURCE $ESP); part=$(cat "/sys/class/block/${src##*/}/partition"); disk=/dev/$(lsblk -ndo PKNAME "$src")
+  for id in $(efibootmgr | sed -n 's/^Boot\([0-9A-F]\{4\}\)\*\? BlackBox\b.*/\1/p'); do efibootmgr -q -b "$id" -B; done
+  efibootmgr -q -c -d "$disk" -p "$part" -L "BlackBox OS" -l "\\EFI\\BlackBox\\$1"; }
+
+enrol() {
+  local s n own t; s=$(mktemp -d); mkdir -p "$s"/{PK,KEK,db,dbx}; own=$(cat $K/guid)
+  add() { sbsiglist --owner "$1" --type x509 --output "$s/one.esl" "$2"; cat "$s/one.esl" >> "$s/$3.esl"; }
+  # Microsoft's certificates stay valid: graphics cards and Windows depend on them.
+  for t in db KEK; do for n in $MS/$t/*.der; do add $MSG "$n" $t; done; done
+  for t in db KEK PK; do add "$own" $K/$t.der $t; done
+  # One file for each variable: Linux locks a variable again after every write.
+  for t in db:KEK KEK:PK PK:PK; do sbvarsign --key $K/${t#*:}.key --cert $K/${t#*:}.crt --output "$s/${t%:*}/all.auth" "${t%:*}" "$s/${t%:*}.esl" >/dev/null; done
+  chattr -i "$DB" $V/{PK,KEK}-$G 2>/dev/null || true
+  sbkeysync --no-default-keystores --keystore "$s" >/dev/null || die "the firmware refused the new keys; Secure Boot was not turned on"
+  enrolled || die "the firmware did not keep the new keys; Secure Boot was not turned on"
+  chattr -i "$DB" $V/KEK-$G 2>/dev/null || true
+  # The platform key comes last. It switches the firmware from Setup Mode to enforcing.
+  sbkeysync --no-default-keystores --keystore "$s" --pk >/dev/null || die "the firmware refused the platform key"
+  rm -rf "$s"; }
+
+case ${1:-status} in
+  active) [ -s $K/db.key ];;
+  sign-kernel) [ ! -s $K/db.key ] || sign "$2";;
+  refresh) [ -s $K/db.key ] && [ -d $OWN ] || exit 0; write_loader; sign_kernels;;
+  adopt) # <root>: prepare a restored snapshot
+    [ -s $K/db.key ] || exit 0; install -dm700 "$2$K"; cp -a $K/. "$2$K/"; mountpoint -q /boot || sign_kernels "$2";;
+  status)
+    [ -d $V ] || { echo "This computer started in legacy BIOS mode, which has no Secure Boot."; exit 0; }
+    echo "Secure Boot       $([ "$(flag SecureBoot)" = 1 ] && echo on || echo off)"
+    echo "Firmware keys     $([ "$(flag SetupMode)" = 1 ] && echo 'none: ready for new keys (Setup Mode)' || echo present)"
+    echo "BlackBox OS keys     $(if [ ! -s $K/db.key ] && [ "$(id -u)" = 0 ]; then echo 'not made'; elif [ "$(id -u)" != 0 ]; then echo 'run with sudo to see'; elif enrolled; then echo 'made and accepted by the firmware'; else echo 'made, not yet in the firmware'; fi)";;
+  setup)
+    [ "$(id -u)" = 0 ] || die "administrator rights are needed"; [ -d $V ] || die "this computer started in legacy BIOS mode, which has no Secure Boot"
+    [ -f /usr/lib/blackbox/efi/shimx64.efi ] && command -v sbsign >/dev/null || die "install the packages shim and sbsigntools first"
+    make_keys; echo "Signing the start-up files"; sign_kernels; write_loader; entry shimx64.efi
+    if enrolled; then echo "The firmware already has your keys."
+    elif [ "$(flag SetupMode)" = 1 ]; then echo "Adding your keys to the firmware"; enrol; echo "Done. Restart, and turn Secure Boot on in the firmware settings if it is not on by itself."
+    else echo "Everything is signed. One step is left, and only you can do it:
+  1. Restart into the firmware settings:  systemctl reboot --firmware-setup
+  2. Under Secure Boot choose \"Reset to Setup Mode\", \"Clear keys\" or \"Delete platform key\"
+  3. Start BlackBox OS and run this command again"; fi;;
+  off)
+    [ "$(id -u)" = 0 ] || die "administrator rights are needed"; [ "$(flag SecureBoot)" = 0 ] || die "turn Secure Boot off in the firmware settings first, or the computer would not start"
+    rm -rf $K; rm -f $OWN/shimx64.efi $ESP/EFI/BOOT/grubx64.efi; grub-install --target=x86_64-efi --efi-directory=$ESP --bootloader-id=BlackBox --no-nvram >/dev/null 2>&1
+    [ -n "$(ls $ESP/EFI | grep -viE '^(BlackBox|BOOT)$')" ] || grub-install --target=x86_64-efi --efi-directory=$ESP --removable --no-nvram >/dev/null 2>&1
+    entry grubx64.efi; echo "Signing is off. The keys on this computer were deleted.";;
+  *) die "usage: blackbox secureboot [status|setup|off]";;
+esac

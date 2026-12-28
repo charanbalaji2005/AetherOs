@@ -1,0 +1,16 @@
+name = "nvme-cli"
+version = "2.16"
+release = 1
+summary = "NVMe drives"
+license = "GPL-2.0-only"
+build = "meson"
+configure = [
+  "-Ddocs=false",
+  "-Djson-c=enabled",
+  "-Dsystemctl=/usr/bin/systemctl",
+]
+makedepends = ["meson", "pkgconf", "libnvme", "json-c"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/n/nvme-cli/nvme-cli_2.16.orig.tar.xz"
+sha256 = "6736153164634ddd16492aa68c5c5560e70f1c1c9edf009e20c182fcb3219af9"

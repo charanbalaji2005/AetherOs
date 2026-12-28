@@ -1,0 +1,21 @@
+name = "anthy"
+version = "0.4"
+release = 1
+summary = "Japanese typing library"
+license = "LGPL-2.1-or-later"
+url = "https://wiki.debian.org/Teams/DebianAnthy"
+build = "autotools"
+configure = [
+  "--disable-static",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext"]
+jobs = 1
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/universe/a/anthy/anthy_0.4.orig.tar.gz"
+sha256 = "fdf590beea7093f3327b1eee76013e4936e4c6659e7cc01dd1fdd6e6f2e9c9f7"
+
+[script]
+prepare = '''
+cd $S; sed -i 's|#include <anthy/convdb.h>|&\n#include <anthy/xstr.h>|' calctrans/proccorpus.c; [ -f configure ] || autoreconf -fi
+'''

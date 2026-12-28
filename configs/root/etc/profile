@@ -1,5 +1,5 @@
 # System-wide environment for login shells. Local changes go in /etc/profile.d/.
-export PATH=/usr/local/bin:/usr/bin
+export PATH=/usr/local/bin:/usr/bin:/var/lib/blackbox/fedora-apps/bin
 [ -d "$HOME/.local/bin" ] && PATH="$HOME/.local/bin:$PATH"
 [ -r /etc/locale.conf ] && . /etc/locale.conf && export LANG
 export EDITOR=${EDITOR:-nano} PAGER=${PAGER:-less} LESS=${LESS:--R}

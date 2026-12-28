@@ -1,5 +1,5 @@
 #!/bin/sh
-# AetherOS kernels, newest first, each with a recovery entry.
+# BlackBox OS kernels, newest first, each with a recovery entry.
 set -e
 . /usr/share/grub/grub-mkconfig_lib
 dev=$(grub-probe --target=device /); uuid=$(grub-probe --target=fs_uuid / 2>/dev/null || true); [ -n "$uuid" ] || uuid=$(blkid -s UUID -o value "$dev")
@@ -10,13 +10,13 @@ n=0
 for k in $(ls -1 /boot/vmlinuz-* 2>/dev/null | sort -rV); do
   v=${k#/boot/vmlinuz-}; [ -s "/boot/initramfs-$v.img" ] || continue
   entry() { # title, class, arguments
-    echo "menuentry '$1' --class aetheros --class gnu-linux --id 'aetheros-$v-$2' {"
+    echo "menuentry '$1' --class blackbox --class gnu-linux --id 'blackbox-$v-$2' {"
     echo "	insmod gzio"; prepare_grub_to_access_device "$(grub-probe --target=device /boot)" | sed 's/^/	/'
     echo "	linux $rel/vmlinuz-$v root=UUID=$uuid rw $flags $3"; echo "	initrd $rel/initramfs-$v.img"; echo "}"; }
   t="$GRUB_DISTRIBUTOR"; [ $n -gt 0 ] && t="$t (Linux $v)"
   entry "$t" normal "$GRUB_CMDLINE_LINUX $GRUB_CMDLINE_LINUX_DEFAULT"
   # Strip only what hides messages; disk-unlock options must stay.
   entry "$t, recovery mode" recovery "$GRUB_CMDLINE_LINUX $(echo " $GRUB_CMDLINE_LINUX_DEFAULT " | sed 's/ quiet / /; s/ splash / /') systemd.unit=rescue.target"
-  n=$((n+1)); echo "Found AetherOS kernel: $v" >&2
+  n=$((n+1)); echo "Found BlackBox OS kernel: $v" >&2
 done
 [ $n -gt 0 ] || { echo "no usable kernel in /boot" >&2; exit 1; }

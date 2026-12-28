@@ -1,0 +1,7 @@
+[Unit]
+Description=Let the live system keep more files in memory
+DefaultDependencies=no
+Before=sysinit.target
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/mount -o remount,size=60%% /run

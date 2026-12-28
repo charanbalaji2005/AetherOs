@@ -1,0 +1,23 @@
+name = "libgphoto2"
+version = "2.5.33"
+release = 1
+summary = "Cameras"
+license = "LGPL-2.1-or-later"
+url = "https://github.com/gphoto/libgphoto2/"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--disable-nls",
+  "--disable-rpath",
+  "--without-libexif",
+  "--without-gdlib",
+]
+makeargs = ["AM_V_P=:"]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "libusb", "libxml2", "systemd"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libg/libgphoto2/libgphoto2_2.5.33.orig.tar.xz"
+sha256 = "28825f767a85544cb58f6e15028f8e53a5bb37a62148b3f1708b524781c3bef2"
+
+[script]
+prepare = "cd $S; [ -f configure ] || NOCONFIGURE=1 autoreconf -fi"

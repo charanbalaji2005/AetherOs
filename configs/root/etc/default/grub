@@ -1,13 +1,14 @@
 # Boot menu settings. Run "sudo grub-mkconfig -o /boot/grub/grub.cfg" after a change.
 GRUB_DEFAULT=0
-GRUB_TIMEOUT=3
+GRUB_TIMEOUT=4
 GRUB_TIMEOUT_STYLE=menu
-GRUB_DISTRIBUTOR=AetherOS
+GRUB_DISTRIBUTOR="BlackBox OS"
 GRUB_CMDLINE_LINUX_DEFAULT="quiet splash"
 GRUB_CMDLINE_LINUX=""
 GRUB_DISABLE_OS_PROBER=true
 GRUB_DISABLE_RECOVERY=false
-GRUB_GFXMODE=auto
 GRUB_GFXPAYLOAD_LINUX=keep
 # Settings from the installer and from you. GRUB itself does not read this folder.
 for f in /etc/default/grub.d/*.cfg; do if [ -r "$f" ]; then . "$f"; fi; done
+# An old BIOS offers GRUB 640x480 as its "auto". UEFI already uses the screen's own size.
+if [ -d /sys/firmware/efi ]; then GRUB_GFXMODE=auto; else GRUB_GFXMODE=1920x1080,1600x900,1440x900,1366x768,1280x800,1280x720,1024x768,auto; fi

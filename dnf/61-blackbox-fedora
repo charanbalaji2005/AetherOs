@@ -1,0 +1,4 @@
+#!/bin/sh
+# Programs installed with dnf, after those of BlackBox OS.
+echo "PATH=${PATH:-/usr/local/bin:/usr/bin}:/var/lib/blackbox/fedora-apps/bin"
+echo "XDG_DATA_DIRS=${XDG_DATA_DIRS:-/usr/local/share:/usr/share}:/var/lib/blackbox/fedora-apps/share"

@@ -1,0 +1,28 @@
+name = "fwupd"
+version = "2.1.1"
+release = 1
+summary = "Firmware updates"
+license = "LGPL-2.1-or-later"
+url = "https://github.com/fwupd/fwupd"
+build = "meson"
+configure = [
+  "-Dtests=false",
+  "-Dman=false",
+  "-Ddocs=disabled",
+  "-Dintrospection=enabled",
+  "-Dpassim=disabled",
+  "-Dumockdev_tests=disabled",
+  "-Defi_binary=false",
+  "-Dlvfs=true",
+  "-Dvendor_metadata=true",
+  "-Dsystemd=enabled",
+  "-Dbash_completion=false",
+  "-Dplugin_uefi_capsule_splash=false",
+  "-Dsupported_build=enabled",
+]
+makedepends = ["meson", "pkgconf", "libjcat", "libxmlb", "json-glib", "libgusb", "sqlite", "libarchive", "curl", "gnutls", "polkit", "systemd", "python", "python-jinja2", "libdrm", "gobject-introspection"]
+depends = ["polkit"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/f/fwupd/fwupd_2.1.1.orig.tar.gz"
+sha256 = "1bb6e7bef9a5e2ed4ba847a6e38b7d6ee87ad7255c8c4f090aef34b611b5626b"

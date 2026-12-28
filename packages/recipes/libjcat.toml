@@ -1,0 +1,20 @@
+name = "libjcat"
+version = "0.2.5"
+release = 1
+summary = "Signed firmware metadata"
+license = "LGPL-2.1-or-later"
+url = "https://github.com/hughsie/libjcat"
+build = "meson"
+configure = [
+  "-Dgpg=false",
+  "-Dtests=false",
+  "-Dgtkdoc=false",
+  "-Dman=false",
+  "-Dvapi=false",
+  "-Dintrospection=false",
+]
+makedepends = ["meson", "pkgconf", "json-glib", "gnutls", "glib"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libj/libjcat/libjcat_0.2.5.orig.tar.gz"
+sha256 = "4ea337d99744bff98e8eba46de7ee3fdf2d721bdf3737e95500ba32192b84463"

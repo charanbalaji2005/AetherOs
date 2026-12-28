@@ -1,0 +1,8 @@
+#!/bin/bash
+# What the terminal says when a command does not exist.
+c=$1; echo "$c: command not found" >&2
+case $c in apt|apt-get|aptitude|pacman|zypper) exec /usr/lib/blackbox/other-pm "$@";; esac
+if blackbox-pkg info "$c" 2>/dev/null | grep -q '^Installed:  no'; then echo "Install it with:  sudo bpm install $c" >&2
+elif [ ${#c} -ge 3 ] && f=$(blackbox-pkg search "$c" 2>/dev/null | grep -v 'installed\]$' | head -4) && [ -n "$f" ]; then printf 'Packages that may have it:\n%s\nInstall with:  sudo bpm install <name>\n' "$f" >&2
+else echo "Look for it with:  bpm search $c   or in the BlackBox Store" >&2; fi
+exit 127

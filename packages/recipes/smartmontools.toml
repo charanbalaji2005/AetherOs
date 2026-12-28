@@ -1,0 +1,22 @@
+name = "smartmontools"
+version = "7.5"
+release = 1
+summary = "Drive health"
+license = "GPL-2.0-or-later"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--with-systemdsystemunitdir=no",
+  "--with-initscriptdir=no",
+  "--without-gnupg",
+  "--with-libcap-ng=no",
+]
+makeargs = ["AM_V_P=:"]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "systemd"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/s/smartmontools/smartmontools_7.5.orig.tar.xz"
+sha256 = "b07b599931a07b963d0be2026ab0ad7d60ac50f57da8d802b7a8a08919b25a31"
+
+[script]
+prepare = "cd $S; [ -f configure ] || ./autogen.sh"

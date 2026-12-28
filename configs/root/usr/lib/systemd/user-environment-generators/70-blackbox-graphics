@@ -1,0 +1,4 @@
+#!/bin/sh
+# Without 3D graphics, applications that try it first start about half as fast. Let them draw in the simple way at once.
+[ ! -e /run/blackbox/no-3d ] || echo GSK_RENDERER=cairo
+true

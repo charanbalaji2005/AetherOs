@@ -1,0 +1,23 @@
+name = "testdisk"
+version = "7.2"
+release = 1
+summary = "Finds lost partitions and deleted files"
+license = "GPL-2.0-or-later"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--without-ewf",
+  "--without-reiserfs",
+  "--disable-qt",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "ncurses", "e2fsprogs", "ntfs-3g", "libjpeg-turbo", "zlib", "util-linux"]
+
+[env]
+CFLAGS = "-O2 -pipe -std=gnu17"
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/universe/t/testdisk/testdisk_7.2.orig.tar.bz2"
+sha256 = "f8343be20cb4001c5d91a2e3bcd918398f00ae6d8310894a5a9f2feb813c283f"
+
+[script]
+prepare = "cd $S; [ -f configure ] || NOCONFIGURE=1 autoreconf -fi"

@@ -1,0 +1,12 @@
+name = "python-psutil"
+version = "7.1.0"
+release = 1
+summary = "Process information for Python"
+license = "BSD-3-Clause"
+url = "https://github.com/giampaolo/psutil"
+build = "python"
+makedepends = ["python-setuptools", "python-wheel", "gcc", "linux-headers"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/p/python-psutil/python-psutil_7.1.0.orig.tar.xz"
+sha256 = "2b801aa6b37123fe6a22eef88728eed9b34153d4974e67c49fcb79f0360adf9a"

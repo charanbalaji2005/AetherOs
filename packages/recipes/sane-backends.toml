@@ -1,0 +1,32 @@
+name = "sane-backends"
+version = "1.4.0"
+release = 1
+summary = "Scanners"
+license = "GPL-2.0-or-later"
+url = "http://www.sane-project.org"
+build = "autotools"
+configure = [
+  "--sysconfdir=/etc",
+  "--localstatedir=/var",
+  "--disable-locking",
+  "--disable-static",
+  "--with-usb",
+  "--without-snmp",
+  "--with-avahi",
+  "--disable-rpath",
+]
+makeargs = ["AM_V_P=:"]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "autoconf-archive", "libusb", "libjpeg-turbo", "libtiff", "libpng", "curl", "libxml2", "avahi", "libgphoto2", "python", "systemd"]
+
+[env]
+CFLAGS = "-O2 -pipe -std=gnu17"
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/s/sane-backends/sane-backends_1.4.0.orig.tar.bz2"
+sha256 = "813ef8818a498cbb11615f657cd6dc66536ef34df4a557d9cd63086622f6123d"
+
+[script]
+prepare = '''
+cd $S; sed -i "589s/strchr (/strchr ((char *) /" backend/gphoto2.c; [ -f .tarball-version ] || echo 1.4.0 > .tarball-version; [ -f configure ] || ./autogen.sh
+'''
+post = "install -Dm644 $S/tools/udev/libsane.rules $D/usr/lib/udev/rules.d/65-libsane.rules 2>/dev/null; mkdir -p $D/etc/sane.d"

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=BlackBox Backup
+Comment=Copy your files to another drive
+Exec=blackbox-control --page backup
+Icon=org.blackbox.Backup
+Categories=GNOME;GTK;System;Settings;
+Keywords=backup;copy;restore;usb;
+StartupNotify=true

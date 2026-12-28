@@ -1,5 +1,7 @@
 # AetherOS 1.0 audit
 
+> BlackBox OS was called AetherOS until December 2026. This document describes the earlier versions under their old name. BlackBox OS 1.0 follows AetherOS 2.1.
+
 Every file in `AetherOs-main` was inventoried (714 files, of which 180 are `.gitkeep` placeholders for features that did not exist). Code, configuration, build scripts and CI were read. File names below refer to that original tree.
 
 **Verification** says how the replacement was checked. *VM* means it was exercised in a QEMU virtual machine running the finished image, *Test* means an automated test in this repository covers it, *Build* means it was compiled and packaged. Nothing here was checked on a physical computer. See [docs/STATUS.md](docs/STATUS.md) for what has not been tested.

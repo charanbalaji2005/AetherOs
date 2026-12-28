@@ -1,0 +1,22 @@
+name = "libfprint"
+version = "1.95.1+tod1"
+release = 1
+summary = "Fingerprint readers"
+license = "LGPL-2.1-or-later"
+url = "https://www.freedesktop.org/wiki/Software/fprint/libfprint"
+build = "meson"
+configure = [
+  "-Ddoc=false",
+  "-Dgtk-examples=false",
+  "-Dinstalled-tests=false",
+  "-Dintrospection=false",
+  "-Dudev_rules=enabled",
+  "-Dudev_hwdb=enabled",
+  "-Dudev_rules_dir=/usr/lib/udev/rules.d",
+  "-Dudev_hwdb_dir=/usr/lib/udev/hwdb.d",
+]
+makedepends = ["meson", "pkgconf", "glib", "libgusb", "nss", "pixman", "libgudev", "openssl", "systemd"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libf/libfprint/libfprint_1.95.1+tod1.orig.tar.bz2"
+sha256 = "b04c55ce1b1f0bcf97ca6e9e3dfbcad931ac2e8f87c29548c93d1aa69d9f6c60"

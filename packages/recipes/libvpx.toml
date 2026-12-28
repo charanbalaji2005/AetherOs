@@ -1,0 +1,16 @@
+name = "libvpx"
+version = "1.16.0"
+release = 1
+summary = "VP8 and VP9 video"
+license = "BSD-3-Clause"
+build = "script"
+makedepends = ["nasm", "perl"]
+unset = ["CFLAGS", "CXXFLAGS", "LDFLAGS"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libv/libvpx/libvpx_1.16.0.orig.tar.gz"
+sha256 = "7a479a3c66b9f5d5542a4c6a1b7d3768a983b1e5c14c60a9396edc9b649e015c"
+
+[script]
+build = "cd $S; ./configure --prefix=/usr --libdir=/usr/lib --enable-shared --disable-static --enable-pic --enable-vp8 --enable-vp9 --enable-vp9-highbitdepth --enable-runtime-cpu-detect --disable-examples --disable-tools --disable-docs --disable-unit-tests --disable-install-srcs --as=nasm; make -j$J"
+install = "make -C $S DESTDIR=$D install"

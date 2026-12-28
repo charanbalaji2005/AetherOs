@@ -1,16 +1,16 @@
 name = "libgusb"
 version = "0.4.9"
-release = 1
+release = 2
 summary = "USB for GLib"
 license = "LGPL-2.1-or-later"
 build = "meson"
 configure = [
   "-Dtests=false",
   "-Ddocs=false",
-  "-Dvapi=false",
+  "-Dvapi=true",
   "-Dumockdev=disabled",
 ]
-makedepends = ["meson", "pkgconf", "libusb", "glib", "json-glib", "hwdata"]
+makedepends = ["meson", "pkgconf", "libusb", "glib", "json-glib", "hwdata", "vala", "gobject-introspection"]
 
 [[source]]
 url = "http://archive.ubuntu.com/ubuntu/pool/main/libg/libgusb/libgusb_0.4.9.orig.tar.xz"

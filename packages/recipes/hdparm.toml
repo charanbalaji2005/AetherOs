@@ -1,0 +1,17 @@
+name = "hdparm"
+version = "9.65"
+release = 1
+summary = "Drive settings"
+license = "hdparm"
+url = "http://sourceforge.net/projects/hdparm/"
+build = "script"
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/h/hdparm/hdparm_9.65+ds.orig.tar.xz"
+sha256 = "d6541daca56de332348aa15ba3fa70ad126522bc9e44128aabe07f5213732228"
+
+[script]
+build = '''
+cd $S; make -j$J CFLAGS="$CFLAGS -std=gnu17 -D_GNU_SOURCE" LDFLAGS="$LDFLAGS" STRIP=true hdparm
+'''
+install = "install -Dm755 $S/hdparm $D/usr/bin/hdparm; install -Dm644 $S/hdparm.8 $D/usr/share/man/man8/hdparm.8"

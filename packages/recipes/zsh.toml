@@ -1,0 +1,28 @@
+name = "zsh"
+version = "5.9"
+release = 1
+summary = "Z shell"
+license = "MIT"
+url = "https://www.zsh.org/"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--enable-pcre=no",
+  "--enable-cap",
+  "--enable-multibyte",
+  "--with-term-lib=ncursesw",
+  "--enable-etcdir=/etc/zsh",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "ncurses", "libcap"]
+
+[env]
+CFLAGS = "-O2 -pipe -std=gnu17"
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/z/zsh/zsh_5.9.orig.tar.xz"
+sha256 = "9b8d1ecedd5b5e81fbf1918e876752a7dd948e05c1a0dba10ab863842d45acd5"
+
+[script]
+prepare = '''
+cd $S; for f in configure configure.ac; do [ ! -f $f ] || sed -i "s/char \*\*test = /const char *const *test = /" $f; done; [ -f configure ] || ./Util/preconfig; sed -i "s/^SUBDIRS = .*Doc.*/SUBDIRS = Src/" Makefile.in 2>/dev/null || true
+'''

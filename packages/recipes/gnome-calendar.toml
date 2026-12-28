@@ -1,0 +1,11 @@
+name = "gnome-calendar"
+version = "50.0"
+release = 1
+summary = "Calendar"
+license = "GPL-3.0-or-later"
+build = "meson"
+makedepends = ["meson", "pkgconf", "gtk4", "libadwaita", "evolution-data-server", "libgweather", "geoclue", "gsettings-desktop-schemas", "libical", "libsoup", "itstool-stub", "blueprint-compiler"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/g/gnome-calendar/gnome-calendar_50.0.orig.tar.xz"
+sha256 = "4b75df071a52d98fb35e647d018030129d24d9007790d02457746c98617aeab0"

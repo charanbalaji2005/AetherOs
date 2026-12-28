@@ -1,0 +1,17 @@
+name = "catch2"
+version = "3.7.1"
+release = 1
+summary = "Tests for C++ (build only)"
+license = "BSL-1.0"
+build = "cmake"
+configure = [
+  "-DCATCH_INSTALL_DOCS=OFF",
+  "-DBUILD_TESTING=OFF",
+  "-DBUILD_SHARED_LIBS=OFF",
+]
+makedepends = ["cmake", "pkgconf"]
+internal = true
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/universe/c/catch2/catch2_3.7.1.orig.tar.gz"
+sha256 = "c991b247a1a0d7bb9c39aa35faf0fe9e19764213f28ffba3109388e62ee0269c"

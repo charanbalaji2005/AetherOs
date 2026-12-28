@@ -1,0 +1,18 @@
+name = "oggenc-stub"
+version = "1"
+release = 1
+summary = "Stands in for oggenc while building Clocks (never shipped)"
+license = "0BSD"
+build = "script"
+makedepends = ["ffmpeg"]
+internal = true
+
+[script]
+install = '''
+mkdir -p $D/usr/bin; cat > $D/usr/bin/oggenc <<'EOF'
+#!/bin/sh
+# oggenc IN --serial N -o OUT
+exec ffmpeg -nostdin -loglevel error -y -i "$1" -map 0:a -map_metadata -1 -fflags +bitexact -c:a libvorbis -q:a 4 -f ogg "$5"
+EOF
+chmod 755 $D/usr/bin/oggenc
+'''

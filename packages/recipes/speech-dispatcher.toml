@@ -1,0 +1,34 @@
+name = "speech-dispatcher"
+version = "0.12.1"
+release = 1
+summary = "Speech output for assistive technology"
+license = "GPL-2.0-or-later AND LGPL-2.1-or-later"
+url = "http://devel.freebsoft.org/speechd"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--with-pulse",
+  "--with-default-audio-method=pulse",
+  "--without-alsa",
+  "--without-oss",
+  "--without-nas",
+  "--without-libao",
+  "--with-espeak-ng",
+  "--without-espeak",
+  "--without-flite",
+  "--without-voxin",
+  "--without-ibmtts",
+  "--without-baratinoo",
+  "--without-kali",
+  "--with-systemdsystemunitdir=/usr/lib/systemd/system",
+  "--with-systemduserunitdir=/usr/lib/systemd/user",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "dotconf", "espeak-ng", "glib", "libsndfile", "pulseaudio-libs", "systemd", "python"]
+depends = ["espeak-ng", "python"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/s/speech-dispatcher/speech-dispatcher_0.12.1.orig.tar.gz"
+sha256 = "b14a5238d287d2dcce4dd42bbd66ca65fa228e7e683708267f7b34036f7ba4b4"
+
+[script]
+prepare = "cd $S; [ -f configure ] || autoreconf -fi"

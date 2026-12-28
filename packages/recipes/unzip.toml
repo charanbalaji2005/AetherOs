@@ -1,0 +1,17 @@
+name = "unzip"
+version = "6.0"
+release = 1
+summary = "Opens ZIP archives"
+license = "Info-ZIP"
+url = "https://infozip.sourceforge.net/UnZip.html"
+build = "script"
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/u/unzip/unzip_6.0.orig.tar.gz"
+sha256 = "036d96991646d0449ed0aa952e4fbe21b476ce994abc276e49d30e686708bd37"
+
+[script]
+build = '''
+cd $S; make -f unix/Makefile CC="gcc -std=gnu89" CF="$CFLAGS -I. -DUNIX -DACORN_FTYPE_NFS -DWILD_STOP_AT_DIR -DLARGE_FILE_SUPPORT -DUNICODE_SUPPORT -DUNICODE_WCHAR -DUTF8_MAYBE_NATIVE -DNO_LCHMOD -DDATE_FORMAT=DF_YMD -DHAVE_DIRENT_H -DHAVE_TERMIOS_H" unzips
+'''
+install = "make -C $S -f unix/Makefile prefix=$D/usr MANDIR=$D/usr/share/man/man1 install"

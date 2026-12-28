@@ -1,0 +1,17 @@
+[Default Applications]
+text/html=floorp.desktop
+application/xhtml+xml=floorp.desktop
+x-scheme-handler/http=floorp.desktop
+x-scheme-handler/https=floorp.desktop
+video/mp4=org.gnome.Showtime.desktop
+video/x-matroska=org.gnome.Showtime.desktop
+video/webm=org.gnome.Showtime.desktop
+video/quicktime=org.gnome.Showtime.desktop
+video/x-msvideo=org.gnome.Showtime.desktop
+video/mpeg=org.gnome.Showtime.desktop
+audio/mpeg=org.gnome.Showtime.desktop
+audio/flac=org.gnome.Showtime.desktop
+audio/x-vorbis+ogg=org.gnome.Showtime.desktop
+audio/mp4=org.gnome.Showtime.desktop
+x-scheme-handler/appstream=org.blackbox.Store.desktop
+application/vnd.flatpak.ref=org.blackbox.Store.desktop

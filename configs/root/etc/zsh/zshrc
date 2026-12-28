@@ -1,0 +1,2 @@
+# System-wide settings for interactive zsh.
+[ -r /etc/profile.d/blackbox.sh ] && . /etc/profile.d/blackbox.sh

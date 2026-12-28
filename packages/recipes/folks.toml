@@ -1,0 +1,21 @@
+name = "folks"
+version = "0.15.12"
+release = 1
+summary = "Joins contacts from several sources"
+license = "LGPL-2.1-or-later"
+build = "meson"
+configure = [
+  "-Dbluez_backend=false",
+  "-Dofono_backend=false",
+  "-Dtelepathy_backend=false",
+  "-Deds_backend=true",
+  "-Dtests=false",
+  "-Dinspect_tool=false",
+  "-Dimport_tool=false",
+  "-Dinstalled_tests=false",
+]
+makedepends = ["meson", "pkgconf", "vala", "libgee", "evolution-data-server", "gobject-introspection", "readline", "libxml2"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/universe/f/folks/folks_0.15.12.orig.tar.xz"
+sha256 = "21f44e2bdabb1ee7f8e41bb996d10ac7daf35c78c498177db0c00f580a20a914"

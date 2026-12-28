@@ -1,0 +1,15 @@
+name = "pangomm"
+version = "2.56.1"
+release = 1
+summary = "Pango for C++"
+license = "LGPL-2.1-or-later"
+build = "meson"
+configure = [
+  "-Dbuild-documentation=false",
+  "-Dmaintainer-mode=true",
+]
+makedepends = ["meson", "pkgconf", "pango", "glibmm", "cairomm", "perl", "m4", "mm-common", "perl-xml-parser"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/p/pangomm2.48/pangomm2.48_2.56.1.orig.tar.xz"
+sha256 = "831122dcf671202dcbcd1d8371f3e393de0fa9368eb87c047eb46f515ac2300c"

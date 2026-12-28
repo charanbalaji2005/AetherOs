@@ -1,0 +1,4 @@
+#!/bin/sh
+# In Files: right-click, Scripts, Open in Terminal.
+d=$(printf '%s\n' "$NAUTILUS_SCRIPT_SELECTED_FILE_PATHS" | head -1); [ -d "$d" ] || d=$PWD
+exec ptyxis --new-window --working-directory="$d"

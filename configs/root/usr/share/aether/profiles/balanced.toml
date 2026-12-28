@@ -1,8 +1,0 @@
-# Aether Balanced: 8-16 GB laptops, everyday use.
-power_profile = "balanced"
-zram_percent = 50
-zram_max_mib = 8192
-swappiness = 100
-animations = true
-background_cpu_weight = 50
-background_io_weight = 50

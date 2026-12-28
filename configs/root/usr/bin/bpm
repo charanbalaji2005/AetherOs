@@ -1,0 +1,93 @@
+#!/bin/bash
+# BlackBox Package Manager: one command for every kind of software.
+#   packages of BlackBox OS   blackbox-pkg   signed .apkg packages, the system itself
+#   applications              flatpak        Flathub, in a sandbox
+#   Fedora's programs         dnf            in a Fedora system of their own
+set -u
+have() { command -v "$1" >/dev/null 2>&1; }
+bold() { if [ -t 1 ]; then printf '\033[1m%s\033[0m\n' "$*"; else echo "$*"; fi; }
+fedora() { [ -e /var/lib/blackbox/fedora/.ready ]; }
+usage() { cat <<'H'
+BlackBox Package Manager - one command for every kind of software
+
+  bpm search <text>            find packages, applications and Fedora programs
+  sudo bpm install <name>...   install by name, or from a file (.apkg, .rpm, .flatpakref)
+  sudo bpm remove <name>...    remove
+  sudo bpm upgrade             update the system, applications and Fedora programs
+  bpm list                     what is installed
+  bpm info <name>              details
+
+A name is looked for in BlackBox OS first, then on Flathub, then in Fedora. To choose yourself:
+  sudo bpm install blackbox:nmap   flatpak:org.videolan.VLC   dnf:cowsay
+
+Only for the packages of BlackBox OS:
+  undo [id]   history   files <name>   owner <path>   verify   autoremove   refresh   clean   repair
+
+  -y          do not ask for confirmation
+H
+}
+yes=; args=()
+for a in "$@"; do case $a in -y|--yes) yes=1;; -h|--help) usage; exit 0;; *) args+=("$a");; esac; done
+[ ${#args[@]} -gt 0 ] || { usage; exit 0; }
+cmd=${args[0]}; names=("${args[@]:1}"); Y=${yes:+-y}
+need_root() { [ "$(id -u)" = 0 ] || { echo "Administrator rights are needed: sudo bpm $*" >&2; exit 1; }; }
+
+native() { blackbox-pkg info "$1" >/dev/null 2>&1; }
+native_installed() { blackbox-pkg info "$1" 2>/dev/null | grep -qE '^Installed:  [0-9]'; }
+# Applications on Flathub as "id<tab>name<tab>summary". Works from the list that was downloaded before.
+apps() { have flatpak && flatpak search --columns=application,name,description "$1" 2>/dev/null | awk -F'\t' '$1 ~ /^[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+)(\.[A-Za-z0-9_-]+)+$/'; }
+app_id() {  # the application with exactly this name or id
+  case $1 in *.*.*) apps "$1" | awk -F'\t' -v n="$1" 'tolower($1)==tolower(n){print $1; exit}' | grep . || echo "$1";; *)
+    apps "$1" | awk -F'\t' -v n="$1" '{a=tolower($2); b=tolower(n); k=$1; sub(/.*\./,"",k); if (a==b || tolower(k)==b) {print $1; exit} gsub(/[ -]/,"",a); gsub(/[ -]/,"",b); if (a==b) {print $1; exit}}';; esac; }
+app_installed() { have flatpak || return 1; flatpak list --app --columns=application,name 2>/dev/null | awk -F'\t' -v n="$1" 'tolower($1)==tolower(n)||tolower($2)==tolower(n){print $1; f=1; exit} END{exit !f}'; }
+fedora_installed() { fedora && /usr/lib/blackbox/fedora-run rpm -q "$1" >/dev/null 2>&1; }
+
+case $cmd in
+install|add)
+  [ ${#names[@]} -gt 0 ] || { echo "Say what to install, for example: sudo bpm install vlc" >&2; exit 1; }
+  need_root "$@"; n=() f=() d=() bad=()
+  for x in "${names[@]}"; do case $x in
+    blackbox:*) n+=("${x#*:}");; flatpak:*) i=$(app_id "${x#*:}"); f+=("${i:-${x#*:}}");; dnf:*|fedora:*) d+=(--fedora "${x#*:}");;
+    *.apkg) n+=("$x");; *.rpm) d+=("$x");; *.flatpakref|*.flatpak) f+=("$x");;
+    *.deb) echo "$x is for Debian and Ubuntu and cannot be installed. Look for the program itself: bpm search ${x%%_*}" >&2; bad+=("$x");;
+    *) if native "$x"; then n+=("$x"); elif i=$(app_id "$x") && [ -n "$i" ]; then f+=("$i"); echo "$x is an application on Flathub: $i"; else d+=("$x"); fi;; esac; done
+  rc=0
+  if [ ${#n[@]} -gt 0 ]; then blackbox-pkg $Y install "${n[@]}" || rc=1; fi
+  for x in "${f[@]}"; do if [ -f "$x" ]; then flatpak install --system $Y "$x"; else flatpak install --system $Y flathub "$x"; fi || rc=1; done
+  if [ ${#d[@]} -gt 0 ]; then
+    if have dnf; then echo "Looking in Fedora for: ${d[*]/--fedora/}"; dnf $Y install "${d[@]}" || rc=1; else echo "Not found: ${d[*]}" >&2; rc=1; fi; fi
+  [ ${#bad[@]} = 0 ] || rc=1; exit $rc;;
+remove|uninstall)
+  [ ${#names[@]} -gt 0 ] || { echo "Say what to remove." >&2; exit 1; }; need_root "$@"; n=() f=() d=(); rc=0
+  for x in "${names[@]}"; do case $x in
+    blackbox:*) n+=("${x#*:}");; flatpak:*) f+=("${x#*:}");; dnf:*|fedora:*) d+=("${x#*:}");;
+    *) if native_installed "$x"; then n+=("$x"); elif i=$(app_installed "$x"); then f+=("$i"); elif fedora_installed "$x"; then d+=("$x"); else echo "$x is not installed." >&2; rc=1; fi;; esac; done
+  if [ ${#n[@]} -gt 0 ]; then blackbox-pkg $Y remove "${n[@]}" || rc=1; fi
+  if [ ${#f[@]} -gt 0 ]; then flatpak uninstall $Y "${f[@]}" || rc=1; fi
+  if [ ${#d[@]} -gt 0 ]; then dnf $Y remove "${d[@]}" || rc=1; fi
+  exit $rc;;
+upgrade|update)
+  need_root "$@"; rc=0; bold "BlackBox OS"; blackbox-pkg $Y upgrade || rc=1
+  if have flatpak && [ -n "$(flatpak list --columns=application 2>/dev/null)" ]; then echo; bold "Applications"; flatpak update --system $Y || rc=1; fi
+  if fedora; then echo; bold "Fedora programs"; dnf $Y upgrade || rc=1; fi
+  exit $rc;;
+search|find)
+  t="${names[*]}"; [ -n "$t" ] || exec blackbox-pkg search
+  found=; o=$(blackbox-pkg search "$t" 2>/dev/null); if [ -n "$o" ]; then bold "BlackBox OS"; echo "$o"; found=1; fi
+  o=$(apps "$t" | head -15 | awk -F'\t' '{printf "%-42s %-26s %s\n", $1, substr($2,1,26), substr($3,1,70)}'); if [ -n "$o" ]; then [ -z "$found" ] || echo; bold "Applications (Flathub)"; echo "$o"; found=1; fi
+  if fedora; then o=$(dnf -q --cacheonly search "$t" 2>/dev/null | grep -E '^ ?[A-Za-z0-9_.+-]+\.(x86_64|noarch)' | head -15); if [ -n "$o" ]; then [ -z "$found" ] || echo; bold "Fedora programs"; echo "$o"; found=1; fi; fi
+  [ -n "$found" ] || { echo "Nothing found for \"$t\"."; have dnf && ! fedora && echo "Fedora's programs can be searched after: sudo dnf makecache"; exit 1; } >&2;;
+list)
+  [ ${#names[@]} = 0 ] || exec blackbox-pkg list "${names[@]}"
+  bold "BlackBox OS"; blackbox-pkg list
+  o=$(flatpak list --app --columns=application,version 2>/dev/null); if [ -n "$o" ]; then echo; bold "Applications"; echo "$o"; fi
+  if fedora; then o=$(/usr/lib/blackbox/fedora-run rpm -qa --qf '%{name} %{version}\n' 2>/dev/null | sort | awk 'NR==FNR{b[$1]=1;next} !($1 in b)' /var/lib/blackbox/fedora/.base-packages -); [ -z "$o" ] || { echo; bold "Fedora programs"; echo "$o"; }; fi; true;;
+info|show)
+  [ ${#names[@]} -gt 0 ] || { echo "Say which package." >&2; exit 1; }; x=${names[0]}
+  if native "${x#blackbox:}"; then exec blackbox-pkg info "${x#blackbox:}"; fi
+  i=$(app_installed "${x#flatpak:}") && exec flatpak info "$i"
+  i=$(app_id "${x#flatpak:}"); [ -z "$i" ] || exec flatpak remote-info flathub "$i"
+  fedora && exec dnf --cacheonly info "${x#dnf:}"; echo "$x was not found." >&2; exit 1;;
+undo) need_root "$@"; exec blackbox-pkg $Y undo "${names[@]}";;
+*) exec blackbox-pkg $Y "$cmd" "${names[@]}";;
+esac

@@ -1,0 +1,17 @@
+name = "tcpdump"
+version = "4.99.6"
+release = 1
+summary = "Shows network packets"
+license = "BSD-3-Clause"
+build = "autotools"
+configure = [
+  "--disable-static",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "libpcap", "openssl"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/t/tcpdump/tcpdump_4.99.6.orig.tar.xz"
+sha256 = "40a8cefd45f0d2a06827e6658efb830d484868c449ad80f7efb33516af44f3da"
+
+[script]
+prepare = "cd $S; [ -f configure ] || ./autogen.sh"

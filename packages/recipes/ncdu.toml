@@ -1,0 +1,18 @@
+name = "ncdu"
+version = "1.22"
+release = 1
+summary = "Disk use in the terminal"
+license = "MIT"
+url = "https://dev.yorhel.nl/ncdu/"
+build = "autotools"
+configure = [
+  "--disable-static",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "ncurses"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/universe/n/ncdu/ncdu_1.22.orig.tar.gz"
+sha256 = "8af3431c09769f2a6e75f2260707d51792f9043db49ca6c3f940adfdc12fe063"
+
+[script]
+prepare = "cd $S; [ -f configure ] || NOCONFIGURE=1 autoreconf -fi"

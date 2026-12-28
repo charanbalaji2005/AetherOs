@@ -1,0 +1,14 @@
+name = "gnome-system-monitor"
+version = "49.1"
+release = 1
+summary = "Shows running programs and system load"
+license = "GPL-2.0-or-later"
+build = "meson"
+configure = [
+  "-Dsystemd=true",
+]
+makedepends = ["meson", "pkgconf", "gtkmm", "libadwaita", "libgtop", "librsvg", "polkit", "systemd", "libxml2", "itstool-stub", "catch2"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/universe/g/gnome-system-monitor/gnome-system-monitor_49.1.orig.tar.xz"
+sha256 = "915b6a321ada12eba7bf578c20c9fe5e41f55d532847cbd124bbddaaec11d70f"

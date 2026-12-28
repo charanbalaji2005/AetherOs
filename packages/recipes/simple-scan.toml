@@ -1,0 +1,13 @@
+name = "simple-scan"
+version = "48.1"
+release = 1
+summary = "Scans documents"
+license = "GPL-3.0-or-later"
+url = "https://apps.gnome.org/SimpleScan/"
+build = "meson"
+makedepends = ["meson", "pkgconf", "vala", "gtk4", "libadwaita", "sane-backends", "libgusb", "colord", "libwebp", "gdk-pixbuf", "cairo", "itstool-stub"]
+depends = ["sane-backends"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/s/simple-scan/simple-scan_48.1.orig.tar.gz"
+sha256 = "9f9d711e1b65c32ec088fc297b48040f8eebbe2e98565dfc18e7f6b994f8f300"

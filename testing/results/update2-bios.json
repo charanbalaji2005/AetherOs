@@ -1,0 +1,47 @@
+[
+ {
+  "test": "bios: installs",
+  "ok": true,
+  "detail": "Box OS\",\"percent\":66}\n{\"message\":\"Copying BlackBox OS\",\"percent\":67}\n{\"message\":\"Copying BlackBox OS\",\"percent\":68}\n{\"message\":\"Copying BlackBox OS\",\"percent\":69}\n{\"message\":\"Copying BlackBox OS\",\"percent\":70}\n{\"message\":\"Copying BlackBox OS\",\"percent\":71}\n{\"message\":\"Copying BlackBox OS\",\"percent\":72}\n{\"message\":\"Copying BlackBox OS\",\"percent\":73}\n{\"message\":\"Copying BlackBox OS\",\"percent\":74}\n{\"message\":\"Copying BlackBox OS\",\"percent\":75}\n{\"message\":\"Copying BlackBox OS\",\"percent\":76}\n{\"message\":\"Copying BlackBox OS\",\"percent\":77}\n{\"message\":\"Copying BlackBox OS\",\"percent\":78}\n{\"message\":\"Configuring\",\"percent\":80}\n{\"message\":\"Creating your account\",\"percent\":84}\n{\"message\":\"Building the startup image\",\"percent\":87}\n{\"message\":\"Installing the boot loader\",\"percent\":94}\n{\"message\":\"Checking the result\",\"percent\":97}\n{\"message\":\"BlackBox OS is installed\",\"percent\":100}\n{\"done\":true}\nrc=0"
+ },
+ {
+  "test": "bios: starts from its own disk with no failed services",
+  "ok": true,
+  "detail": "running"
+ },
+ {
+  "test": "bios: account, name and time zone set; live leftovers gone",
+  "ok": true,
+  "detail": "testbox\nuid=1000(asha) gid=1000(asha) groups=1000(asha),998(wheel)\n/home/asha\n1\n../usr/share/zoneinfo/Asia/Kolkata\nnotlive"
+ },
+ {
+  "test": "bios: shuts down cleanly",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "test": "btrfs: installs",
+  "ok": true,
+  "detail": "Box OS\",\"percent\":66}\n{\"message\":\"Copying BlackBox OS\",\"percent\":67}\n{\"message\":\"Copying BlackBox OS\",\"percent\":68}\n{\"message\":\"Copying BlackBox OS\",\"percent\":69}\n{\"message\":\"Copying BlackBox OS\",\"percent\":70}\n{\"message\":\"Copying BlackBox OS\",\"percent\":71}\n{\"message\":\"Copying BlackBox OS\",\"percent\":72}\n{\"message\":\"Copying BlackBox OS\",\"percent\":73}\n{\"message\":\"Copying BlackBox OS\",\"percent\":74}\n{\"message\":\"Copying BlackBox OS\",\"percent\":75}\n{\"message\":\"Copying BlackBox OS\",\"percent\":76}\n{\"message\":\"Copying BlackBox OS\",\"percent\":77}\n{\"message\":\"Copying BlackBox OS\",\"percent\":78}\n{\"message\":\"Configuring\",\"percent\":80}\n{\"message\":\"Creating your account\",\"percent\":84}\n{\"message\":\"Building the startup image\",\"percent\":87}\n{\"message\":\"Installing the boot loader\",\"percent\":94}\n{\"message\":\"Checking the result\",\"percent\":97}\n{\"message\":\"BlackBox OS is installed\",\"percent\":100}\n{\"done\":true}\nrc=0"
+ },
+ {
+  "test": "btrfs: starts from its own disk with no failed services",
+  "ok": true,
+  "detail": "running"
+ },
+ {
+  "test": "btrfs: account, name and time zone set; live leftovers gone",
+  "ok": true,
+  "detail": "testbox\nuid=1000(asha) gid=1000(asha) groups=1000(asha),998(wheel)\n/home/asha\n1\n../usr/share/zoneinfo/Asia/Kolkata\nnotlive"
+ },
+ {
+  "test": "btrfs: shuts down cleanly",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "test": "packages: completed",
+  "ok": false,
+  "detail": "\"blackbox-pkg refresh 2>&1 && blackbox-pkg -y install 'zz-demo = 1.0-1' 2>&1 && zz-demo\" failed with 1:\n[  0%] refresh: blackbox-extrasblackbox-pkg: could not download https://github.com/charanbalaji2005/BlackBox-Os/releases/download/packages-extras/index.json: (60) SSL certificate OpenSSL verify result: self-signed certificate in certificate chain (19)\nMore details here: https://curl.se/docs/sslcerts.html\n\ncurl failed to verify the legitimacy of the server and therefore could not\nestablish a secure connection to it. To learn more about this situation and\nhow to fix it, please visit the webpage mentioned above.\n"
+ }
+]

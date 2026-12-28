@@ -1,0 +1,16 @@
+name = "vim"
+version = "9.1.2141"
+release = 1
+summary = "Text editor for the terminal"
+license = "Vim"
+url = "https://www.vim.org/"
+build = "script"
+makedepends = ["ncurses", "acl"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/v/vim/vim_9.1.2141.orig.tar.xz"
+sha256 = "d4de759838a10f610ef4a121b84c6ed937f68cc0e15a9af6763904081aa78758"
+
+[script]
+build = "cd $S; ./configure --prefix=/usr --with-features=huge --enable-gui=no --without-x --enable-multibyte --disable-gpm --with-tlib=ncursesw --with-compiledby=BlackBox --enable-fail-if-missing; make -j$J"
+install = "make -C $S DESTDIR=$D install; ln -sf vim $D/usr/bin/vi; rm -f $D/usr/share/applications/gvim.desktop"

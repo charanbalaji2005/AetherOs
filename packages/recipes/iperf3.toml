@@ -1,0 +1,17 @@
+name = "iperf3"
+version = "3.20"
+release = 1
+summary = "Measures network speed"
+license = "BSD-3-Clause"
+build = "autotools"
+configure = [
+  "--disable-static",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "openssl"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/universe/i/iperf3/iperf3_3.20.orig.tar.gz"
+sha256 = "84640ea0f43831850434e50134d0554b7a94f97fb02e2488ffbe252c9fb05a56"
+
+[script]
+prepare = "cd $S; [ -f configure ] || ./bootstrap.sh"

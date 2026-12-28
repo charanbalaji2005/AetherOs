@@ -1,0 +1,77 @@
+[
+ {
+  "test": "btrfs: installs",
+  "ok": true,
+  "detail": "Box OS\",\"percent\":66}\n{\"message\":\"Copying BlackBox OS\",\"percent\":67}\n{\"message\":\"Copying BlackBox OS\",\"percent\":68}\n{\"message\":\"Copying BlackBox OS\",\"percent\":69}\n{\"message\":\"Copying BlackBox OS\",\"percent\":70}\n{\"message\":\"Copying BlackBox OS\",\"percent\":71}\n{\"message\":\"Copying BlackBox OS\",\"percent\":72}\n{\"message\":\"Copying BlackBox OS\",\"percent\":73}\n{\"message\":\"Copying BlackBox OS\",\"percent\":74}\n{\"message\":\"Copying BlackBox OS\",\"percent\":75}\n{\"message\":\"Copying BlackBox OS\",\"percent\":76}\n{\"message\":\"Copying BlackBox OS\",\"percent\":77}\n{\"message\":\"Copying BlackBox OS\",\"percent\":78}\n{\"message\":\"Configuring\",\"percent\":80}\n{\"message\":\"Creating your account\",\"percent\":84}\n{\"message\":\"Building the startup image\",\"percent\":87}\n{\"message\":\"Installing the boot loader\",\"percent\":94}\n{\"message\":\"Checking the result\",\"percent\":97}\n{\"message\":\"BlackBox OS is installed\",\"percent\":100}\n{\"done\":true}\nrc=0"
+ },
+ {
+  "test": "btrfs: starts from its own disk with no failed services",
+  "ok": true,
+  "detail": "running"
+ },
+ {
+  "test": "btrfs: account, name and time zone set; live leftovers gone",
+  "ok": true,
+  "detail": "testbox\nuid=1000(asha) gid=1000(asha) groups=1000(asha),998(wheel)\n/home/asha\n1\n../usr/share/zoneinfo/Asia/Kolkata\nnotlive"
+ },
+ {
+  "test": "btrfs: shuts down cleanly",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "test": "packages: install a chosen version",
+  "ok": true,
+  "detail": "[  0%] refresh: testInstall (1):\n  zz-demo  1.0-1\nDownload: 365 B   Disk: +19 B\n[  0%] download: zz-demo 1.0-1[  0%] snapshot: Saving a restore point[  0%] install: zz-demo 1.0-1[ 90%] install: Switching to the new files[ 95%] triggers: Finishing up[100%] done: Install zz-demo = 1.0-1\none"
+ },
+ {
+  "test": "packages: install with dependencies and run it",
+  "ok": true,
+  "detail": "Nothing to do.\n42"
+ },
+ {
+  "test": "packages: system update",
+  "ok": true,
+  "detail": "[  0%] refresh: test\nUpgrade (1):\n  zz-demo  1.0-1 -> 2.0-1\nDownload: 368 B   Disk: +0 B\n[  0%] download: zz-demo 2.0-1[  0%] snapshot: Saving a restore point[  0%] install: zz-demo 2.0-1[ 90%] install: Switching to the new files[ 95%] triggers: Finishing up[100%] done: System update\ntwo"
+ },
+ {
+  "test": "packages: undo the update",
+  "ok": true,
+  "detail": "Upgrade (1):\n  zz-demo  2.0-1 -> 1.0-1\nDownload: 0 B   Disk: +0 B\n[  0%] snapshot: Saving a restore point[  0%] install: zz-demo 1.0-1[ 90%] install: Switching to the new files[ 95%] triggers: Finishing up[100%] done: Undo transaction 3\none"
+ },
+ {
+  "test": "packages: installed files match their checksums",
+  "ok": true,
+  "detail": "blackbox-pkg: 1 problem(s) found"
+ },
+ {
+  "test": "snapshots: one saved before each change",
+  "ok": false,
+  "detail": "1  2026-12-28 21:23  Before: Install zz-demo = 1.0-1\n   2  2026-12-28 21:24  Before: System update\n   3  2026-12-28 21:24  Before: Undo transaction 3"
+ },
+ {
+  "test": "snapshots: rollback accepted",
+  "ok": true,
+  "detail": "Snapshot 4 will be used from the next restart. Your home folder is not affected."
+ },
+ {
+  "test": "snapshots: damaged system restored after restart, home untouched",
+  "ok": true,
+  "detail": "5\nmine\nls: cannot access '/etc/motd-test': No such file or directory\nbc 1.07.1-1\nrw,noatime,compress=zstd:1,discard=async,space_cache=v2,subvolid=266,subvol=/@"
+ },
+ {
+  "test": "snapshots: no failed services after rollback",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "test": "snapshots: still listed in the start-up menu after rollback",
+  "ok": true,
+  "detail": "5"
+ },
+ {
+  "test": "power loss: interrupted transaction undone",
+  "ok": true,
+  "detail": "lines before: 827\nAn interrupted transaction was found and undone.\nNothing to do.\n0\n0\nls: cannot access '/var/lib/blackbox/journal.json': No such file or directory\nblackbox-pkg: 1 problem(s) found"
+ }
+]

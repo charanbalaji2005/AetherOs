@@ -1,0 +1,15 @@
+name = "distrobox"
+version = "1.8.2.4"
+release = 1
+summary = "Other Linux systems inside BlackBox OS"
+license = "GPL-3.0-only"
+build = "script"
+depends = ["podman"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/universe/d/distrobox/distrobox_1.8.2.4.orig.tar.gz"
+sha256 = "83eab6ba893dce56f0523a70ebfcf2a78f7785637a6895255777ef1b72d4eb89"
+
+[script]
+build = ":"
+install = "cd $S; ./install --prefix $D/usr"

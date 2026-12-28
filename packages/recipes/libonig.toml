@@ -1,0 +1,18 @@
+name = "libonig"
+version = "6.9.10"
+release = 1
+summary = "Regular expressions"
+license = "BSD-2-Clause"
+url = "https://github.com/kkos/oniguruma"
+build = "autotools"
+configure = [
+  "--disable-static",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libo/libonig/libonig_6.9.10.orig.tar.gz"
+sha256 = "ad92309d0d13eebc27f6592e875f3efbfa3dda2bf6da5952e00f0a2120c921a8"
+
+[script]
+prepare = "cd $S; [ -f configure ] || NOCONFIGURE=1 autoreconf -fi"

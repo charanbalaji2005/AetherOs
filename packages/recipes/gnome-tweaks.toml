@@ -1,0 +1,12 @@
+name = "gnome-tweaks"
+version = "49.0"
+release = 1
+summary = "More settings for GNOME"
+license = "GPL-3.0-or-later"
+build = "meson"
+makedepends = ["meson", "pkgconf", "python", "python-gobject", "gtk4", "libadwaita", "libgudev", "gnome-desktop", "sassc"]
+depends = ["python", "python-gobject", "gtk4", "libadwaita", "gnome-desktop", "libgudev"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/universe/g/gnome-tweaks/gnome-tweaks_49.0.orig.tar.xz"
+sha256 = "b3909bdcb4905b68427d6ab581e01f436dff8e5c0a389b1e0b14500f18806ebb"

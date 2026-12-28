@@ -1,0 +1,18 @@
+name = "tmux"
+version = "3.6a"
+release = 1
+summary = "Several terminals in one"
+license = "ISC"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--enable-sixel",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "ncurses", "libevent", "bison"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/t/tmux/tmux_3.6a.orig.tar.gz"
+sha256 = "c7cf7247f767e6ccbc3e1243cd8f89b263a0a02efd08bfaca849fc7a071979ee"
+
+[script]
+prepare = "cd $S; [ -f configure ] || NOCONFIGURE=1 autoreconf -fi"

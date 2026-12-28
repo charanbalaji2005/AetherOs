@@ -1,0 +1,20 @@
+name = "libmtp"
+version = "1.1.22"
+release = 1
+summary = "Phones and media players"
+license = "LGPL-2.1-or-later"
+url = "https://libmtp.sourceforge.net/"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--disable-mtpz",
+  "--with-udev=/usr/lib/udev",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "libusb"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libm/libmtp/libmtp_1.1.22.orig.tar.gz"
+sha256 = "8cc96989a2291281e7d7dd920bf60bf9e75d1be637557a392e6834cc43ed04e7"
+
+[script]
+prepare = "cd $S; [ -f configure ] || { touch config.rpath; autoreconf -fi; }"

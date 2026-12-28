@@ -1,0 +1,21 @@
+name = "bind-utils"
+version = "9.20.18"
+release = 1
+summary = "dig, host and nslookup"
+license = "MPL-2.0"
+url = "https://www.isc.org/downloads/bind/"
+build = "script"
+makedepends = ["perl", "libuv", "liburcu", "openssl", "libcap", "libxml2", "json-c", "nghttp2", "pkgconf", "libtool", "autoconf", "automake", "readline"]
+nosplit = true
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/b/bind9/bind9_9.20.18.orig.tar.xz"
+sha256 = "dfc546c990ac4515529cd45c4dd995862b18ae8a2d0cb29208e8896a5d325331"
+
+[script]
+build = '''
+cd $S; [ -f configure ] || autoreconf -fi; ./configure --prefix=/usr --sysconfdir=/etc --libdir=/usr/lib/bind --disable-static --disable-geoip --without-lmdb --without-gssapi --disable-dnstap LDFLAGS="$LDFLAGS -Wl,-rpath,/usr/lib/bind"; for d in lib/isc lib/dns lib/ns lib/isccfg lib/isccc; do [ -d $d ] && make -j$J -C $d; done; make -j$J -C bin/dig
+'''
+install = '''
+cd $S; for d in lib/isc lib/dns lib/ns lib/isccfg; do make -C $d DESTDIR=$D install; done; make -C bin/dig DESTDIR=$D install; rm -rf "${D:?}/usr/include" "${D:?}"/usr/lib/bind/*.la
+'''

@@ -1,6 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Install AetherOS
-Exec=aether-installer
-Icon=org.aetheros.Installer
-OnlyShowIn=GNOME;

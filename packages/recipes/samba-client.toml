@@ -1,0 +1,41 @@
+name = "samba-client"
+version = "4.23.6"
+release = 1
+summary = "Windows shared folders"
+license = "GPL-3.0-or-later"
+url = "https://www.samba.org"
+build = "script"
+makedepends = ["patchelf", "python", "perl", "perl-parse-yapp", "gnutls", "popt", "readline", "flex", "bison", "krb5", "pkgconf", "libtasn1", "zlib", "jansson"]
+jobs = 2
+nosplit = true
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/s/samba/samba_4.23.6+dfsg.orig.tar.xz"
+sha256 = "5bdfd84a100c16b28e81afa3226cbc4df6c33687ddbb606999a60b7aa4e0703f"
+
+[script]
+build = "cd $S; export PYTHONHASHSEED=1; ./buildtools/bin/waf configure --prefix=/usr --libdir=/usr/lib --bindir=/usr/bin --sbindir=/usr/bin --libexecdir=/usr/lib/samba --sysconfdir=/etc --localstatedir=/var --with-configdir=/etc/samba --with-piddir=/run --with-lockdir=/var/lib/samba --with-statedir=/var/lib/samba --with-privatedir=/var/lib/samba/private --with-cachedir=/var/cache/samba --enable-fhs --without-ad-dc --with-system-mitkrb5 --without-ads --without-ldap --without-acl-support --without-libarchive --without-winbind --without-pam --without-quotas --without-utmp --disable-cups --disable-iprint --disable-avahi --disable-python --without-systemd --without-gettext --without-json --without-ldb-lmdb --without-regedit --disable-spotlight --without-cluster-support --bundled-libraries=ALL,!popt,!zlib,!krb5 -j$J; ./buildtools/bin/waf build -j$J --targets=smbclient,client/smbclient"
+install = '''
+cd $S; B=$PWD/bin/default; L=$PWD/bin/shared
+install -Dm755 $B/source3/client/smbclient $D/usr/bin/smbclient
+install -d $D/usr/lib/samba $D/usr/include $D/usr/lib/pkgconfig
+# The program and libsmbclient, with the private libraries that they need.
+todo="$D/usr/bin/smbclient"; cp -L $L/libsmbclient.so.0 $D/usr/lib/; ln -s libsmbclient.so.0 $D/usr/lib/libsmbclient.so; todo="$todo $D/usr/lib/libsmbclient.so.0"
+while [ -n "$todo" ]; do
+  next=
+  for f in $todo; do
+    for n in $(readelf -d $f | sed -n 's/.*NEEDED.*\[\(.*\)\]/\1/p'); do
+      [ -e $D/usr/lib/$n ] || [ -e $D/usr/lib/samba/$n ] && continue
+      if [ -e $L/private/$n ]; then cp -L $L/private/$n $D/usr/lib/samba/; elif [ -e $L/$n ]; then cp -L $L/$n $D/usr/lib/samba/; else continue; fi
+      next="$next $D/usr/lib/samba/$n"
+    done
+  done
+  todo=$next
+done
+chmod 755 $D/usr/lib/samba/*.so* $D/usr/lib/libsmbclient.so.0
+for f in $D/usr/bin/smbclient $D/usr/lib/libsmbclient.so.0 $D/usr/lib/samba/*.so*; do patchelf --set-rpath /usr/lib/samba $f; done
+install -m644 source3/include/libsmbclient.h $D/usr/include/
+install -m644 $B/source3/libsmb/smbclient.pc $D/usr/lib/pkgconfig/
+sed -i 's|^includedir=.*|includedir=/usr/include|; /^Requires/d' $D/usr/lib/pkgconfig/smbclient.pc
+mkdir -p $D/etc/samba; printf '[global]\n  client min protocol = SMB2\n  workgroup = WORKGROUP\n' > $D/etc/samba/smb.conf
+'''

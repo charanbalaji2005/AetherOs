@@ -1,0 +1,17 @@
+name = "nmap"
+version = "7.992"
+release = 1
+summary = "Finds computers and services on a network"
+license = "NPSL-0.95"
+url = "https://nmap.org/"
+build = "script"
+makedepends = ["libpcap", "openssl", "pcre2", "zlib", "libtool", "automake", "autoconf"]
+
+[[source]]
+url = "https://codeload.github.com/nmap/nmap/tar.gz/refs/tags/v7.992"
+sha256 = "a3763ae71e48d4f7442b59230b565fd2ba4bb0f6c398cc6ff08b2356694f0073"
+file = "nmap-7.992.tar.gz"
+
+[script]
+build = "cd $S; ./configure --prefix=/usr --mandir=/usr/share/man --without-zenmap --without-ndiff --with-libpcap=/usr --with-libpcre=/usr --with-liblua=included --with-libdnet=included --with-libssh2=included --with-liblinear=included; make -j$J"
+install = "make -C $S DESTDIR=$D STRIP=true install"

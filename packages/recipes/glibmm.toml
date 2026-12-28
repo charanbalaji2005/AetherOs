@@ -1,0 +1,16 @@
+name = "glibmm"
+version = "2.86.0"
+release = 1
+summary = "GLib for C++"
+license = "LGPL-2.1-or-later"
+build = "meson"
+configure = [
+  "-Dbuild-examples=false",
+  "-Dbuild-documentation=false",
+  "-Dmaintainer-mode=true",
+]
+makedepends = ["meson", "pkgconf", "glib", "libsigc++", "perl", "m4", "mm-common", "perl-xml-parser"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/g/glibmm2.68/glibmm2.68_2.86.0.orig.tar.xz"
+sha256 = "68b0b5ef0a373363bce588c19229824460e2039fcb93ec1f59f713b63976bd97"

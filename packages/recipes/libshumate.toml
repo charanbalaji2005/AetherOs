@@ -1,0 +1,17 @@
+name = "libshumate"
+version = "1.6beta"
+release = 1
+summary = "Maps for GTK"
+license = "LGPL-2.1-or-later"
+build = "meson"
+configure = [
+  "-Dgtk_doc=false",
+  "-Dsysprof=disabled",
+  "-Dvapi=true",
+  "-Ddemos=false",
+]
+makedepends = ["meson", "pkgconf", "vala", "gtk4", "libsoup", "sqlite", "json-glib", "protobuf-c", "gperf", "gobject-introspection", "cairo"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/universe/libs/libshumate/libshumate_1.6~beta.orig.tar.xz"
+sha256 = "2a94acc2024d84ba07a6c3ffd63fc34478d81e5074b302201caec6306b1389a6"

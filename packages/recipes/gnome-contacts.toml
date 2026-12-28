@@ -1,0 +1,15 @@
+name = "gnome-contacts"
+version = "49.0"
+release = 1
+summary = "Contacts"
+license = "GPL-3.0-or-later"
+build = "meson"
+configure = [
+  "-Dmanpage=false",
+  "-Ddocs=false",
+]
+makedepends = ["meson", "pkgconf", "vala", "folks", "gtk4", "libadwaita", "gnome-desktop", "gnome-online-accounts", "evolution-data-server", "libportal", "libgee", "qrencode"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/universe/g/gnome-contacts/gnome-contacts_49.0.orig.tar.xz"
+sha256 = "25f21c67bc29d77def2d9cd3e22d28460d12b47ff248a2017731b54db485e4af"

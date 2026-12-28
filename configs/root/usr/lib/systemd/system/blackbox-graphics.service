@@ -1,0 +1,12 @@
+[Unit]
+Description=Find out whether this virtual machine has 3D graphics
+ConditionVirtualization=vm
+Before=display-manager.service
+After=systemd-udevd.service
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+# The graphics driver of a slow virtual machine may need a while.
+ExecStart=/bin/sh -c 'mkdir -p /run/blackbox; for i in $(seq 50); do ls /dev/dri/card* >/dev/null 2>&1 && break; sleep 0.2; done; if /usr/lib/blackbox/has-3d; then rm -f /run/blackbox/no-3d; else : > /run/blackbox/no-3d; fi'
+[Install]
+WantedBy=multi-user.target

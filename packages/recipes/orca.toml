@@ -1,0 +1,13 @@
+name = "orca"
+version = "50.1.2"
+release = 1
+summary = "Screen reader"
+license = "LGPL-2.1-or-later"
+url = "https://wiki.gnome.org/Projects/Orca"
+build = "meson"
+makedepends = ["meson", "pkgconf", "at-spi2-core", "python", "python-gobject", "python-dasbus", "speech-dispatcher", "gsettings-desktop-schemas", "systemd", "itstool-stub"]
+depends = ["python", "python-gobject", "python-dasbus", "python-psutil", "speech-dispatcher", "at-spi2-core", "gst-plugins-good"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/o/orca/orca_50.1.2.orig.tar.xz"
+sha256 = "8592b53df84239ea75ddaa8dec6792c84d2b99fb7b47a5fd9022c6af8ca657a8"

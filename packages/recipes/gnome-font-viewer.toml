@@ -1,6 +1,6 @@
 name = "gnome-font-viewer"
 version = "49.0"
-release = 1
+release = 2
 summary = "Font viewer"
 license = "GPL-2.0-or-later"
 build = "meson"
@@ -9,3 +9,6 @@ makedepends = ["meson", "pkgconf", "itstool-stub", "libadwaita", "fontconfig", "
 [[source]]
 url = "http://archive.ubuntu.com/ubuntu/pool/main/g/gnome-font-viewer/gnome-font-viewer_49.0.orig.tar.xz"
 sha256 = "7c018925c285771b55d7d1a6f15711c0c193d7450ed9871e20d44f2548562404"
+
+[script]
+post = "sed -i s/^DBusActivatable=true/DBusActivatable=false/ $D/usr/share/applications/org.gnome.font-viewer.desktop"

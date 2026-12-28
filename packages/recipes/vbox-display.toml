@@ -1,0 +1,35 @@
+name = "vbox-display"
+version = "1.0.0"
+release = 3
+summary = "Makes the desktop fit the VirtualBox window"
+license = "GPL-3.0-or-later"
+build = "script"
+makedepends = ["gcc", "linux-headers", "libdrm"]
+local = ["guest"]
+
+[script]
+build = "gcc $CFLAGS -Wall -Wextra -Werror $LDFLAGS -o vbox-display $L/guest/vbox-display.c && gcc $CFLAGS -Wall -Wextra -Werror $LDFLAGS -o has-3d $L/guest/has-3d.c"
+install = '''
+install -Dm755 -t $D/usr/lib/blackbox vbox-display has-3d; mkdir -p $D/usr/lib/systemd/system $D/usr/lib/udev/rules.d
+cat > $D/usr/lib/systemd/system/vbox-display.service <<'EOF'
+[Unit]
+Description=Fit the desktop to the VirtualBox window
+ConditionVirtualization=oracle
+ConditionPathExists=/dev/vboxguest
+# As early as possible, so that the start-up screen fits too.
+DefaultDependencies=no
+Conflicts=shutdown.target
+Before=shutdown.target
+[Service]
+ExecStart=/usr/lib/blackbox/vbox-display
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateNetwork=yes
+RestrictAddressFamilies=AF_UNIX
+MemoryDenyWriteExecute=yes
+EOF
+echo 'KERNEL=="vboxguest", TAG+="systemd", ENV{SYSTEMD_WANTS}+="vbox-display.service"' > $D/usr/lib/udev/rules.d/70-vbox-display.rules
+'''

@@ -1,6 +1,6 @@
 # A complete text-mode system that can boot, connect and update itself.
-aether-system aether-tools linux glibc glibc-locales bash coreutils util-linux systemd dbus kmod
+blackbox-system blackbox-tools linux glibc glibc-locales bash coreutils util-linux systemd dbus kmod
 shadow pam sudo libpwquality grep sed gawk findutils diffutils tar gzip xz zstd less nano file which-stub
 procps psmisc iproute2 iputils kbd curl ca-certificates tzdata hwdata pciutils usbutils
-e2fsprogs btrfs-progs dosfstools cryptsetup device-mapper dracut grub efibootmgr rsync
+e2fsprogs btrfs-progs dosfstools ntfs-3g cryptsetup device-mapper dracut grub efibootmgr rsync
 mandoc shim sbsigntools openvpn openssh nftables apparmor networkmanager wpa-supplicant wireless-regdb polkit linux-firmware

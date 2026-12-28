@@ -1,0 +1,18 @@
+name = "rpcsvc-proto"
+version = "1.4.3"
+release = 1
+summary = "RPC protocol files"
+license = "BSD-3-Clause"
+url = "https://github.com/thkukuk/rpcsvc-proto"
+build = "autotools"
+configure = [
+  "--disable-static",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/r/rpcsvc-proto/rpcsvc-proto_1.4.3.orig.tar.xz"
+sha256 = "69315e94430f4e79c74d43422f4a36e6259e97e67e2677b2c7d7060436bd99b1"
+
+[script]
+prepare = "cd $S; [ -f configure ] || NOCONFIGURE=1 autoreconf -fi"

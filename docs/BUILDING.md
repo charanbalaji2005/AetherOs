@@ -1,4 +1,4 @@
-# Building AetherOS
+# Building BlackBox OS
 
 You need an x86-64 Linux computer with root access, 8 GB of RAM, 60 GB of free disk, and time. Two CPU cores take most of a day; sixteen take a few hours. Later builds only redo what changed.
 
@@ -16,28 +16,28 @@ curl https://sh.rustup.rs -sSf | sh && cargo install cbindgen bindgen-cli cargo-
 Then:
 
 ```bash
-cargo build --release --manifest-path aether/Cargo.toml -p aether-pkg
-aether/target/release/aether-pkg keygen ~/keys aetheros     # once; then replace packages/files/aetheros.pub
+cargo build --release --manifest-path blackbox/Cargo.toml -p blackbox-pkg
+blackbox/target/release/blackbox-pkg keygen ~/keys blackbox     # once; then replace packages/files/blackbox.pub
 sudo build/build-all.sh
-sudo build/mkrepo.sh ~/keys/aetheros.key
+sudo build/mkrepo.sh ~/keys/blackbox.key
 sudo build/mkiso.sh                    # --set base makes a small text-only image
 ```
 
-Output goes to `out/`, or to `$AETHER_WORK`.
+Output goes to `out/`, or to `$BLACKBOX_WORK`.
 
 ## How the first compiler gets there
 
-Every distribution is first compiled by another system. `seed.sh` copies the host's compiler and basic tools into a temporary `/seed` folder inside the build root, relinked so that they run on AetherOS's own C library. The first package built is that C library, then AetherOS's own GCC, and then everything else with it. As each tool is built, it replaces the seed copy. `aether-build verify --deep` checks that no finished package refers to `/seed`.
+Every distribution is first compiled by another system. `seed.sh` copies the host's compiler and basic tools into a temporary `/seed` folder inside the build root, relinked so that they run on BlackBox OS's own C library. The first package built is that C library, then BlackBox OS's own GCC, and then everything else with it. As each tool is built, it replaces the seed copy. `blackbox-build verify --deep` checks that no finished package refers to `/seed`.
 
 Two seed tools are used throughout and never shipped: the Rust compiler, and Mesa's shader compiler (`mesa_clc`), which avoids building Clang just to run it once.
 
 ## Working on packages
 
 ```bash
-sudo build/aether-build build mutter          # one package and what it needs
-sudo build/aether-build build --watch         # rebuild recipes as you edit them
-sudo build/aether-build build gcc --resume    # continue a compile that stopped
-sudo build/aether-build shell                 # look around the build root
+sudo build/blackbox-build build mutter          # one package and what it needs
+sudo build/blackbox-build build --watch         # rebuild recipes as you edit them
+sudo build/blackbox-build build gcc --resume    # continue a compile that stopped
+sudo build/blackbox-build shell                 # look around the build root
 ```
 
 Logs are in `out/logs/NAME.log`. Packages build without network access, except those with `network = true`, which fetch Rust crates pinned by a lock file.

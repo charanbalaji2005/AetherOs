@@ -1,0 +1,13 @@
+[Unit]
+Description=Read the favourite applications into memory, so that they open quickly
+PartOf=graphical-session.target
+After=graphical-session.target
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/blackbox/preload
+Slice=background.slice
+Nice=19
+CPUSchedulingPolicy=idle
+IOSchedulingClass=idle
+[Install]
+WantedBy=graphical-session.target

@@ -22,7 +22,7 @@ LIBDIR=/usr/lib/mandoc
 INCLUDEDIR=/usr/include/mandoc
 MANPATH_DEFAULT=/usr/local/share/man:/usr/share/man
 MANPATH_BASE=/usr/share/man
-OSNAME="AetherOS"
+OSNAME="BlackBox OS"
 UTF8_LOCALE=C.UTF-8
 LN="ln -sf"
 EOF

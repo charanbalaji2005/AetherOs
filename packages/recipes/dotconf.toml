@@ -1,0 +1,18 @@
+name = "dotconf"
+version = "1.4.1"
+release = 1
+summary = "Configuration files"
+license = "LGPL-2.1-only"
+url = "https://github.com/williamh/dotconf"
+build = "autotools"
+configure = [
+  "--disable-static",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/d/dotconf/dotconf_1.4.1.orig.tar.gz"
+sha256 = "5922c46cacf99b2ecc4853d28a2bda4a489292e73276e604bd9cba29dfca892d"
+
+[script]
+prepare = "cd $S; [ -f configure ] || NOCONFIGURE=1 autoreconf -fi"

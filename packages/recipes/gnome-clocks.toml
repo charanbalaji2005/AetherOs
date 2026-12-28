@@ -1,0 +1,14 @@
+name = "gnome-clocks"
+version = "50.0"
+release = 1
+summary = "World clocks, alarms and timers"
+license = "GPL-2.0-or-later"
+build = "meson"
+configure = [
+  "-Ddocs=false",
+]
+makedepends = ["meson", "pkgconf", "oggenc-stub", "vala", "gtk4", "libadwaita", "libgweather", "geoclue", "gnome-desktop", "geocode-glib", "gstreamer", "gst-plugins-base", "itstool-stub"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/g/gnome-clocks/gnome-clocks_50.0.orig.tar.xz"
+sha256 = "bf167f7f44f4f2fb424d4716652c9ba1f29e16e49071e26a1bb833f8dce794c6"

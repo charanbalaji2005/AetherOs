@@ -1,0 +1,15 @@
+[Unit]
+Description=Look for BlackBox OS updates
+After=network-online.target
+Wants=network-online.target
+ConditionACPower=true
+ConditionPathExists=!/etc/blackbox/live
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/blackboxd check-updates
+Slice=blackbox-background.slice
+Nice=10
+IOSchedulingClass=idle
+PrivateTmp=yes
+ProtectHome=yes
+NoNewPrivileges=yes

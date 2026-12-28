@@ -1,0 +1,12 @@
+name = "gnome-sound-recorder"
+version = "43beta"
+release = 1
+summary = "Records sound"
+license = "GPL-2.0-or-later"
+build = "meson"
+makedepends = ["meson", "pkgconf", "gjs", "gtk4", "libadwaita", "gstreamer", "gst-plugins-base", "gst-plugins-good", "gst-plugins-bad"]
+depends = ["gjs", "gst-plugins-bad"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/universe/g/gnome-sound-recorder/gnome-sound-recorder_43~beta.orig.tar.xz"
+sha256 = "6db6db9a3b1b52fd0ab54f9a5bf4f299cb71e52a13ac5fdfc3e74eb46985a4e6"

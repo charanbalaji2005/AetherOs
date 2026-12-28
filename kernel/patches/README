@@ -1,0 +1,1 @@
+Changes to the kernel's source go here, one file each, and are named in packages/recipes/linux.toml: patches = ["../../kernel/patches/<file>"].

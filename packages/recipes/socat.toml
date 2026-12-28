@@ -1,0 +1,20 @@
+name = "socat"
+version = "1.8.1.1"
+release = 1
+summary = "Joins two connections"
+license = "GPL-2.0-only"
+build = "autotools"
+configure = [
+  "--disable-static",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "openssl", "readline"]
+
+[env]
+CFLAGS = "-O2 -pipe -std=gnu17"
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/s/socat/socat_1.8.1.1.orig.tar.bz2"
+sha256 = "5ebc636b7f427053f98806696521653a614c7e06464910353cbf54e2327adc1b"
+
+[script]
+prepare = "cd $S; [ -f configure ] || NOCONFIGURE=1 autoreconf -fi"

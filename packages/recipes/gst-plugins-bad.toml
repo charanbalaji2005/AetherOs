@@ -1,0 +1,46 @@
+name = "gst-plugins-bad"
+version = "1.28.2"
+release = 1
+summary = "More video formats and camera support"
+license = "LGPL-2.1-or-later"
+url = "https://gstreamer.freedesktop.org"
+build = "meson"
+configure = [
+  "-Dauto_features=disabled",
+  "-Dtests=disabled",
+  "-Dexamples=disabled",
+  "-Ddoc=disabled",
+  "-Dgpl=disabled",
+  "-Dintrospection=enabled",
+  "-Dcamerabin2=enabled",
+  "-Dvideoparsers=enabled",
+  "-Dva=enabled",
+  "-Dgl=enabled",
+  "-Dopus=enabled",
+  "-Dmpegtsdemux=enabled",
+  "-Dmpegdemux=enabled",
+  "-Dhls=enabled",
+  "-Dhls-crypto=openssl",
+  "-Ddash=enabled",
+  "-Dadpcmdec=enabled",
+  "-Dautoconvert=enabled",
+  "-Dcodectimestamper=enabled",
+  "-Djpegformat=enabled",
+  "-Did3tag=enabled",
+  "-Dpnm=enabled",
+  "-Dtranscode=enabled",
+  "-Dproxy=enabled",
+  "-Ddebugutils=enabled",
+  "-Dv4l2codecs=enabled",
+  "-Dcoloreffects=enabled",
+  "-Dgeometrictransform=enabled",
+  "-Dremovesilence=enabled",
+  "-Dinter=enabled",
+  "-Drawparse=enabled",
+  "-Dmxf=enabled",
+]
+makedepends = ["meson", "pkgconf", "gst-plugins-base", "libva", "opus", "openssl", "libdrm", "libgudev", "mesa", "wayland-protocols", "libxml2", "gobject-introspection"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/g/gst-plugins-bad1.0/gst-plugins-bad1.0_1.28.2.orig.tar.xz"
+sha256 = "6467e3964828f4d7d08bfe1fbb4d76287a1c8fa76674e59e101a149c020fefd7"

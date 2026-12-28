@@ -1,0 +1,19 @@
+name = "fastfetch"
+version = "2.57.1"
+release = 1
+summary = "Shows system information"
+license = "MIT"
+url = "https://github.com/fastfetch-cli/fastfetch"
+build = "cmake"
+configure = [
+  "-DENABLE_SYSTEM_YYJSON=ON",
+  "-DBUILD_FLASHFETCH=OFF",
+  "-DENABLE_IMAGEMAGICK7=OFF",
+  "-DENABLE_IMAGEMAGICK6=OFF",
+  "-DBUILD_TESTS=OFF",
+]
+makedepends = ["cmake", "pkgconf", "python", "yyjson"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/universe/f/fastfetch/fastfetch_2.57.1+dfsg.orig.tar.xz"
+sha256 = "3992545fb80d8f9c72bbb32b0b120e406ad64773180ccf6dddaf32b942dcf772"

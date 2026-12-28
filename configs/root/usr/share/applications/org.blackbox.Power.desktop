@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=BlackBox Power
+Comment=Performance profiles and battery
+Exec=blackbox-control --page power
+Icon=org.blackbox.Power
+Categories=GNOME;GTK;System;Settings;
+Keywords=battery;performance;profile;
+StartupNotify=true

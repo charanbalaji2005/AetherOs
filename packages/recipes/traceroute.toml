@@ -1,0 +1,17 @@
+name = "traceroute"
+version = "2.1.6"
+release = 1
+summary = "Shows the path to another computer"
+license = "GPL-2.0-or-later"
+url = "https://traceroute.sourceforge.net/"
+build = "script"
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/universe/t/traceroute/traceroute_2.1.6.orig.tar.gz"
+sha256 = "9ccef9cdb9d7a98ff7fbf93f79ebd0e48881664b525c4b232a0fcec7dcb9db5e"
+
+[script]
+build = '''
+cd $S; make -j$J CFLAGS="$CFLAGS -std=gnu17" LDFLAGS="$LDFLAGS"
+'''
+install = "make -C $S prefix=$D/usr mandir=$D/usr/share/man install"

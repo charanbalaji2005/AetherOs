@@ -11,7 +11,7 @@ internal = true
 install = '''
 mkdir -p $D/usr/bin; cat > $D/usr/bin/itstool <<'EOF'
 #!/bin/sh
-# itstool needs libxml2's Python bindings, which need Doxygen. AetherOS has no help
+# itstool needs libxml2's Python bindings, which need Doxygen. BlackBox OS has no help
 # viewer, so only application descriptions in the software catalogue are affected.
 [ "$1" = --version ] && { echo "itstool 2.0.6"; exit 0; }
 out= src= join= mo=

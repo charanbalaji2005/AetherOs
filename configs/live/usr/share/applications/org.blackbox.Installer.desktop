@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=BlackBox Installer
+Exec=blackbox-installer
+Icon=org.blackbox.Installer

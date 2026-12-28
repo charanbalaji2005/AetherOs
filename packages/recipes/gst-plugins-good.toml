@@ -1,0 +1,40 @@
+name = "gst-plugins-good"
+version = "1.28.2"
+release = 1
+summary = "Common video and audio formats"
+license = "LGPL-2.1-or-later"
+build = "meson"
+configure = [
+  "-Dtests=disabled",
+  "-Dexamples=disabled",
+  "-Ddoc=disabled",
+  "-Dgtk3=disabled",
+  "-Dqt5=disabled",
+  "-Dqt6=disabled",
+  "-Dximagesrc=disabled",
+  "-Daalib=disabled",
+  "-Dlibcaca=disabled",
+  "-Djack=disabled",
+  "-Dshout2=disabled",
+  "-Ddv=disabled",
+  "-Ddv1394=disabled",
+  "-Dtwolame=disabled",
+  "-Dspeex=disabled",
+  "-Dlame=disabled",
+  "-Dtaglib=disabled",
+  "-Dwavpack=disabled",
+  "-Dv4l2=enabled",
+  "-Dvpx=enabled",
+  "-Dmpg123=enabled",
+  "-Dsoup=enabled",
+  "-Dflac=enabled",
+  "-Dpulse=enabled",
+  "-Dbz2=enabled",
+  "-Damrnb=disabled",
+  "-Damrwbdec=disabled",
+]
+makedepends = ["meson", "pkgconf", "gst-plugins-base", "libvpx", "mpg123", "flac", "pulseaudio-libs", "libsoup", "libgudev", "gdk-pixbuf", "cairo", "libpng", "libjpeg-turbo", "bzip2"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/g/gst-plugins-good1.0/gst-plugins-good1.0_1.28.2.orig.tar.xz"
+sha256 = "1ace2d8ec74f632d82eab5006753a27fe0c2402db4ca94d63271e494b62f50bf"

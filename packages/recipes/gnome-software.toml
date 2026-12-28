@@ -1,6 +1,6 @@
 name = "gnome-software"
 version = "50.0"
-release = 1
+release = 4
 summary = "Application store"
 license = "GPL-2.0-or-later"
 build = "meson"
@@ -10,7 +10,7 @@ configure = [
   "-Dpackagekit=false",
   "-Dpackagekit_autoremove=false",
   "-Dflatpak=true",
-  "-Dfwupd=false",
+  "-Dfwupd=true",
   "-Dmalcontent=false",
   "-Dsnap=false",
   "-Drpm_ostree=false",
@@ -26,9 +26,21 @@ configure = [
   "-Dopensuse-distro-upgrade=false",
   "-Ddefault_featured_apps=true",
 ]
-makedepends = ["meson", "pkgconf", "flatpak", "appstream", "libxmlb", "itstool-stub", "libadwaita", "libsoup", "json-glib", "gsettings-desktop-schemas", "polkit", "libgudev", "gdk-pixbuf", "glycin"]
+makedepends = ["meson", "pkgconf", "fwupd", "flatpak", "appstream", "libxmlb", "itstool-stub", "libadwaita", "libsoup", "json-glib", "gsettings-desktop-schemas", "polkit", "libgudev", "gdk-pixbuf", "glycin"]
 depends = ["flatpak"]
 
 [[source]]
 url = "http://archive.ubuntu.com/ubuntu/pool/universe/g/gnome-software/gnome-software_50.0.orig.tar.xz"
 sha256 = "3515e2015f235b6abb7a342806008acb1f184c29d9c4ced3581f8ed4c1f1c241"
+
+[script]
+prepare = '''
+cd $S; python3 - <<'PY'
+p = "src/gs-overview-page.ui"; t = open(p).read(); a = '<property name="title" translatable="yes">No App Data Found</property>'
+assert t.count(a) == 1
+open(p, "w").write(t.replace(a, '<property name="title" translatable="yes">Getting the List of Apps</property>\n                <property name="description" translatable="yes">The first time this takes a few minutes and needs an internet connection. A message appears when the store is ready.</property>'))
+PY
+'''
+post = '''
+sed -i -E "s/^Name(\\[[^]]*\\])?=.*/Name\\1=BlackBox Store/" $D/usr/share/applications/org.gnome.Software.desktop
+'''

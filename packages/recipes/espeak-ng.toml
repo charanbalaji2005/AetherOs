@@ -1,0 +1,21 @@
+name = "espeak-ng"
+version = "1.52.0"
+release = 1
+summary = "Speech in over 100 languages"
+license = "GPL-3.0-or-later"
+url = "https://github.com/espeak-ng/espeak-ng"
+build = "cmake"
+configure = [
+  "-DUSE_ASYNC=ON",
+  "-DUSE_MBROLA=OFF",
+  "-DUSE_LIBSONIC=OFF",
+  "-DUSE_LIBPCAUDIO=OFF",
+  "-DUSE_KLATT=ON",
+  "-DUSE_SPEECHPLAYER=ON",
+  "-DESPEAK_BUILD_MANPAGES=OFF",
+]
+makedepends = ["cmake", "sonic"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/e/espeak-ng/espeak-ng_1.52.0+dfsg.orig.tar.gz"
+sha256 = "d2a886bae3547a15c52801cb37e415230834a7ee7f9a57352b98d60454d97cea"

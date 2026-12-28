@@ -1,0 +1,74 @@
+#!/bin/bash
+# DNF on BlackBox OS. This is Fedora's own DNF, working in a Fedora system of its own in /var/lib/blackbox/fedora.
+# Fedora's packages never touch the files of BlackBox OS, which has its own package manager (bpm). Programs installed
+# here appear in the menu and in the terminal like any other.
+set -u; export LC_ALL=C   # one sorting order, whatever language the computer has
+BASE=/usr/lib/blackbox/fedora/base.tar.zst; F=/var/lib/blackbox/fedora; APPS=/var/lib/blackbox/fedora-apps
+say() { echo "$*" >&2; }
+
+inside() {  # run as administrator inside, able to change Fedora's files and nothing else
+  local a=(--bind "$F" / --dev /dev --proc /proc --tmpfs /run --tmpfs /tmp --unshare-pid --unshare-ipc --unshare-uts --hostname fedora --die-with-parent --clearenv --setenv PATH /usr/bin:/usr/sbin --setenv HOME /root --setenv TERM "${TERM:-dumb}" --setenv LANG C.UTF-8 --chdir /)
+  for f in resolv.conf hosts localtime; do [ -e "/etc/$f" ] && a+=(--ro-bind "$(readlink -f "/etc/$f")" "/etc/$f"); done
+  local i=0 x; ARGS=()
+  for x in "$@"; do
+    if [[ $x == *.rpm && -f $x ]]; then a+=(--ro-bind "$(readlink -f "$x")" "/run/rpms/$(basename "$x")"); x="/run/rpms/$(basename "$x")"; fi  # a downloaded package
+    ARGS+=("$x"); done
+  bwrap "${a[@]}" "${ARGS[@]}"
+}
+
+setup() {  # unpack Fedora's base system, once
+  [ -e "$F/.ready" ] && return
+  say "Setting up Fedora's base system for DNF (once) ..."
+  rm -rf "$F.new"; mkdir -p "$F.new" "$APPS"
+  tar --zstd -xpf "$BASE" -C "$F.new" --numeric-owner --exclude='./dev/*' --exclude='dev/*' || { say "dnf: Fedora's base system could not be unpacked (is the disk full?)"; rm -rf "$F.new"; exit 1; }
+  mkdir -p "$F.new"/{home,mnt,media,run,tmp,sys,proc,dev,root,srv,opt} "$F.new"/usr/share/{fonts,applications,icons}
+  for f in resolv.conf hosts machine-id localtime hostname; do rm -f "$F.new/etc/$f"; : > "$F.new/etc/$f"; done
+  grep -q install_weak_deps "$F.new/etc/dnf/dnf.conf" 2>/dev/null || echo "install_weak_deps=False" >> "$F.new/etc/dnf/dnf.conf"
+  sed -i 's/^skip_if_unavailable=.*/skip_if_unavailable=True/' "$F.new"/etc/yum.repos.d/*.repo   # a downloaded package installs without a connection too
+  ls "$F.new/usr/bin" "$F.new/usr/sbin" | sort -u > "$F.new/.base-programs"
+  rm -rf "$F"; mv "$F.new" "$F"; inside rpm -qa --qf '%{name}\n' | sort -u > "$F/.base-packages"; : > "$F/.ready"
+}
+
+publish() {  # show Fedora's programs in the menu and in the terminal
+  local new="$APPS.new" n f id; rm -rf "$new"; mkdir -p "$new"/bin "$new"/share/applications
+  while read -r n; do
+    [ -x "$F/usr/bin/$n" ] || [ -x "$F/usr/sbin/$n" ] || continue
+    [ ! -e "/usr/bin/$n" ] || continue   # BlackBox OS has it already
+    printf '#!/bin/sh\nexec /usr/lib/blackbox/fedora-run %q "$@"\n' "$n" > "$new/bin/$n"; chmod 755 "$new/bin/$n"
+  done < <(ls "$F/usr/bin" "$F/usr/sbin" 2>/dev/null | sort -u | comm -13 "$F/.base-programs" - | grep -vE '^$|:$|/')
+  for f in "$F"/usr/share/applications/*.desktop; do
+    [ -f "$f" ] || continue; id=$(basename "$f"); [ ! -e "/usr/share/applications/$id" ] || continue
+    sed -E '/^(TryExec|DBusActivatable|Path)=/d; s#^Exec=(.*)#Exec=/usr/lib/blackbox/fedora-run \1#' "$f" > "$new/share/applications/$id"
+  done
+  ln -s "$F/usr/share/icons" "$new/share/icons"; ln -s "$F/usr/share/pixmaps" "$new/share/pixmaps"
+  ! command -v update-desktop-database >/dev/null || update-desktop-database -q "$new/share/applications" 2>/dev/null
+  rm -rf "$APPS.old"; [ ! -e "$APPS" ] || mv "$APPS" "$APPS.old"; mv "$new" "$APPS"; rm -rf "$APPS.old"
+}
+
+command -v bwrap >/dev/null || { say "dnf: bubblewrap is missing: sudo bpm install bubblewrap"; exit 1; }
+cmd=; for a in "$@"; do case $a in -*) ;; *) cmd=$a; break;; esac; done
+case $cmd in
+  install|in|remove|rm|erase|upgrade|up|update|downgrade|distro-sync|dsync|reinstall|autoremove|swap|group|makecache|clean|mark|history|system-upgrade|copr|config-manager|do|builddep) change=1;;
+  *) change=;; esac
+# "history list" and "group list" only look.
+case $cmd:$* in *history*list*|*history*info*|*group*list*|*group*info*) change=;; esac
+
+if [ "$(id -u)" != 0 ]; then
+  if [ -n "$change" ] || [ ! -e "$F/.ready" ]; then say "dnf: administrator rights are needed: sudo dnf $*"; exit 1; fi
+  exec /usr/lib/blackbox/fedora-run dnf "$@"
+fi
+setup
+exec 9> /run/blackbox-dnf.lock; flock -n 9 || { say "dnf: waiting for another dnf to finish ..."; flock 9; }
+
+if [ "$cmd" = install ] || [ "$cmd" = in ]; then  # what BlackBox OS already has is not installed twice
+  keep=(); skipped=; asked=; force=
+  for a in "$@"; do
+    if [ "$a" = --fedora ]; then force=1; continue; fi
+    case $a in -*|install|in|*.rpm|@*|*/*) keep+=("$a"); case $a in *.rpm|@*|*/*) asked=1;; esac;; *)
+      if [ -z "$force" ] && blackbox-pkg info "$a" 2>/dev/null | grep -qE '^Installed:  [0-9]'; then say "$a is already part of BlackBox OS (bpm). To get Fedora's as well: sudo dnf install --fedora $a"; skipped=1; else keep+=("$a"); asked=1; fi;; esac; done
+  [ -n "$asked" ] || [ -z "$skipped" ] || exit 0
+  set -- "${keep[@]}"
+fi
+inside dnf "$@"; rc=$?
+[ -z "$change" ] || publish
+exit $rc

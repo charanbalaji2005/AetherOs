@@ -1,0 +1,8 @@
+# BlackBox Performance: 16 GB and above on mains power. Heat limits still apply.
+power_profile = "performance"
+zram_percent = 25
+zram_max_mib = 8192
+swappiness = 60
+animations = true
+background_cpu_weight = 100
+background_io_weight = 100

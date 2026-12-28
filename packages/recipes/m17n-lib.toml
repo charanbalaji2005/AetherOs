@@ -1,0 +1,20 @@
+name = "m17n-lib"
+version = "1.8.6"
+release = 1
+summary = "Multilingual text"
+license = "LGPL-2.1-or-later"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--without-gd",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "libx11", "libxt", "m17n-db", "libxml2", "fribidi", "freetype", "fontconfig"]
+depends = ["m17n-db"]
+jobs = 1
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/m/m17n-lib/m17n-lib_1.8.6.orig.tar.xz"
+sha256 = "dbdf5194f1111ebdeb638cfc5f4e5494ee773fe7ee68f0fe3eeefc7b4f9ff0f7"
+
+[script]
+prepare = "cd $S; [ -f configure ] || NOCONFIGURE=1 autoreconf -fi"

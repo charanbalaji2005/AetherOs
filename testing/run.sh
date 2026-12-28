@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Try AetherOS in a window.  usage: run.sh image.iso [disk.qcow2]
+# Try BlackBox OS in a window.  usage: run.sh image.iso [disk.qcow2]
 # With a disk, you can install to it; later run it alone:  run.sh "" disk.qcow2
 set -euo pipefail
 ISO=${1-}; DISK=${2-}; [ -n "$ISO$DISK" ] || { echo "usage: run.sh image.iso [disk.qcow2]" >&2; exit 2; }

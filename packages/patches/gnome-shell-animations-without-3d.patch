@@ -1,0 +1,74 @@
+--- a/js/ui/main.js
++++ b/js/ui/main.js
+@@ -213,7 +213,7 @@
+     _loadDefaultStylesheet();
+     _loadWorkspacesAdjustment();
+ 
+-    new AnimationsSettings();
++    const animationsSettings = new AnimationsSettings();
+ 
+     // Setup the stage hierarchy early
+     layoutManager = new Layout.LayoutManager();
+@@ -341,6 +341,7 @@
+     }
+ 
+     layoutManager.connect('startup-complete', () => {
++        animationsSettings.watchSpeed();
+         if (actionMode === Shell.ActionMode.NONE)
+             actionMode = Shell.ActionMode.NORMAL;
+ 
+@@ -1031,8 +1032,7 @@
+         if (this._handles.size > 0)
+             return false;
+ 
+-        const backend = global.backend;
+-        if (!backend.is_rendering_hardware_accelerated())
++        if (this._tooSlow)
+             return false;
+ 
+         if (Shell.util_has_x11_display_extension(
+@@ -1042,6 +1042,44 @@
+         return true;
+     }
+ 
++    // Animations are a little quicker than GNOME's own. Without 3D graphics (most virtual machines) the processor
++    // draws everything. Many can do that well, so animations start switched on there too, and go off only where
++    // the overview was seen to stutter.
++    watchSpeed() {
++        const settings = St.Settings.get();
++        if (settings.slow_down_factor === 1)
++            settings.slow_down_factor = 0.75;
++        if (global.backend.is_rendering_hardware_accelerated())
++            return;
++
++        let frames = 0, start = 0, slow = 0, paintId = 0;
++        const begin = () => {
++            if (paintId || !settings.enable_animations)
++                return;
++            frames = 0;
++            start = GLib.get_monotonic_time();
++            paintId = global.stage.connect('after-paint', () => frames++);
++        };
++        const end = () => {
++            if (!paintId)
++                return;
++            global.stage.disconnect(paintId);
++            paintId = 0;
++            const seconds = (GLib.get_monotonic_time() - start) / 1e6;
++            const rate = frames / Math.max(seconds, 0.01);
++            slow = rate < 10 ? slow + 1 : 0;
++            if (slow < 3)
++                return;
++            console.log(`Animations are switched off: this computer draws ${rate.toFixed(0)} pictures a second`);
++            this._tooSlow = true;
++            this._syncAnimationsEnabled();
++        };
++        overview.connect('showing', begin);
++        overview.connect('shown', end);
++        overview.connect('hiding', begin);
++        overview.connect('hidden', end);
++    }
++
+     _syncAnimationsEnabled() {
+         const shouldEnableAnimations = this._shouldEnableAnimations();
+         if (this._animationsEnabled === shouldEnableAnimations)

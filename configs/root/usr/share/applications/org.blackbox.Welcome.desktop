@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Welcome
+Comment=Set up BlackBox OS for you
+Exec=blackbox-welcome
+Icon=org.blackbox.Welcome
+Categories=GNOME;GTK;Settings;
+Keywords=setup;first;tour;onboarding;
+StartupNotify=true

@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Create the temporary /seed toolchain inside the AetherOS build root.
+# Create the temporary /seed toolchain inside the BlackBox OS build root.
 #
-# Every distribution is bootstrapped with a compiler from somewhere. AetherOS
-# copies the *host's* tools to /seed, relinked so they use AetherOS's own glibc,
+# Every distribution is bootstrapped with a compiler from somewhere. BlackBox OS
+# copies the *host's* tools to /seed, relinked so they use BlackBox OS's own glibc,
 # and exposes them through symlinks in /usr/bin. Each symlink is replaced as the
-# matching AetherOS package is built. /seed is never packaged: `aether-build
+# matching BlackBox OS package is built. /seed is never packaged: `blackbox-build
 # verify` fails if any package refers to it.
 set -euo pipefail
 ROOT=${1:?usage: seed.sh <buildroot>}
@@ -17,7 +17,7 @@ for l in bin sbin; do [ -L "$ROOT/$l" ] || ln -s usr/bin "$ROOT/$l"; done
 for l in lib lib64; do [ -L "$ROOT/$l" ] || ln -s usr/lib "$ROOT/$l"; done
 ln -sfn bin "$ROOT/usr/sbin"; ln -sfn lib "$ROOT/usr/lib64"
 
-# C library pieces must come from AetherOS, never from the host.
+# C library pieces must come from BlackBox OS, never from the host.
 is_libc() { case "$(basename "$1")" in
   libc.so.*|libm.so.*|libpthread.so.*|libdl.so.*|librt.so.*|libresolv.so.*|\
   libutil.so.*|libmvec.so.*|libnss_*|ld-linux*|libanl.so.*) return 0;; esac; return 1; }
@@ -68,7 +68,7 @@ for so in "$SEED/py/lib/python$PV"/lib-dynload/*.so; do add_libs "$so"; patchelf
 [ -e "$PY/lib/libpython$PV.so.1.0" ] && cp -L "$PY/lib/libpython$PV.so.1.0" "$SEED/lib/"
 printf '#!/bin/sh\nexec /seed/py/bin/python%s "$@"\n' "$PV" > "$SEED/bin/python3"; chmod +x "$SEED/bin/python3"
 
-# Rust (build tool only; AetherOS links its output with its own GCC and glibc).
+# Rust (build tool only; BlackBox OS links its output with its own GCC and glibc).
 RUST=$(rustc --print sysroot); mkdir -p "$SEED/rust"; cp -a "$RUST/." "$SEED/rust/"
 for f in "$SEED"/rust/bin/*; do file -b "$f" | grep -q '^ELF.*dynamic' && add_libs "$f"; done
 rm -rf "$SEED/rust/share/doc"

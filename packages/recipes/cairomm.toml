@@ -1,0 +1,17 @@
+name = "cairomm"
+version = "1.18.0"
+release = 1
+summary = "Cairo for C++"
+license = "LGPL-2.0-or-later"
+build = "meson"
+configure = [
+  "-Dbuild-examples=false",
+  "-Dbuild-tests=false",
+  "-Dbuild-documentation=false",
+  "-Dmaintainer-mode=true",
+]
+makedepends = ["meson", "pkgconf", "cairo", "libsigc++", "m4", "mm-common", "perl-xml-parser"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/c/cairomm1.16/cairomm1.16_1.18.0.orig.tar.xz"
+sha256 = "548f20c6dcce3844d4b184fb16cd070aa1fa0c16d979829701b0c849e845faac"

@@ -1,0 +1,10 @@
+<background>
+  <starttime><year>2026</year><month>1</month><day>1</day><hour>0</hour><minute>0</minute><second>0</second></starttime>
+  <static>
+    <duration>86400000.0</duration>
+    <file>
+      <size width="2560" height="1440">/usr/share/backgrounds/blackbox/2k/drift-light.jpg</size>
+      <size width="3840" height="2160">/usr/share/backgrounds/blackbox/drift-light.jpg</size>
+    </file>
+  </static>
+</background>

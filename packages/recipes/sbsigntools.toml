@@ -23,5 +23,5 @@ build = '''
 cd $S; ls lib/ccan >/dev/null; [ -f configure ] || NOCONFIGURE=1 autoreconf -fi; sed -i "s/-Werror//" src/Makefile.am src/Makefile.in 2>/dev/null || true; CFLAGS="$CFLAGS -std=gnu17" ./configure --prefix=/usr --bindir=/usr/bin --sbindir=/usr/bin; make -C lib/ccan -j$J || true; make -C src -j$J
 '''
 install = '''
-make -C $S/src DESTDIR=$D install; M=$D/usr/share/aether/secureboot/microsoft; mkdir -p $M/db $M/KEK; ls -R $S/sbctl/certs/microsoft; for t in db KEK; do find $S/sbctl/certs/microsoft/$t -type f -name "*.der" | while read -r f; do n=$(basename "$f" .der); cp "$f" "$M/$t/${n// /-}.der"; openssl x509 -inform DER -in "$f" -noout -subject; done; done; chmod 644 $M/*/*; test $(ls $M/db | wc -l) -ge 2 && test $(ls $M/KEK | wc -l) -ge 1
+make -C $S/src DESTDIR=$D install; M=$D/usr/share/blackbox/secureboot/microsoft; mkdir -p $M/db $M/KEK; ls -R $S/sbctl/certs/microsoft; for t in db KEK; do find $S/sbctl/certs/microsoft/$t -type f -name "*.der" | while read -r f; do n=$(basename "$f" .der); cp "$f" "$M/$t/${n// /-}.der"; openssl x509 -inform DER -in "$f" -noout -subject; done; done; chmod 644 $M/*/*; test $(ls $M/db | wc -l) -ge 2 && test $(ls $M/KEK | wc -l) -ge 1
 '''

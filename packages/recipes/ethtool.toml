@@ -1,0 +1,17 @@
+name = "ethtool"
+version = "6.19"
+release = 1
+summary = "Network card settings"
+license = "GPL-2.0-only"
+build = "autotools"
+configure = [
+  "--disable-static",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "libmnl"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/e/ethtool/ethtool_6.19.orig.tar.xz"
+sha256 = "4a793420f23be298d45f96e7eb81d9fcee6741b837a57b56b304dc8a6b18597a"
+
+[script]
+prepare = "cd $S; [ -f configure ] || ./autogen.sh"

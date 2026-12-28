@@ -1,0 +1,21 @@
+name = "file-roller"
+version = "44.6"
+release = 2
+summary = "Opens and makes archives"
+license = "GPL-2.0-or-later"
+build = "meson"
+configure = [
+  "-Dnautilus-actions=disabled",
+  "-Dpackagekit=false",
+  "-Dintrospection=disabled",
+  "-Dapi_docs=disabled",
+]
+makedepends = ["meson", "pkgconf", "gtk4", "libadwaita", "json-glib", "libarchive", "libportal", "nautilus", "itstool-stub", "desktop-file-utils"]
+depends = ["zip", "unzip"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/f/file-roller/file-roller_44.6.orig.tar.xz"
+sha256 = "9e873b5005bc425799a8cd4b237e1fff430ec8d6b34a992c6033f1dfc6e3764e"
+
+[script]
+post = "sed -i s/^DBusActivatable=true/DBusActivatable=false/ $D/usr/share/applications/org.gnome.FileRoller.desktop"

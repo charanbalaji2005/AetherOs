@@ -1,0 +1,25 @@
+[Unit]
+Description=BlackBox OS engine (performance profiles, packages, snapshots)
+After=dbus.socket systemd-tmpfiles-setup.service
+Wants=power-profiles-daemon.service upower.service
+Requires=dbus.socket
+[Service]
+Type=dbus
+BusName=org.blackbox.Engine1
+ExecStartPre=-/usr/bin/blackboxd clean-snapshots
+ExecStart=/usr/bin/blackboxd
+Restart=on-failure
+RestartSec=5
+RuntimeDirectory=blackbox
+RuntimeDirectoryPreserve=yes
+# It installs packages, so the filesystem stays writable; the rest is closed off.
+PrivateTmp=yes
+ProtectHome=read-only
+ProtectClock=yes
+ProtectHostname=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+RestrictRealtime=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+[Install]
+WantedBy=multi-user.target

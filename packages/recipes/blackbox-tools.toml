@@ -1,0 +1,15 @@
+name = "blackbox-tools"
+version = "1.0.0"
+release = 2
+summary = "BlackBox OS engine, package manager, installer and command line"
+license = "GPL-3.0-or-later"
+url = "https://github.com/charanbalaji2005/BlackBox-Os"
+build = "script"
+makedepends = ["gcc", "sqlite", "zstd", "pkgconf"]
+depends = ["curl", "polkit", "rsync", "util-linux", "btrfs-progs", "cryptsetup"]
+network = true
+local = ["blackbox", "configs/root/usr/share/blackbox"]
+
+[script]
+build = "cd $L/blackbox && cargo test --release --locked -p blackbox-core -p blackbox-pkg -p blackbox-installer && cargo build --release --locked -p blackbox-pkg -p blackbox-engine -p blackbox-cli -p blackbox-installer"
+install = "cd $L/blackbox/target/release && for b in blackbox blackbox-pkg blackboxd blackbox-session blackbox-install; do install -Dm755 $b $D/usr/bin/$b; done"

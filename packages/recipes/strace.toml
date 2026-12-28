@@ -1,0 +1,20 @@
+name = "strace"
+version = "6.19"
+release = 1
+summary = "Shows what a program asks the kernel"
+license = "LGPL-2.1-or-later"
+url = "https://strace.io"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--disable-mpers",
+  "--disable-gcc-Werror",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "linux-headers"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/s/strace/strace_6.19+ds.orig.tar.xz"
+sha256 = "19c06861d428af6511d9b45af5855d8bee16cc9b99a092928066d4172102f8a6"
+
+[script]
+prepare = "cd $S; mkdir -p debian; touch debian/changelog.in; [ -f configure ] || ./bootstrap"

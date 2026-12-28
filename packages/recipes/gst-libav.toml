@@ -1,0 +1,15 @@
+name = "gst-libav"
+version = "1.28.2"
+release = 1
+summary = "Every format FFmpeg can play"
+license = "LGPL-2.1-or-later"
+build = "meson"
+configure = [
+  "-Dtests=disabled",
+  "-Ddoc=disabled",
+]
+makedepends = ["meson", "pkgconf", "ffmpeg", "gst-plugins-base"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/universe/g/gst-libav1.0/gst-libav1.0_1.28.2.orig.tar.xz"
+sha256 = "45ba65535870aa7c026119d2e90b35dc760e1cf6f50bffbfe8d71223a3043a4e"

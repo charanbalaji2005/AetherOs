@@ -1,0 +1,23 @@
+name = "ntfs-3g"
+version = "2022.10.3"
+release = 1
+summary = "Check, create and resize Windows file systems"
+license = "GPL-2.0-or-later"
+url = "https://github.com/tuxera/ntfs-3g/wiki"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--disable-ntfs-3g",
+  "--with-fuse=internal",
+  "--exec-prefix=/usr",
+  "--disable-ldconfig",
+  "--disable-plugins",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/n/ntfs-3g/ntfs-3g_2022.10.3.orig.tar.gz"
+sha256 = "8bd7749ea9d8534c9f0664d48b576e90b96d45ec8803c9427f6ffaa2f0dde299"
+
+[script]
+prepare = "cd $S; [ -f configure ] || NOCONFIGURE=1 autoreconf -fi"

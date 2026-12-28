@@ -1,6 +1,0 @@
-# Copy to /etc/aether/aether.toml to change, or use Aether Control.
-schema = 1
-check_updates = true                  # look once a day on mains power; never installs by itself
-snapshot_before_transactions = true   # needs Btrfs
-keep_snapshots = 10
-share_diagnostics = false             # opt-in; no collection server exists, nothing is sent

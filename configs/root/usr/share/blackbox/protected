@@ -1,0 +1,18 @@
+# Packages blackbox-pkg will never remove.
+blackbox-system
+blackbox-tools
+glibc
+bash
+coreutils
+systemd
+dbus
+linux
+util-linux
+gnome-shell
+gdm
+networkmanager
+polkit
+pam
+shadow
+grub
+dracut

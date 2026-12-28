@@ -1,0 +1,18 @@
+name = "fprintd"
+version = "1.94.5"
+release = 1
+summary = "Log in with a fingerprint"
+license = "GPL-2.0-or-later"
+build = "meson"
+configure = [
+  "-Dman=false",
+  "-Dgtk_doc=false",
+  "-Dpam=true",
+  "-Dpam_modules_dir=/usr/lib/security",
+  "-Dsystemd_system_unit_dir=/usr/lib/systemd/system",
+]
+makedepends = ["meson", "pkgconf", "libfprint", "pam", "polkit", "dbus", "systemd", "python", "python-gobject"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/f/fprintd/fprintd_1.94.5.orig.tar.bz2"
+sha256 = "597466f61fdd5bd1d8af4fe96d982eb07528d28e915200ad789279ed7d8dfb6d"

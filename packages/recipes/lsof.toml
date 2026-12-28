@@ -1,0 +1,20 @@
+name = "lsof"
+version = "4.99.4"
+release = 1
+summary = "Shows which program uses a file"
+license = "lsof"
+url = "https://github.com/lsof-org/lsof"
+build = "autotools"
+configure = [
+  "--disable-static",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "libtirpc"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/l/lsof/lsof_4.99.4+dfsg.orig.tar.xz"
+sha256 = "dc3e7f51cf03bc7fbcdd9e62d4a52825682092031bd1ae08b15fe7f4f582aebf"
+
+[script]
+prepare = '''
+cd $S; [ -f configure ] || autoreconf -fi; sed -i "s/soelim/cat/g" Makefile.am Makefile.in
+'''

@@ -1,0 +1,18 @@
+name = "ibus-m17n"
+version = "1.4.38"
+release = 1
+summary = "Typing for Indian and many other languages"
+license = "GPL-2.0-or-later"
+build = "autotools"
+configure = [
+  "--disable-static",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "ibus", "m17n-lib", "gtk4", "glib"]
+depends = ["ibus", "m17n-db"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/i/ibus-m17n/ibus-m17n_1.4.38.orig.tar.gz"
+sha256 = "d9819c47e2656a945c1b76c1660379c32ff531d40f7bb1eb76ea16af992db5d3"
+
+[script]
+prepare = "cd $S; [ -f configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi"

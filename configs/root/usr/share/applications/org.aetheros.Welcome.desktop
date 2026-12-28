@@ -1,9 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Welcome
-Comment=Set up AetherOS for you
-Exec=aether-welcome
-Icon=org.aetheros.Welcome
-Categories=GNOME;GTK;Settings;
-Keywords=setup;first;tour;onboarding;
-StartupNotify=true

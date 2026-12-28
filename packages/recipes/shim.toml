@@ -15,6 +15,6 @@ sha256 = "a79f0a9b89f3681ab384865b1a46ab3f79d88b11b4ca59aa040ab03fffae80a9"
 
 [script]
 build = '''
-cd $S; sed -i "s/--target efi-app/--output-target efi-app/" Makefile Make.defaults Make.rules; mkdir -p data; echo "shim.aetheros,1,AetherOS,shim,15.8,https://github.com/charanbalaji2005/AetherOs" > data/sbat.aetheros.csv; make -j$J ARCH=x86_64 DOS2UNIX=cp D2UFLAGS= DISABLE_REMOVABLE_LOAD_OPTIONS=y ENABLE_HTTPBOOT= shimx64.efi
+cd $S; sed -i "s/--target efi-app/--output-target efi-app/" Makefile Make.defaults Make.rules; mkdir -p data; echo "shim.blackbox,1,BlackBox OS,shim,15.8,https://github.com/charanbalaji2005/BlackBox-Os" > data/sbat.blackbox.csv; make -j$J ARCH=x86_64 DOS2UNIX=cp D2UFLAGS= DISABLE_REMOVABLE_LOAD_OPTIONS=y ENABLE_HTTPBOOT= shimx64.efi
 '''
-install = "install -Dm644 $S/shimx64.efi $D/usr/lib/aether/efi/shimx64.efi"
+install = "install -Dm644 $S/shimx64.efi $D/usr/lib/blackbox/efi/shimx64.efi"

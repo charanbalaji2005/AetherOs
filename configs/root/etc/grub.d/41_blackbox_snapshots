@@ -1,0 +1,16 @@
+#!/bin/sh
+# Start-up entries for recent snapshots. They run on a temporary writable layer,
+# so looking around cannot damage them; use "blackbox snapshot rollback" to keep one.
+set -e
+. /usr/share/grub/grub-mkconfig_lib
+[ "$(findmnt -no FSTYPE /)" = btrfs ] && [ -d /.snapshots ] || exit 0
+uuid=$(grub-probe --target=fs_uuid / 2>/dev/null || blkid -s UUID -o value "$(grub-probe --target=device /)")
+list=$(ls -1 /.snapshots 2>/dev/null | grep -E '^[0-9]+$' | sort -rn | head -8); [ -n "$list" ] || exit 0
+rel=$(make_system_path_relative_to_its_root /boot); shared=; [ "$(findmnt -nvo SOURCE /boot 2>/dev/null)" ] && shared=1
+echo "submenu 'BlackBox OS snapshots' --class blackbox {"
+for id in $list; do s=/.snapshots/$id; v=$(ls -1 "$s/usr/lib/modules" 2>/dev/null | sort -rV | head -1); [ -n "$v" ] || continue
+  if [ -n "$shared" ]; then k=$rel; [ -f "/boot/vmlinuz-$v" ] || continue; else k="/@snapshots/$id/boot"; [ -f "$s/boot/vmlinuz-$v" ] || continue; fi
+  d=$(sed -n 's/.*"description": "\(.*\)".*/\1/p' "/.snapshots/$id.json" 2>/dev/null | tr -d "'\\\\" | cut -c1-60)
+  echo "	menuentry 'Snapshot $id: $d' --class blackbox {"; prepare_grub_to_access_device "$(grub-probe --target=device /boot)" | sed 's/^/		/'
+  echo "		linux $k/vmlinuz-$v root=UUID=$uuid ro rootflags=subvol=@snapshots/$id systemd.volatile=overlay $GRUB_CMDLINE_LINUX $GRUB_CMDLINE_LINUX_DEFAULT"; echo "		initrd $k/initramfs-$v.img"; echo "	}"
+done; echo "}"

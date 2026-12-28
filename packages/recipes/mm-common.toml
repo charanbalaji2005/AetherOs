@@ -1,0 +1,14 @@
+name = "mm-common"
+version = "1.0.7"
+release = 1
+summary = "Build tools for the C++ libraries"
+license = "GPL-2.0-or-later"
+build = "meson"
+configure = [
+  "-Duse-network=false",
+]
+makedepends = ["meson", "python"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/universe/m/mm-common/mm-common_1.0.7.orig.tar.xz"
+sha256 = "494abfce781418259b1e9d8888c73af4de4b6f3be36cc75d9baa8baa0f2a7a39"

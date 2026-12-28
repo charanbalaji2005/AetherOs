@@ -1,0 +1,14 @@
+name = "btop"
+version = "1.4.6"
+release = 1
+summary = "Shows system load in the terminal"
+license = "Apache-2.0"
+build = "script"
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/universe/b/btop/btop_1.4.6.orig.tar.gz"
+sha256 = "4beb90172c6acaac08c1b4a5112fb616772e214a7ef992bcbd461453295a58be"
+
+[script]
+build = "cd $S; make -j$J PREFIX=/usr GPU_SUPPORT=false STRIP=false"
+install = "make -C $S PREFIX=/usr DESTDIR=$D GPU_SUPPORT=false install"

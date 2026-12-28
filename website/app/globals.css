@@ -1,0 +1,95 @@
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
+
+@theme {
+  --color-void: #080808;
+  --color-coal: #111111;
+  --color-card: #161616;
+  --color-line: #272727;
+  --color-mute: #a1a1aa;
+  --color-paper: #f7f6f3;
+  --color-rule: #d9d7d2;
+  --color-ink: #0b0b0b;
+  --color-soft: #55534f;
+  --font-head: "Geist Variable", "Geist", system-ui, sans-serif;
+  --font-sans: "Inter Variable", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+  --radius-md: 7px;
+  --radius-lg: 10px;
+}
+
+@property --spin { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+@keyframes spin-angle { to { --spin: 360deg; } }
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+@layer base {
+  * { border-color: var(--color-line); }
+  html { background: var(--color-void); color-scheme: dark; scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--color-void); color: #fff; font: 400 16px/1.6 var(--font-sans); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, h4 { font-family: var(--font-head); letter-spacing: -0.03em; line-height: 1.05; font-weight: 700; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button, a { -webkit-tap-highlight-color: transparent; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 3px; }
+  ::selection { background: #fff; color: #000; }
+  .paper ::selection { background: #000; color: #fff; }
+}
+
+@layer components {
+  .wrap { width: 100%; max-width: 1320px; margin-inline: auto; padding-inline: clamp(18px, 4.6vw, 64px); }
+  .band { padding-block: clamp(64px, 9vw, 132px); }
+  .paper { background: var(--color-paper); color: var(--color-ink); --color-line: var(--color-rule); --color-mute: var(--color-soft); --color-card: #fff; }
+  .paper * { border-color: var(--color-rule); }
+  .h1 { font-size: clamp(2.5rem, 6.2vw, 5rem); font-weight: 750; letter-spacing: -0.045em; line-height: 0.98; }
+  .h2 { font-size: clamp(2rem, 4.4vw, 3.5rem); letter-spacing: -0.04em; line-height: 1; }
+  .h3 { font-size: 1.3rem; letter-spacing: -0.02em; line-height: 1.2; font-weight: 650; }
+  .lead { font-size: clamp(1.05rem, 1.5vw, 1.25rem); line-height: 1.55; color: var(--color-mute); max-width: 60ch; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 0 24px; border-radius: var(--radius-md); font-weight: 600; font-family: var(--font-head); white-space: nowrap; transition: background .18s, color .18s, transform .18s; }
+  .btn:active { transform: translateY(1px); }
+  .btn-solid { background: #fff; color: #000; } .btn-solid:hover { background: #d9d9d9; }
+  .btn-line { box-shadow: inset 0 0 0 1.5px currentColor; } .btn-line:hover { background: rgb(255 255 255 / .1); }
+  .paper .btn-solid { background: #000; color: #fff; } .paper .btn-solid:hover { background: #2a2a2a; }
+  .paper .btn-line:hover { background: rgb(0 0 0 / .06); }
+  .link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; } .link:hover { text-decoration-thickness: 2px; }
+
+  /* Moving border: one light travelling round the edge */
+  .orbit { position: relative; padding: 1.5px; border-radius: 9px; display: inline-flex; background: conic-gradient(from var(--spin), #3a3a3a 0 68%, #fff 88%, #3a3a3a); animation: spin-angle 4s linear infinite; }
+
+  /* Glowing edge that follows the pointer; --mx and --my are set by GlowCard */
+  .glow { position: relative; background: var(--color-card); border-radius: var(--radius-lg); isolation: isolate; }
+  .glow::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; z-index: 1;
+    background: radial-gradient(260px circle at var(--mx, -300px) var(--my, -300px), #fff, transparent 70%), var(--color-line);
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+  .paper .glow::before { background: radial-gradient(260px circle at var(--mx, -300px) var(--my, -300px), #000, transparent 70%), var(--color-line); }
+
+  .shot { filter: grayscale(1) brightness(1.3) contrast(1.05); transition: filter .5s; }
+  a:hover > .shot, button:hover .shot, .shot:hover { filter: none; }
+  .noscroll { scrollbar-width: none; } .noscroll::-webkit-scrollbar { display: none; }
+
+  /* Documentation text */
+  .prose > * + * { margin-top: 1.1em; }
+  .prose h2 { font-size: 1.7rem; margin-top: 2.2em; } .prose h3 { font-size: 1.2rem; margin-top: 1.9em; letter-spacing: -0.015em; }
+  .prose p, .prose li { color: #cfcfd4; max-width: 72ch; } .prose strong { color: #fff; font-weight: 600; }
+  .prose ul { list-style: disc; padding-left: 1.3em; } .prose ol { list-style: decimal; padding-left: 1.4em; } .prose li + li { margin-top: .45em; } .prose li::marker { color: #777; }
+  .prose a { color: #fff; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #777; } .prose a:hover { text-decoration-color: #fff; }
+  .prose :not(pre) > code { font: .86em var(--font-mono); background: #1d1d1d; padding: .15em .4em; border-radius: 4px; color: #fff; overflow-wrap: anywhere; }
+  .prose td code { white-space: nowrap; overflow-wrap: normal !important; }
+  .prose blockquote { border: 1px solid var(--color-line); background: var(--color-coal); border-radius: var(--radius-lg); padding: 14px 18px; } .prose blockquote p { max-width: none; }
+
+  .tbl { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  .tbl th { text-align: left; font-weight: 600; font-family: var(--font-head); padding: 10px 16px 10px 0; border-bottom: 1px solid currentColor; vertical-align: bottom; }
+  .tbl td { padding: 13px 16px 13px 0; border-bottom: 1px solid var(--color-line); vertical-align: top; color: var(--color-mute); }
+  .tbl td:first-child { color: inherit; font-weight: 550; }
+  @media (max-width: 620px) {
+    .tbl.stack, .tbl.stack tbody { display: block; } .tbl.stack thead, .tbl.stack colgroup { display: none; } .tbl.stack tr { display: block; padding-block: 12px; border-bottom: 1px solid var(--color-line); }
+    .tbl.stack td { display: block; border: 0; padding: 2px 0; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

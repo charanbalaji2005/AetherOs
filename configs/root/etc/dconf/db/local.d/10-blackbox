@@ -1,0 +1,5 @@
+# Ctrl+Alt+T opens the terminal.
+[org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/blackbox-terminal]
+name='Terminal'
+binding='<Control><Alt>t'
+command='ptyxis --new-window'

@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<!DOCTYPE wallpapers SYSTEM "gnome-wp-list.dtd">
+<wallpapers>
+  <wallpaper deleted="false"><name>Obsidian</name><filename>/usr/share/backgrounds/blackbox/obsidian-light.xml</filename><filename-dark>/usr/share/backgrounds/blackbox/obsidian-dark.xml</filename-dark><options>zoom</options><shade_type>solid</shade_type><pcolor>#000000</pcolor></wallpaper>
+  <wallpaper deleted="false"><name>Aurora</name><filename>/usr/share/backgrounds/blackbox/aurora-light.xml</filename><filename-dark>/usr/share/backgrounds/blackbox/aurora-dark.xml</filename-dark><options>zoom</options><shade_type>solid</shade_type><pcolor>#000000</pcolor></wallpaper>
+  <wallpaper deleted="false"><name>Tide</name><filename>/usr/share/backgrounds/blackbox/tide-light.xml</filename><filename-dark>/usr/share/backgrounds/blackbox/tide-dark.xml</filename-dark><options>zoom</options><shade_type>solid</shade_type><pcolor>#000000</pcolor></wallpaper>
+  <wallpaper deleted="false"><name>Drift</name><filename>/usr/share/backgrounds/blackbox/drift-light.xml</filename><filename-dark>/usr/share/backgrounds/blackbox/drift-dark.xml</filename-dark><options>zoom</options><shade_type>solid</shade_type><pcolor>#000000</pcolor></wallpaper>
+</wallpapers>

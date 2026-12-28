@@ -1,5 +1,0 @@
-title = "Virtual machines"
-summary = "GNOME Boxes from Flathub, using the KVM support built into the AetherOS kernel."
-flatpaks = ["org.gnome.Boxes"]
-extra_download_mib = 700
-notes = "Needs a CPU with Intel VT-x or AMD-V enabled in the firmware settings."

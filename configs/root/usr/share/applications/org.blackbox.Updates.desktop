@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=BlackBox Updates
+Comment=Update the system
+Exec=blackbox-control --page updates
+Icon=org.blackbox.Updates
+Categories=GNOME;GTK;System;Settings;
+Keywords=update;upgrade;version;
+StartupNotify=true

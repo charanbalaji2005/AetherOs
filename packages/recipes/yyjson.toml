@@ -1,0 +1,14 @@
+name = "yyjson"
+version = "0.12.0"
+release = 1
+summary = "JSON library"
+license = "MIT"
+build = "cmake"
+configure = [
+  "-DBUILD_SHARED_LIBS=ON",
+]
+makedepends = ["cmake", "pkgconf"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/universe/y/yyjson/yyjson_0.12.0+ds.orig.tar.xz"
+sha256 = "40828f17feddccf475c164d1aa913476656b4263ab9896392106e4517d5b69dc"

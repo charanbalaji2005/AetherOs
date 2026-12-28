@@ -1,0 +1,17 @@
+[Unit]
+Description=Get the list of applications for the BlackBox Store
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=!/var/lib/flatpak/appstream/flathub/x86_64/active
+ConditionFileIsExecutable=/usr/bin/flatpak
+[Service]
+# "exec": the rest of the start-up does not wait for the download.
+Type=exec
+# The address and key of Flathub are in /etc/flatpak/remotes.d. Exit code 75 means "no connection yet": try again.
+ExecStart=/bin/sh -c 'sleep 15; flatpak update --system --appstream flathub || exit 75'
+SuccessExitStatus=75
+RestartForceExitStatus=75
+RestartSec=60
+Slice=blackbox-background.slice
+[Install]
+WantedBy=multi-user.target

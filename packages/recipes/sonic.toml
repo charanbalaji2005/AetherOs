@@ -1,0 +1,15 @@
+name = "sonic"
+version = "0.2.0"
+release = 1
+summary = "Speeds up speech"
+license = "Apache-2.0"
+url = "https://github.com/waywardgeek/sonic"
+build = "script"
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/s/sonic/sonic_0.2.0.orig.tar.gz"
+sha256 = "c7827ce576838467590ffa1f935fbe1049e896dfed6c515cf569ad3779c24085"
+
+[script]
+build = "cd $S; gcc $CFLAGS -fPIC -shared -Wl,-soname,libsonic.so.0 $LDFLAGS -o libsonic.so.0.2.0 sonic.c -lm"
+install = "cd $S; install -Dm755 libsonic.so.0.2.0 $D/usr/lib/libsonic.so.0.2.0; ln -s libsonic.so.0.2.0 $D/usr/lib/libsonic.so.0; ln -s libsonic.so.0 $D/usr/lib/libsonic.so; install -Dm644 sonic.h $D/usr/include/sonic.h"

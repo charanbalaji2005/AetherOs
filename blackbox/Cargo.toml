@@ -1,0 +1,26 @@
+[workspace]
+resolver = "2"
+members = ["core", "pkg", "engine", "cli", "installer", "apps"]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+
+[workspace.dependencies]
+blackbox-core = { path = "core" }
+blackbox-pkg = { path = "pkg" }
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.9"
+sha2 = "0.10"
+hex = "0.4"
+rustix = { version = "1", features = ["fs", "process", "system", "event", "thread", "mount"] }
+
+[profile.release]
+opt-level = 2
+lto = "thin"
+codegen-units = 4
+strip = true
+panic = "abort"

@@ -1,0 +1,13 @@
+name = "gnome-weather"
+version = "48.0"
+release = 1
+summary = "Weather"
+license = "GPL-2.0-or-later"
+build = "meson"
+makedepends = ["meson", "pkgconf", "gettext", "desktop-file-utils", "gjs", "gtk4", "libadwaita", "libgweather", "geoclue"]
+depends = ["gjs", "libgweather", "geoclue"]
+
+[[source]]
+url = "https://codeload.github.com/GNOME/gnome-weather/tar.gz/refs/tags/48.0"
+sha256 = "020df5ed05585a03ac4556e25b797a825f28d3a1b7059da8cda254710e32f16c"
+file = "gnome-weather-48.0.tar.gz"

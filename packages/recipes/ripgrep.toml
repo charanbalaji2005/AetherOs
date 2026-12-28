@@ -1,0 +1,16 @@
+name = "ripgrep"
+version = "15.1.0"
+release = 1
+summary = "Fast text search"
+license = "MIT"
+url = "https://github.com/BurntSushi/ripgrep"
+build = "script"
+network = true
+
+[[source]]
+url = "https://static.crates.io/crates/ripgrep/ripgrep-15.1.0.crate"
+sha256 = "f388c4955f85477c28a8667355819844a06614b083c23517f0e86bd1d6d82b73"
+
+[script]
+build = "cd $S; cargo build --release --locked"
+install = "install -Dm755 $S/target/release/rg $D/usr/bin/rg"

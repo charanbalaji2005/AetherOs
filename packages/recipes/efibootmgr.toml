@@ -14,6 +14,6 @@ sha256 = "2b195f912aa353f0d11f21f207684c91460fbc37f9a4f2673e63e5e32d108b10"
 
 [script]
 build = '''
-make -C $S EFIDIR=AetherOS EFI_LOADER=grubx64.efi sbindir=/usr/bin CFLAGS="-O2 -Wno-error"
+make -C $S EFIDIR=BlackBox EFI_LOADER=grubx64.efi sbindir=/usr/bin CFLAGS="-O2 -Wno-error"
 '''
-install = "make -C $S DESTDIR=$D EFIDIR=AetherOS EFI_LOADER=grubx64.efi sbindir=/usr/bin install"
+install = "make -C $S DESTDIR=$D EFIDIR=BlackBox EFI_LOADER=grubx64.efi sbindir=/usr/bin install"

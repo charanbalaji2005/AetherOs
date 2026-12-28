@@ -1,0 +1,5 @@
+# Files for compiling software (-dev) and additional documentation (-doc).
+name = "blackbox-extras"
+url = "https://github.com/charanbalaji2005/BlackBox-Os/releases/download/packages-extras"
+key = "/usr/share/blackbox/keys/blackbox.pub"
+enabled = true

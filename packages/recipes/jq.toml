@@ -1,0 +1,21 @@
+name = "jq"
+version = "1.8.1"
+release = 1
+summary = "Reads JSON data"
+license = "MIT"
+url = "https://jqlang.github.io/jq"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--with-oniguruma=/usr",
+  "--disable-docs",
+  "--disable-maintainer-mode",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "libonig"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/j/jq/jq_1.8.1.orig.tar.gz"
+sha256 = "51c4ec0913281d917f22a823d1ddcf17c9bc2be845fac987d5fe1d3ae78dd6a2"
+
+[script]
+prepare = "cd $S; [ -f configure ] || NOCONFIGURE=1 autoreconf -fi"

@@ -1,0 +1,13 @@
+name = "python-dasbus"
+version = "1.7"
+release = 1
+summary = "D-Bus for Python"
+license = "LGPL-2.1-or-later"
+url = "https://github.com/rhinstaller/dasbus"
+build = "python"
+makedepends = ["python-setuptools", "python-wheel"]
+depends = ["python-gobject"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/d/dasbus/dasbus_1.7.orig.tar.gz"
+sha256 = "442a8df9330d4f55704c92cbed066cf0918378418be89d6fff67721d3cba5590"

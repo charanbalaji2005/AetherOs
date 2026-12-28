@@ -1,0 +1,13 @@
+#!/bin/busybox sh
+/bin/busybox --install -s /bin; export PATH=/bin
+mount -t proc p /proc; mount -t sysfs s /sys; mount -t devtmpfs d /dev
+exec >/dev/ttyS0 2>&1
+echo "INIT $(uname -r)"; cat /proc/uptime
+ORDER=$(cat /proc/cmdline | tr ' ' '\n' | sed -n 's/^order=//p')
+g=$(ls /mods/*vboxguest.ko); 
+if [ "$ORDER" = early ]; then insmod $g; vbox-display & sleep 2; fi
+for f in /mods/*.ko; do [ $f = $g ] || insmod $f; done; 
+[ "$ORDER" = early ] || insmod $g
+sleep 1; dmesg | grep -iE "vmwgfx|vbox|drm" ; ls /dev/dri /dev/vboxguest
+kms &
+echo "OLD SERVICE"; vd-old & o=$!; cat /proc/uptime; sleep 45; kill $o; echo "NEW SERVICE"; vbox-display & cat /proc/uptime; while sleep 5; do :; done

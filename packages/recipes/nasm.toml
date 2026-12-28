@@ -1,0 +1,14 @@
+name = "nasm"
+version = "3.01"
+release = 1
+summary = "Assembler"
+license = "BSD-2-Clause"
+build = "autotools"
+makedepends = ["perl", "automake"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/universe/n/nasm/nasm_3.01.orig.tar.xz"
+sha256 = "b7324cbe86e767b65f26f467ed8b12ad80e124e3ccb89076855c98e43a9eddd4"
+
+[script]
+prepare = "cd $S; [ -f configure ] || sh autogen.sh || autoreconf -fi"

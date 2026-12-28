@@ -1,0 +1,9 @@
+node_modules
+.next
+out
+preview/dist
+data/docs.json
+data/docs-index.json
+data/map.json
+*.tsbuildinfo
+next-env.d.ts

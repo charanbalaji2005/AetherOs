@@ -1,0 +1,18 @@
+name = "gtkmm"
+version = "4.20.0"
+release = 1
+summary = "GTK for C++"
+license = "LGPL-2.1-or-later"
+url = "https://www.gtkmm.org/"
+build = "meson"
+configure = [
+  "-Dbuild-tests=false",
+  "-Dbuild-demos=false",
+  "-Dbuild-documentation=false",
+  "-Dmaintainer-mode=true",
+]
+makedepends = ["meson", "pkgconf", "gtk4", "glibmm", "pangomm", "cairomm", "perl", "m4", "mm-common", "perl-xml-parser"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/g/gtkmm4.0/gtkmm4.0_4.20.0.orig.tar.xz"
+sha256 = "71970fc68f0f288bda529bd68e265925092a88a7643508fe2e4d3c441804b981"

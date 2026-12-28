@@ -1,0 +1,18 @@
+name = "zephyr-terminal"
+version = "2.6.0"
+release = 1
+summary = "Zephyr Terminal: tabs, split panes, SSH and a command palette"
+license = "GPL-3.0-or-later"
+url = "https://github.com/charanbalaji2005/Zephyr"
+build = "cmake"
+configure = [
+  "-DZEPHYR_BUILD_GUI=ON",
+  "-DZEPHYR_BUILD_TESTS=ON",
+]
+makedepends = ["cmake", "pkgconf", "qt6-base", "qt6-svg"]
+depends = ["qt6-base", "qt6-svg", "openssh"]
+
+[[source]]
+url = "https://codeload.github.com/charanbalaji2005/Zephyr/tar.gz/965c62b15f5677998703f5d9ce9fef48980292dc"
+file = "zephyr-2.6.0-965c62b.tar.gz"
+sha256 = "0c03176042f8f73184c8c474fe530a80b8f0e26e2f68e42308825963a711bac2"

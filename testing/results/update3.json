@@ -1,0 +1,127 @@
+[
+ {
+  "test": "live: starts from UEFI with no failed services",
+  "ok": true,
+  "detail": "running"
+ },
+ {
+  "test": "live: identifies as BlackBox OS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "test": "live: kernel mitigations active",
+  "ok": true,
+  "detail": "gather_data_sampling:Not affected\nghostwrite:Not affected\nindirect_target_selection:Mitigation: Aligned branch/return thunks\nitlb_multihit:KVM: Mitigation: VMX unsupported\nl1tf:Mitigation: PTE Inversion\nmds:Vulnerable: Clear CPU buffers attempted, no microcode; SMT Host state unknown\nmeltdown:Mitigation: PTI\nmmio_stale_data:Not affected\nold_microcode:Not affected\nreg_file_data_sampling:Not affected\nretbleed:Not affected\nspec_rstack_overflow:Not affected\nspec_store_bypass:Vulnerable\nspectre_v1:Mitigation: usercopy/swapgs barriers and __user pointer sanitization\nspectre_v2:Mitigation: Retpolines; STIBP: disabled; RSB filling; PBRSB-eIBRS: Not affected; BHI: Retpoline\nsrbds:Not affected\ntsa:Not affected\ntsx_async_abort:Not affected\nvmscape:Not affected\nBOOT_IMAGE=/boot/vmlinuz root=live:CDLABEL=BLACKBOX_LIVE rd.live.image rd.overlay=1 quiet splash\n0"
+ },
+ {
+  "test": "live: AppArmor on",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "test": "live: firewall loaded",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "test": "live: root is locked",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "test": "live: engine running and profile chosen",
+  "ok": true,
+  "detail": "BlackBox OS 1.0\n  Profile        balanced - Best fit for this computer\n  CPU heat       no sensor\n  Memory         0.7 of 3.8 GiB in use\n  Swap           0.0 of 1.9 GiB in use\n  Memory wait    0.0% of the last 10 s"
+ },
+ {
+  "test": "live: compressed swap active",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "test": "live: network up",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "test": "live: GNOME Shell session running",
+  "ok": true,
+  "detail": "902 /usr/bin/gnome-shell --mode=user\n972 /usr/lib/gnome-shell/gnome-shell-calendar-server"
+ },
+ {
+  "test": "live: pipewire.service active",
+  "ok": true,
+  "detail": "active"
+ },
+ {
+  "test": "live: wireplumber.service active",
+  "ok": true,
+  "detail": "active"
+ },
+ {
+  "test": "live: blackbox-session.service active",
+  "ok": true,
+  "detail": "active"
+ },
+ {
+  "test": "live: Wayland session",
+  "ok": true,
+  "detail": "Type=wayland"
+ },
+ {
+  "test": "live: sound card available",
+  "ok": true,
+  "detail": "PipeWire 'pipewire-0' [1.6.2, live@blackbox, cookie:2886494498]\n \u2514\u2500 Clients:\n        32. pipewire                            [1.6.2, live@blackbox, pid:1170]\n        33. WirePlumber                         [1.6.2, live@blackbox, pid:1169]\n        34. GNOME Volume Control Media Keys     [1.6.2, live@blackbox, pid:1021]\n        47. WirePlumber [export]                [1.6.2, live@blackbox, pid:1169]\n        58. gnome-shell                         [1.6.2, live@blackbox, pid:902]\n        59. GNOME Shell Volume Control          [1.6.2, live@blackbox, pid:902]\n        60. xdg-desktop-portal                  [1.6.2, live@blackbox, pid:1334]\n        61. wpctl                               [1.6.2, live@blackbox, pid:2389]\n\nAudio\n \u251c\u2500 Devices:\n \u2502      48. Built-in Audio                      [alsa]\n \u2502  \n \u251c\u2500 Sinks:\n \u2502  *   55. Built-in Audio Analog Stereo        [vol: 0.40]\n \u2502  \n \u251c\u2500 Sources:\n \u2502  *   56. Built-in Audio Analog Stereo        [vol: 1.00]\n \u2502  \n \u251c\u2500 Filters:\n \u2502  \n \u2514\u2500 Streams:\n\nVideo\n \u251c\u2500 Devices:\n \u2502  \n \u251c\u2500 Sinks:\n \u2502  \n \u251c\u2500 Sources:\n \u2502  \n \u251c\u2500 Filters:\n \u2502  \n \u2514\u2500 Streams:\n\nSettings\n \u2514\u2500 Default Configured Devices:"
+ },
+ {
+  "test": "live: boot time and memory recorded",
+  "ok": true,
+  "detail": "Startup finished in 3.034s (kernel) + 26.568s (initrd) + 1min 55.584s (userspace) = 2min 25.186s \ngraphical.target reached after 1min 55.581s in userspace.\nMem:            3918         796        2379          41        1091        3122"
+ },
+ {
+  "test": "live: a second account can run programs",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "test": "live: another user cannot install packages",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "test": "live: another user cannot change settings",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "test": "live: another user cannot run the installer",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "test": "live: another user cannot use sudo",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "test": "bios: installs",
+  "ok": true,
+  "detail": "Box OS\",\"percent\":66}\n{\"message\":\"Copying BlackBox OS\",\"percent\":67}\n{\"message\":\"Copying BlackBox OS\",\"percent\":68}\n{\"message\":\"Copying BlackBox OS\",\"percent\":69}\n{\"message\":\"Copying BlackBox OS\",\"percent\":70}\n{\"message\":\"Copying BlackBox OS\",\"percent\":71}\n{\"message\":\"Copying BlackBox OS\",\"percent\":72}\n{\"message\":\"Copying BlackBox OS\",\"percent\":73}\n{\"message\":\"Copying BlackBox OS\",\"percent\":74}\n{\"message\":\"Copying BlackBox OS\",\"percent\":75}\n{\"message\":\"Copying BlackBox OS\",\"percent\":76}\n{\"message\":\"Copying BlackBox OS\",\"percent\":77}\n{\"message\":\"Copying BlackBox OS\",\"percent\":78}\n{\"message\":\"Configuring\",\"percent\":80}\n{\"message\":\"Creating your account\",\"percent\":84}\n{\"message\":\"Building the startup image\",\"percent\":87}\n{\"message\":\"Installing the boot loader\",\"percent\":94}\n{\"message\":\"Checking the result\",\"percent\":97}\n{\"message\":\"BlackBox OS is installed\",\"percent\":100}\n{\"done\":true}\nrc=0"
+ },
+ {
+  "test": "bios: starts from its own disk with no failed services",
+  "ok": true,
+  "detail": "running"
+ },
+ {
+  "test": "bios: account, name and time zone set; live leftovers gone",
+  "ok": true,
+  "detail": "testbox\nuid=1000(asha) gid=1000(asha) groups=1000(asha),998(wheel)\n/home/asha\n1\n../usr/share/zoneinfo/Asia/Kolkata\nnotlive"
+ },
+ {
+  "test": "bios: shuts down cleanly",
+  "ok": true,
+  "detail": ""
+ }
+]

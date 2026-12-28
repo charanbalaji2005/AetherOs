@@ -1,5 +1,5 @@
 name = "netavark"
-version = "2.1.0"
+version = "2.1.1"
 release = 1
 summary = "Container networks"
 license = "Apache-2.0"

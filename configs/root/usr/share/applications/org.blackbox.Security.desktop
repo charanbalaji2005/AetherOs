@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=BlackBox Security
+Comment=Firewall, encryption and protection
+Exec=blackbox-control --page security
+Icon=org.blackbox.Security
+Categories=GNOME;GTK;System;Settings;
+Keywords=firewall;security;privacy;encryption;
+StartupNotify=true

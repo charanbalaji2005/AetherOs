@@ -1,8 +1,0 @@
-// Only on the live drive: its user may run the installer and connect to networks
-// without a password, because the live account has none. The installer deletes
-// this file from the installed system.
-polkit.addRule(function(action, subject) {
-    if (subject.user !== "live" || !subject.active || !subject.local) return polkit.Result.NOT_HANDLED;
-    if (action.id === "org.freedesktop.policykit.exec" && action.lookup("program") === "/usr/bin/aether-install") return polkit.Result.YES;
-    if (action.id.indexOf("org.freedesktop.NetworkManager.") === 0) return polkit.Result.YES;
-});

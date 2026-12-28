@@ -2,3 +2,5 @@ out/
 target/
 __pycache__/
 *.apkg
+node_modules/
+.next/

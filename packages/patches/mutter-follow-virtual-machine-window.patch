@@ -1,0 +1,74 @@
+--- a/src/backends/meta-monitor-manager.c
++++ b/src/backends/meta-monitor-manager.c
+@@ -123,6 +123,9 @@
+   uint32_t backlight_serial;
+ 
+   gboolean power_save_inhibit_orientation_tracking;
++
++  /* The sizes a virtual machine's host asked for last. */
++  char *host_sizes;
+ } MetaMonitorManagerPrivate;
+ 
+ G_DEFINE_TYPE_WITH_PRIVATE (MetaMonitorManager, meta_monitor_manager,
+@@ -680,6 +683,40 @@
+   meta_monitors_config_set_parent_config (config, base_config);
+ }
+ 
++/* In a virtual machine the preferred mode is the size of the window on the host. When it changes, the
++ * current configuration must not be kept, although its mode is often still listed: virtual graphics
++ * cards also offer the usual sizes. A size chosen in Settings stays until the window changes. */
++static gboolean
++host_asked_for_other_sizes (MetaMonitorManager *manager)
++{
++  MetaMonitorManagerPrivate *priv =
++    meta_monitor_manager_get_instance_private (manager);
++  g_autoptr (GString) sizes = g_string_new (NULL);
++  gboolean changed;
++  GList *l;
++
++  if (!meta_monitor_manager_has_hotplug_mode_update (manager))
++    return FALSE;
++
++  for (l = manager->monitors; l; l = l->next)
++    {
++      MetaMonitorMode *mode = meta_monitor_get_preferred_mode (l->data);
++      int width = 0, height = 0;
++
++      if (mode)
++        meta_monitor_mode_get_resolution (mode, &width, &height);
++      g_string_append_printf (sizes, "%s:%dx%d ",
++                              meta_monitor_get_connector (l->data),
++                              width, height);
++    }
++
++  changed = g_strcmp0 (priv->host_sizes, sizes->str) != 0;
++  g_free (priv->host_sizes);
++  priv->host_sizes = g_strdup (sizes->str);
++
++  return changed;
++}
++
+ MetaMonitorsConfig *
+ meta_monitor_manager_ensure_configured (MetaMonitorManager *manager)
+ {
+@@ -749,6 +786,12 @@
+   previous_config =
+     meta_monitor_config_manager_get_previous (manager->config_manager);
+ 
++  if (host_asked_for_other_sizes (manager))
++    {
++      current_config = NULL;
++      previous_config = NULL;
++    }
++
+   if (current_config)
+     existing_configs = g_list_append (existing_configs, current_config);
+   if (previous_config)
+@@ -1409,6 +1452,7 @@
+     meta_monitor_manager_get_instance_private (manager);
+ 
+   g_list_free_full (manager->logical_monitors, g_object_unref);
++  g_free (priv->host_sizes);
+ 
+   g_warn_if_fail (!priv->virtual_monitors);
+ 

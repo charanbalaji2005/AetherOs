@@ -1,0 +1,21 @@
+name = "ibus-libpinyin"
+version = "1.16.5"
+release = 1
+summary = "Typing for Chinese"
+license = "GPL-3.0-or-later"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--disable-opencc",
+  "--disable-lua-extension",
+  "--disable-cloud-input-mode",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "ibus", "libpinyin", "sqlite", "python"]
+depends = ["ibus", "python"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/i/ibus-libpinyin/ibus-libpinyin_1.16.5.orig.tar.gz"
+sha256 = "cc652d48e68b8b03afc5e9e08509676aee89f9d492b9a3897cd028bcc800ce31"
+
+[script]
+prepare = "cd $S; [ -f configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi"

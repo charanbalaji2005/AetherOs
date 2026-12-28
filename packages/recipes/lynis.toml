@@ -1,0 +1,14 @@
+name = "lynis"
+version = "3.1.6"
+release = 1
+summary = "Checks this computer for weak settings"
+license = "GPL-3.0-only"
+build = "script"
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/universe/l/lynis/lynis_3.1.6.orig.tar.gz"
+sha256 = "0513f62ba5ab615c4333827b804237d58cf7bd623d09e1b4918d3fc85f08fc70"
+
+[script]
+build = ":"
+install = "cd $S; install -Dm755 lynis $D/usr/bin/lynis; mkdir -p $D/usr/share/lynis $D/etc/lynis $D/usr/share/man/man8; cp -r include plugins db $D/usr/share/lynis/; install -m644 default.prf $D/etc/lynis/; install -m644 lynis.8 $D/usr/share/man/man8/"

@@ -1,0 +1,14 @@
+name = "blackbox-desktop"
+version = "1.0.0"
+release = 1
+summary = "Everything that belongs to the BlackBox OS desktop"
+license = "CC0-1.0"
+build = "script"
+makedepends = ["bash"]
+depends = ["gnome-shell", "gdm", "gnome-session", "gnome-settings-daemon", "gnome-control-center", "mutter", "xwayland", "mesa", "vulkan-loader", "networkmanager-openvpn", "pipewire", "wireplumber", "rtkit", "bluez", "cups", "power-profiles-daemon", "upower", "udisks", "gvfs", "gnome-keyring", "accountsservice", "geoclue", "nautilus", "localsearch", "gnome-text-editor", "gnome-calculator", "loupe", "baobab", "gnome-disk-utility", "gnome-logs", "gnome-font-viewer", "flatpak", "dnf", "xdg-desktop-portal", "xdg-desktop-portal-gnome", "xdg-desktop-portal-gtk", "xdg-user-dirs", "xdg-utils", "adwaita-icon-theme", "adwaita-fonts", "noto-fonts", "plymouth", "ibus", "tecla", "git", "gst-plugins-base", "alsa-ucm-conf", "sound-theme-freedesktop", "avahi", "cups-filters", "papers", "iio-sensor-proxy", "switcheroo-control", "exfatprogs", "dnsmasq", "gst-plugins-good", "gst-plugins-bad", "gst-libav", "gst-plugin-dav1d", "gst-plugin-gtk4", "gnome-snapshot", "showtime", "orca", "speech-dispatcher", "espeak-ng", "ibus-m17n", "ibus-hangul", "ibus-libpinyin", "ibus-anthy", "fprintd", "fwupd", "samba-client", "open-vm-tools", "floorp", "zsh", "wget", "vim", "htop", "btop", "fastfetch", "tree", "jq", "zip", "unzip", "tmux", "lsof", "ripgrep", "distrobox", "ptyxis", "gnome-system-monitor", "gnome-characters", "gnome-clocks", "gnome-weather", "gnome-calendar", "gnome-contacts", "gnome-maps", "gnome-tweaks", "file-roller", "simple-scan", "gnome-sound-recorder", "zephyr-terminal", "vbox-display", "nmap", "tcpdump", "iperf3", "mtr", "traceroute", "whois", "ethtool", "socat", "strace", "lynis", "bind-utils", "parted", "testdisk", "smartmontools", "nvme-cli", "hdparm", "ddrescue", "ncdu", "podman", "kubectl", "distrobox", "gcc", "make", "cmake", "pkgconf", "manuals"]
+nosplit = true
+
+[script]
+install = '''
+mkdir -p $D/usr/share/doc/blackbox-desktop; echo "Depends on every part of the desktop, so that updates can add new ones." > $D/usr/share/doc/blackbox-desktop/README
+'''

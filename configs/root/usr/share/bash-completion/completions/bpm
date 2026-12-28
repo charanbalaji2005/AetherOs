@@ -1,0 +1,6 @@
+_bpm() {
+  local cur=${COMP_WORDS[COMP_CWORD]} cmd=${COMP_WORDS[1]}
+  if [ "$COMP_CWORD" = 1 ]; then COMPREPLY=($(compgen -W "install remove upgrade refresh search info list files owner history undo autoremove verify clean repair" -- "$cur")); return; fi
+  case $cmd in install|info) COMPREPLY=($(compgen -W "$(blackbox-pkg search 2>/dev/null | cut -d' ' -f1)" -- "$cur"));; remove|files) COMPREPLY=($(compgen -W "$(blackbox-pkg list 2>/dev/null | cut -d' ' -f1)" -- "$cur"));; owner) COMPREPLY=($(compgen -f -- "$cur"));; esac
+}
+complete -F _bpm bpm blackbox-pkg

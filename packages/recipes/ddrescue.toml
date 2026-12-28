@@ -1,0 +1,16 @@
+name = "ddrescue"
+version = "1.30"
+release = 1
+summary = "Copies a failing drive"
+license = "GPL-2.0-or-later"
+build = "script"
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/universe/g/gddrescue/gddrescue_1.30.orig.tar.gz"
+sha256 = "d01c9ff0599a13d10261c9b435333cc4aaff016be226788cfe515329c221789a"
+
+[script]
+build = '''
+cd $S; ./configure --prefix=/usr CXXFLAGS="$CXXFLAGS"; make -j$J
+'''
+install = "make -C $S DESTDIR=$D install-bin install-man"

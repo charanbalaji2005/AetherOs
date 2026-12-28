@@ -1,5 +1,7 @@
 # Moving from AetherOS 1.0
 
+> BlackBox OS was called AetherOS until December 2026. This document describes the earlier versions under their old name. BlackBox OS 1.0 follows AetherOS 2.1.
+
 Version 1.0 was a Fedora 40 remix. Version 2.0 is a different system built from source, so there is no in-place upgrade. Back up your home folder, install 2.0, and copy your files back. Do not copy `~/.config` as a whole: the Hyprland, Waybar and SDDM settings in it are not used.
 
 ## Where each feature went

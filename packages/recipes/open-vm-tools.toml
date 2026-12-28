@@ -1,0 +1,51 @@
+name = "open-vm-tools"
+version = "13.0.10"
+release = 1
+summary = "VMware guest tools"
+license = "LGPL-2.1-only AND GPL-2.0-only"
+url = "https://github.com/vmware/open-vm-tools"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--without-x",
+  "--without-gtk2",
+  "--without-gtk3",
+  "--without-gtkmm",
+  "--without-gtkmm3",
+  "--without-kernel-modules",
+  "--without-xmlsec1",
+  "--disable-containerinfo",
+  "--without-dnet",
+  "--without-icu",
+  "--disable-tests",
+  "--without-pam",
+  "--disable-vgauth",
+  "--enable-resolutionkms",
+  "--disable-deploypkg",
+  "--with-udev-rules-dir=/usr/lib/udev/rules.d",
+  "--disable-grabbitmqproxy",
+  "--disable-servicediscovery",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "glib", "libdrm", "systemd", "fuse3", "libtirpc", "rpcsvc-proto", "linux-headers"]
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/o/open-vm-tools/open-vm-tools_13.0.10.orig.tar.xz"
+sha256 = "90f09355e93b6248cc9a62d70ab5ac7d9c0a696313295c325d3acccfdd75a7bf"
+
+[script]
+prepare = '''
+cd $S; if [ -d open-vm-tools ]; then cp -a open-vm-tools/. .; fi; sed -i "s/ -Werror\b//; s/-Werror\$//" configure.ac; sed -i "/^#include .*glib.h/a #undef g_free" lib/rpcChannel/glib_stubs.c; autoreconf -fi
+'''
+post = '''
+mkdir -p $D/usr/lib/systemd/system; cat > $D/usr/lib/systemd/system/vmtoolsd.service <<'EOF'
+[Unit]
+Description=VMware guest tools
+ConditionVirtualization=vmware
+After=display-manager.service
+[Service]
+ExecStart=/usr/bin/vmtoolsd
+TimeoutStopSec=5
+[Install]
+WantedBy=multi-user.target
+EOF
+'''

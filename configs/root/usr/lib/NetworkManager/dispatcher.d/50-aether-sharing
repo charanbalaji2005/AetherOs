@@ -1,9 +1,0 @@
-#!/bin/sh
-# Let the firewall pass traffic from a hotspot or shared cable while it is on.
-[ -n "$1" ] || exit 0
-nft list table inet aether >/dev/null 2>&1 || exit 0
-case $2 in
-  up) [ "$(nmcli -g ipv4.method connection show uuid "$CONNECTION_UUID" 2>/dev/null)" = shared ] && nft add element inet aether shared "{ \"$1\" }";;
-  down) nft delete element inet aether shared "{ \"$1\" }" 2>/dev/null;;
-esac
-exit 0

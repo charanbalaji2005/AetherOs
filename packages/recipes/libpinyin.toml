@@ -1,0 +1,20 @@
+name = "libpinyin"
+version = "2.10.3"
+release = 1
+summary = "Chinese typing library"
+license = "GPL-3.0-or-later"
+build = "autotools"
+configure = [
+  "--disable-static",
+  "--with-dbm=KyotoCabinet",
+  "--enable-libzhuyin",
+]
+makedepends = ["pkgconf", "automake", "libtool", "gettext", "kyotocabinet", "glib"]
+jobs = 1
+
+[[source]]
+url = "http://archive.ubuntu.com/ubuntu/pool/main/libp/libpinyin/libpinyin_2.10.3.orig.tar.gz"
+sha256 = "3fe786ff2c2059bdbdf9d8d752db691a516a941a977521955fe0af3f0b4db299"
+
+[script]
+prepare = "cd $S; [ -f configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi"
