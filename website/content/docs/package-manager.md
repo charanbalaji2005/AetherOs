@@ -4,17 +4,17 @@ summary: Install, search, verify and undo
 group: System
 order: 5
 ---
-`aether-pkg` is the package manager, written in Rust for this system. You normally use it through the `aether` command.
+`blackbox-pkg` is the package manager, written in Rust for this system. You normally use it through the `blackbox` command.
 
 ## Everyday commands
 
 ```bash
-aether search editor       # look for a package
-aether info gcc            # version, licence and dependencies
-aether install gcc         # install
-aether remove gcc          # remove
-aether owner /usr/bin/gcc  # which package a file belongs to
-aether verify              # check installed files against their checksums
+blackbox search editor       # look for a package
+blackbox info gcc            # version, licence and dependencies
+blackbox install gcc         # install
+blackbox remove gcc          # remove
+blackbox owner /usr/bin/gcc  # which package a file belongs to
+blackbox verify              # check installed files against their checksums
 ```
 
 ## What happens during a change
@@ -29,16 +29,16 @@ A failure at any step puts everything back. If power is lost, the next run reads
 
 ## Settings you edited
 
-Files in `/etc` that you changed are kept. The new version is saved beside yours as `NAME.aethernew`.
+Files in `/etc` that you changed are kept. The new version is saved beside yours as `NAME.blackboxnew`.
 
 ## Add another repository
 
-Put the repository's public key in `/usr/share/aether/keys/`, then create `/etc/aether/repositories.d/myrepo.toml`:
+Put the repository's public key in `/usr/share/blackbox/keys/`, then create `/etc/blackbox/repositories.d/myrepo.toml`:
 
 ```toml
 name = "myrepo"
-url = "https://example.com/aether"
-key = "/usr/share/aether/keys/myrepo.pub"
+url = "https://example.com/blackbox"
+key = "/usr/share/blackbox/keys/myrepo.pub"
 priority = 10        # above the official repository (0)
 ```
 

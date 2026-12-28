@@ -4,7 +4,7 @@ summary: What Lite, Balanced and Performance change
 group: System
 order: 6
 ---
-A service called `aetherd` picks the highest profile the hardware can sustain. You can [try its rules](/performance) on this site.
+A service called `blackboxd` picks the highest profile the hardware can sustain. You can [try its rules](/performance) on this site.
 
 ## The three profiles
 
@@ -21,9 +21,9 @@ Compressed swap is never larger than 8 GB.
 ## Choose one
 
 ```bash
-aether profile               # what is chosen, what is in force, and why
-aether profile performance
-aether profile auto          # let the system decide again
+blackbox profile               # what is chosen, what is in force, and why
+blackbox profile performance
+blackbox profile auto          # let the system decide again
 ```
 
 The Power Mode switch in GNOME's Quick Settings does the same. Your choice overrides everything except overheating.
@@ -39,8 +39,8 @@ The Power Mode switch in GNOME's Quick Settings does the same. Your choice overr
 Copy the defaults, then edit your copy:
 
 ```bash
-sudo mkdir -p /etc/aether
-sudo cp /usr/share/aether/defaults/performance.toml /etc/aether/
+sudo mkdir -p /etc/blackbox
+sudo cp /usr/share/blackbox/defaults/performance.toml /etc/blackbox/
 ```
 
 ```toml
@@ -50,4 +50,4 @@ cool_celsius = 75.0
 low_battery_percent = 20
 ```
 
-To change what a profile does, copy its file from `/usr/share/aether/profiles/` to `/etc/aether/profiles.d/`.
+To change what a profile does, copy its file from `/usr/share/blackbox/profiles/` to `/etc/blackbox/profiles.d/`.

@@ -1,4 +1,4 @@
-/** The rules from aether/core/src/profile.rs in the operating system, rewritten in TypeScript for the demo. */
+/** The rules from blackbox/core/src/profile.rs in the operating system, rewritten in TypeScript for the demo. */
 export type Level = "Lite" | "Balanced" | "Performance";
 export type Machine = { memory: number; threads: number; disk: "NVMe" | "SSD" | "HDD"; vm: boolean; mains: boolean; battery: number; heat: number };
 

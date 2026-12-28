@@ -22,7 +22,7 @@ export function FeaturesPage() {
       <Section tone="paper" title="Desktop experience" lead={<p>One desktop, maintained and tested, instead of several half-finished ones.</p>}>
         <div className="grid items-start gap-10 lg:grid-cols-[1.4fr_1fr] [&>*]:min-w-0">
           <img src={asset("/img/screen-files.webp")} alt="GNOME Files on the BlackBox OS test image" className="shot w-full rounded-lg" />
-          <Rows items={[{ t: "Built in", d: "Files, Settings, Software, Console, text editor, calculator, image viewer, PDF viewer, disk tools and logs." }, { t: "Add the rest", d: "GNOME Software installs apps from Flathub, including several web browsers." }, { t: "Works offline", d: "Welcome, settings and recovery need no internet connection." }]} />
+          <Rows items={[{ t: "Built in", d: "Files, Settings, BlackBox Store, the Floorp browser, two terminals, text editor, calculator, image viewer, PDF viewer, disk tools and logs." }, { t: "Add the rest", d: "BlackBox Store installs apps from Flathub, including more web browsers." }, { t: "Works offline", d: "Welcome, settings and recovery need no internet connection." }]} />
         </div>
       </Section>
       <Section title="Adaptive engine" lead={<p>Lite, Balanced and Performance change power, compressed swap, animations and background work together.</p>}>
@@ -57,7 +57,7 @@ function Detail({ p, go }: { p: Pkg; go: (n: string) => void }) {
       <dl className="border-t border-line">{[["Version", p.v], ["Licence", p.l], ["Category", p.c], ["Build system", p.b]].map(([a, b]) => <div key={a} className="flex justify-between gap-6 border-b border-line py-2.5"><dt className="text-mute">{a}</dt><dd className="break-words text-right">{b}</dd></div>)}</dl>
       <div><h3 className="h3">Needed to build or run</h3>{chips(needs)}</div>
       <div><h3 className="h3">Used by</h3>{chips(users)}</div>
-      <CodeBlock code={`aether install ${p.n}`} title="Install, once the online repository is open" />
+      <CodeBlock code={`blackbox install ${p.n}`} title="Install, once the online repository is open" />
       <p className="flex flex-wrap gap-5"><a className="link" href={`${REPO}/blob/main/packages/recipes/${p.n}.toml`}>Read the recipe</a>{p.u && <a className="link" href={p.u}>Project website</a>}</p>
     </div>
   );
@@ -91,7 +91,7 @@ export function PackagesPage() {
       </section>
       <PkgModal p={cur} close={() => setOpen(null)} go={setOpen} />
       <Section split title="Dependencies" lead={<p>You rarely need to think about them.</p>}>
-        <Rows items={[{ t: "Found automatically", d: <>A program that needs <code className="font-mono text-white">libz.so.1</code> depends on that library, and the <code className="font-mono text-white">zlib</code> package provides it.</> }, { t: "Split for you", d: "Headers go to a package ending in -dev, manuals to one ending in -doc." }, { t: "Not open yet", d: <>The online repository has not been published, so <code className="font-mono text-white">aether install</code> has nothing to download today. <Link href="/status" className="text-white">Check the status.</Link></> }]} />
+        <Rows items={[{ t: "Found automatically", d: <>A program that needs <code className="font-mono text-white">libz.so.1</code> depends on that library, and the <code className="font-mono text-white">zlib</code> package provides it.</> }, { t: "Split for you", d: "Headers go to a package ending in -dev, manuals to one ending in -doc." }, { t: "Not open yet", d: <>The online repository has not been published, so <code className="font-mono text-white">blackbox install</code> has nothing to download today. <Link href="/status" className="text-white">Check the status.</Link></> }]} />
       </Section>
       <NextStep title="Missing a package?" lead="Write a recipe. It is one short TOML file." href="/docs/package-recipes" label="Learn to write a recipe" more={{ href: REPO, label: "Open the source" }} />
     </>
@@ -108,7 +108,7 @@ function PkgModal({ p, close, go }: { p?: Pkg; close: () => void; go: (n: string
 /* ---------- Hardware ---------- */
 export function HardwarePage() {
   const st = { tested: "Tested in a VM", inc: "Included, untested", no: "Not supported" };
-  const rows: [string, string, string][] = [["64-bit Intel and AMD processors", st.tested, "The only supported architecture. There is no ARM version."], ["UEFI and BIOS start-up", st.tested, "Both start from the same ISO."], ["Software and virtual graphics", st.tested, "The desktop has been seen working with software rendering."], ["Intel and AMD graphics", st.inc, "Open drivers from Mesa and the kernel."], ["NVIDIA RTX, GTX 16 and newer", st.inc, "NVIDIA’s driver is packaged and its modules match the kernel. No card was available to test."], ["Older NVIDIA cards", st.inc, "The open nouveau driver."], ["Wi-Fi and Bluetooth", st.inc, "Common drivers and firmware are on the image."], ["Laptop keys, sensors, touchpads", st.inc, "Drivers for Samsung, LG, Sony and Surface laptops were added in 2.1."], ["Network printers", st.tested, "Printers with AirPrint or IPP Everywhere are found by themselves."], ["Fingerprint login", st.no, "Not packaged yet."], ["AMD ROCm", st.no, "Not packaged yet."]];
+  const rows: [string, string, string][] = [["64-bit Intel and AMD processors", st.tested, "The only supported architecture. There is no ARM version."], ["UEFI and BIOS start-up", st.tested, "Both start from the same ISO."], ["Software and virtual graphics", st.tested, "The desktop has been seen working with software rendering."], ["Intel and AMD graphics", st.inc, "Open drivers from Mesa and the kernel."], ["NVIDIA RTX, GTX 16 and newer", st.inc, "NVIDIA’s driver is packaged and its modules match the kernel. No card was available to test."], ["Older NVIDIA cards", st.inc, "The open nouveau driver."], ["Wi-Fi and Bluetooth", st.inc, "Common drivers and firmware are on the image."], ["Laptop keys, sensors, touchpads", st.inc, "Drivers for Samsung, LG, Sony and Surface laptops are included."], ["Network printers", st.tested, "Printers with AirPrint or IPP Everywhere are found by themselves."], ["Fingerprint login", st.inc, "The service is on the image. No reader was available to test."], ["AMD ROCm", st.no, "Not packaged yet."]];
   return (
     <>
       <PageHero title="Built for your hardware." lead={<p>What BlackBox OS needs, which drivers it includes, and what nobody has tried yet.</p>}><Link href="/docs/contributing" className="btn btn-solid">Test your computer</Link></PageHero>
@@ -116,7 +116,7 @@ export function HardwarePage() {
         <table className="tbl stack"><thead><tr><th>Device</th><th>State</th><th>Details</th></tr></thead><tbody>{rows.map(([a, b, c]) => <tr key={a}><td>{a}</td><td className="whitespace-nowrap"><span className="inline-flex items-center gap-2 text-ink"><i className={cn("size-3 border-[1.5px] border-ink!", b === st.tested && "bg-ink", b === st.inc && "bg-[linear-gradient(90deg,#0b0b0b_50%,transparent_50%)]")} />{b}</span></td><td>{c}</td></tr>)}</tbody></table>
       </Section>
       <Section split title="Drivers" lead={<p>Most are part of the kernel and need nothing from you.</p>}>
-        <CodeBlock code={"aether drivers                      # state of each device\nsudo aether install nvidia-driver   # RTX, GTX 16 and newer"} />
+        <CodeBlock code={"blackbox drivers                      # state of each device\nsudo blackbox install nvidia-driver   # RTX, GTX 16 and newer"} />
         <p className="mt-5 max-w-[68ch] text-mute">Restart after installing the NVIDIA driver. If the screen stays black, choose a snapshot from before the change in the start-up menu. The driver comes from the online repository, which is not open yet.</p>
       </Section>
       <Section tone="coal" split title="Compatibility">
@@ -186,10 +186,10 @@ export function SecurityPage() {
       </Section>
       <Section tone="paper" split title="Encryption" lead={<p>Two protections that work best together.</p>}>
         <Rows items={[{ t: "Disk encryption", d: "Choose LUKS2 while installing. You type a passphrase at each start. It cannot be added later, and a forgotten passphrase cannot be recovered." }, { t: "Secure Boot", d: <>One command signs the boot loader and kernel with keys made on your computer. It does not cover the initramfs. <Link href="/docs/security">Set it up</Link></> }]} />
-        <div className="mt-6"><CodeBlock code="sudo aether secureboot setup" /></div>
+        <div className="mt-6"><CodeBlock code="sudo blackbox secureboot setup" /></div>
       </Section>
       <Section split title="Security advisories">
-        <Notice title="No advisories for 2.1">None have been published. Watch the <a href={`${REPO}/security/advisories`}>advisories page on GitHub</a> for new ones.</Notice>
+        <Notice title="No advisories for 1.0">None have been published. Watch the <a href={`${REPO}/security/advisories`}>advisories page on GitHub</a> for new ones.</Notice>
         <div className="mt-8"><Accordion items={[
           { q: "Do not use version 1.0", a: <><p>The old Fedora remix had serious faults. Any local user could become administrator without a password, it accepted unsigned packages, and it had a default account that anyone could log in to.</p><p><Link href="/changelog">All of them were removed in the rewrite.</Link></p></> },
           { q: "How do I report a vulnerability?", a: <p>Do not open a public issue. Use <em>Report a vulnerability</em> on the repository’s Security page if it is offered, or contact the maintainer privately through GitHub.</p> },

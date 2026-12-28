@@ -27,17 +27,17 @@ You also need Go 1.24.6 or newer from [go.dev](https://go.dev/dl).
 ```bash
 git clone https://github.com/charanbalaji2005/BlackBox-Os
 cd BlackBox-Os
-cargo build --release --manifest-path aether/Cargo.toml -p aether-pkg
-aether/target/release/aether-pkg keygen ~/keys aetheros
+cargo build --release --manifest-path blackbox/Cargo.toml -p blackbox-pkg
+blackbox/target/release/blackbox-pkg keygen ~/keys blackbox
 ```
 
-Do this once, then replace `packages/files/aetheros.pub` with your public key. Never share the file that ends in `.key`.
+Do this once, then replace `packages/files/blackbox.pub` with your public key. Never share the file that ends in `.key`.
 
 ## Build
 
 ```bash
 sudo build/build-all.sh                      # compile everything
-sudo build/mkrepo.sh ~/keys/aetheros.key     # sign the repository
+sudo build/mkrepo.sh ~/keys/blackbox.key     # sign the repository
 sudo build/mkiso.sh                          # make the ISO
 ```
 
@@ -51,4 +51,4 @@ testing/run.sh out/your.iso disk.qcow2
 
 ## Where the first compiler comes from
 
-Every distribution is first compiled by another system. `seed.sh` copies the host's compiler into a temporary `/seed` folder. The first packages built are the C library and GCC, and everything else is compiled with those. `aether-build verify --deep` checks that no finished package still refers to `/seed`.
+Every distribution is first compiled by another system. `seed.sh` copies the host's compiler into a temporary `/seed` folder. The first packages built are the C library and GCC, and everything else is compiled with those. `blackbox-build verify --deep` checks that no finished package still refers to `/seed`.

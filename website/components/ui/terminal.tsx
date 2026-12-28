@@ -2,24 +2,24 @@
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
-/* Output follows aether/cli/src/main.rs and the screenshots in docs/. The machine is an example. */
+/* Output follows blackbox/cli/src/main.rs and the screenshots in docs/. The machine is an example. */
 const HW = `  Processor      12 cores, 16 threads
   Memory         15.4 GiB
   Storage        NVMe 512 GB
   Firmware       UEFI, Secure Boot off
-  Best profile   Aether Performance (15.4 GiB of usable memory)`;
-const status = (p: string, r: string) => `AetherOS 2.1
+  Best profile   BlackBox Performance (15.4 GiB of usable memory)`;
+const status = (p: string, r: string) => `BlackBox OS 1.0
   Profile        ${p} - ${r}
   CPU heat       52 °C
   Memory         2.1 of 15.4 GiB in use
   Memory wait    0.0% of the last 10 s`;
-const HELP = `  aether                      status of this computer
-  aether hardware             what is in this computer
-  aether profile balanced     or auto, lite, performance
-  aether snapshot list        saved system states
-  aether setup                developer environments
-  aether doctor               check for common problems
-  aether undo                 go back one package change
+const HELP = `  blackbox                      status of this computer
+  blackbox hardware             what is in this computer
+  blackbox profile balanced     or auto, lite, performance
+  blackbox snapshot list        saved system states
+  blackbox setup                developer environments
+  blackbox doctor               check for common problems
+  blackbox undo                 go back one package change
   clear                       empty the screen`;
 const SETUP = `  aiml             AI and machine learning
                    Python with PyTorch and JupyterLab in ~/.venvs/aiml
@@ -32,9 +32,9 @@ const SETUP = `  aiml             AI and machine learning
   web              Web development
                    Git, SQLite and Python, plus VS Code
 
-Install one with: aether setup <name>`;
+Install one with: blackbox setup <name>`;
 const DOCTOR = `ok  No services have failed
-ok  AetherOS engine is running
+ok  BlackBox engine is running
 ok  Network manager is running
 ok  Login screen is running
 ok  Firewall is on
@@ -48,7 +48,7 @@ const SNAPS = `  12  2026-12-27 18:02  Before installing podman
 
 type Line = { c?: string; o: string };
 export function LiveTerminal({ className }: { className?: string }) {
-  const [log, setLog] = useState<Line[]>([{ c: "aether", o: status("performance", "Best fit for this computer") }]);
+  const [log, setLog] = useState<Line[]>([{ c: "blackbox", o: status("performance", "Best fit for this computer") }]);
   const [val, setVal] = useState(""), [mode, setMode] = useState("auto"), hist = useRef<string[]>([]), at = useRef(0);
   const box = useRef<HTMLDivElement>(null), input = useRef<HTMLInputElement>(null);
   useEffect(() => { box.current!.scrollTop = box.current!.scrollHeight; }, [log]);
@@ -61,19 +61,19 @@ export function LiveTerminal({ className }: { className?: string }) {
     const cur = mode === "auto" ? "performance" : mode;
     let o = "";
     if (a0 === "help") o = HELP;
-    else if (a0 !== "aether") o = `${a0}: not part of this demo. Type help to see what is.`;
+    else if (a0 !== "blackbox") o = `${a0}: not part of this demo. Type help to see what is.`;
     else if (cmd === "status") o = status(cur, mode === "auto" ? "Best fit for this computer" : "Chosen by you");
     else if (cmd === "hardware") o = HW;
     else if (cmd === "help" || cmd === "--help") o = HELP;
     else if (cmd === "profile") {
       if (!x) o = `  Choice         ${mode}\n  In force       ${cur}`;
       else if (["auto", "lite", "balanced", "performance"].includes(x)) { setMode(x); o = `Profile set to ${x}.`; }
-      else o = `aether: unknown profile "${x}"`;
+      else o = `blackbox: unknown profile "${x}"`;
     } else if (cmd === "snapshot") o = !x || x === "list" ? SNAPS : x === "rollback" ? "Snapshot 11 will be used from the next restart. Your home folder is not affected." : "Snapshot 13 created.";
     else if (cmd === "setup") o = SETUP;
     else if (cmd === "doctor") o = DOCTOR;
-    else if (["install", "upgrade", "undo", "remove", "search"].includes(cmd)) o = `This demo has no packages. On a real computer, aether ${cmd} ${cmd === "undo" ? "goes back to the versions before the last change" : cmd === "search" ? "looks through the repository" : "asks before it changes anything"}.`;
-    else o = `aether: unknown command "${cmd}" (see aether --help)`;
+    else if (["install", "upgrade", "undo", "remove", "search"].includes(cmd)) o = `This demo has no packages. On a real computer, blackbox ${cmd} ${cmd === "undo" ? "goes back to the versions before the last change" : cmd === "search" ? "looks through the repository" : "asks before it changes anything"}.`;
+    else o = `blackbox: unknown command "${cmd}" (see blackbox --help)`;
     setLog((l) => [...l, { c, o }]);
   };
   const prompt = <span className="select-none text-white/50">you@blackbox ~ $ </span>;
@@ -89,7 +89,7 @@ export function LiveTerminal({ className }: { className?: string }) {
         </form>
       </div>
       <div className="noscroll flex gap-2 overflow-x-auto border-t border-[#272727]! p-3">
-        {["aether profile lite", "aether hardware", "aether setup", "aether doctor", "help"].map((c) => <button key={c} type="button" onClick={() => run(c)} className="min-h-10 shrink-0 rounded-md border border-[#3a3a3a]! px-3 font-mono text-[13px] text-white/80 hover:bg-white hover:text-black">{c}</button>)}
+        {["blackbox profile lite", "blackbox hardware", "blackbox setup", "blackbox doctor", "help"].map((c) => <button key={c} type="button" onClick={() => run(c)} className="min-h-10 shrink-0 rounded-md border border-[#3a3a3a]! px-3 font-mono text-[13px] text-white/80 hover:bg-white hover:text-black">{c}</button>)}
       </div>
     </div>
   );

@@ -28,10 +28,10 @@ Scripts can use `$S` (source), `$D` (install here), `$L` (files from this reposi
 ## Build it
 
 ```bash
-sudo build/aether-build build hello           # this package and what it needs
-sudo build/aether-build build --watch         # rebuild recipes as you edit them
-sudo build/aether-build build gcc --resume    # continue a compile that stopped
-sudo build/aether-build shell                 # look around the build root
+sudo build/blackbox-build build hello           # this package and what it needs
+sudo build/blackbox-build build --watch         # rebuild recipes as you edit them
+sudo build/blackbox-build build gcc --resume    # continue a compile that stopped
+sudo build/blackbox-build shell                 # look around the build root
 ```
 
 Logs are in `out/logs/NAME.log`. Packages build without network access unless the recipe sets `network = true`.
@@ -45,8 +45,8 @@ Library dependencies are found automatically. Headers go to `NAME-dev` and manua
 ## Run your own repository
 
 ```bash
-aether-pkg keygen ~/keys myrepo
-aether-pkg publish ./folder ~/keys/myrepo.key
+blackbox-pkg keygen ~/keys myrepo
+blackbox-pkg publish ./folder ~/keys/myrepo.key
 ```
 
 Upload the folder to any HTTPS server. [Package manager](/docs/package-manager) shows how to add it to a computer.

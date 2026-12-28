@@ -24,6 +24,6 @@ Network printers that support AirPrint or IPP Everywhere are found by themselves
 |---|---|---|
 | Is the internet working? | `nmcheck.gnome.org` | Settings → Privacy → Connectivity |
 | Set the clock | `time.cloudflare.com` | Settings → Date & Time |
-| Look for updates | The package repository | `check_updates` in `aether.toml` |
+| Look for updates | The package repository | `check_updates` in `blackbox.toml` |
 
 The first-run Flathub setup is the only other automatic request. Diagnostics are off, and no server exists to receive them.

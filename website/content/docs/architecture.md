@@ -7,9 +7,9 @@ order: 11
 ```text
  Welcome · Control · Installer · GNOME apps      user session, no privileges
         │ D-Bus, checked with polkit        │ pkexec, settings on stdin
- aetherd: profiles · packages · snapshots   aether-install (live drive only)
+ blackboxd: profiles · packages · snapshots   blackbox-install (live drive only)
         │                    │
- power-profiles-daemon    aether-pkg library ── SQLite · signed repositories
+ power-profiles-daemon    blackbox-pkg library ── SQLite · signed repositories
  zram · cgroups · PSI        │
  systemd · D-Bus · NetworkManager · PipeWire · UPower · UDisks
  Linux kernel · Btrfs or ext4
@@ -21,16 +21,16 @@ Installing, first-run setup, stored settings and live monitoring are separate pr
 
 | Path | Contents |
 |---|---|
-| `/etc/aether/` | Administrator settings. Absent until changed |
-| `/usr/share/aether/defaults` | Default settings |
-| `/var/lib/aether/packages.db` | Installed packages, file ownership and history |
-| `/var/lib/aether/journal.json` | Exists only during a change; used to undo it after a power cut |
-| `/var/cache/aether/` | Downloads. Safe to delete |
+| `/etc/blackbox/` | Administrator settings. Absent until changed |
+| `/usr/share/blackbox/defaults` | Default settings |
+| `/var/lib/blackbox/packages.db` | Installed packages, file ownership and history |
+| `/var/lib/blackbox/journal.json` | Exists only during a change; used to undo it after a power cut |
+| `/var/cache/blackbox/` | Downloads. Safe to delete |
 
 There are no separate log files. Everything goes to the journal:
 
 ```bash
-journalctl -u aetherd
+journalctl -u blackboxd
 ```
 
 ## Disk layout
@@ -48,14 +48,14 @@ The package database describes the files in `@`, so it lives inside `@`. Going b
 
 ## D-Bus service
 
-The service is `org.aetheros.Engine1` on the system bus.
+The service is `org.blackbox.Engine1` on the system bus.
 
 | Object | Methods | Who may call them |
 |---|---|---|
-| `/org/aetheros/Engine1` | `SetMode` | The active user |
+| `/org/blackbox/Engine1` | `SetMode` | The active user |
 | | `SetOption`, `SetFirewall` | Administrators |
-| `/org/aetheros/Packages1` | `Search`, `Info`, `Preview`, `ListUpdates`, `History` | Anyone |
+| `/org/blackbox/Packages1` | `Search`, `Info`, `Preview`, `ListUpdates`, `History` | Anyone |
 | | `Install`, `Remove`, `Upgrade`, `Undo` | Administrators |
-| `/org/aetheros/Snapshots1` | `Create`, `Delete`, `Rollback` | Administrators |
+| `/org/blackbox/Snapshots1` | `Create`, `Delete`, `Rollback` | Administrators |
 
 Package calls accept names only, never file paths, so nobody can use the service to install an unsigned file.

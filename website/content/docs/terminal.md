@@ -1,19 +1,19 @@
 ---
 title: Zephyr Terminal
-summary: The planned terminal, and what to use today
+summary: The terminals in BlackBox OS
 group: System
 order: 9
 ---
-Zephyr is the terminal planned for BlackBox OS. **It is not in the 2.1 beta.** Progress is on the [roadmap](/roadmap).
+[Zephyr](https://github.com/charanbalaji2005/Zephyr) is a terminal made for developers. It is built into BlackBox OS 1.0.
 
-## Use GNOME Console today
+## The default terminal
 
-Open *Console* from the applications list. It runs Bash, and all commands in this documentation work in it.
+Ptyxis is the default. Open it from the applications list. It runs Bash, and all commands in this documentation work in it.
 
 ## Ask a model a question
 
 ```bash
-aether ai --help
+blackbox ai --help
 ```
 
-`aether ai` sends a question to an AI model you have chosen and prints the answer. It never runs commands.
+`blackbox ai` sends a question to an AI model you have chosen and prints the answer. It never runs commands.

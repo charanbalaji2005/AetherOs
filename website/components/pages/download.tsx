@@ -50,7 +50,7 @@ export function DownloadPage() {
     <>
       <PageHero title="Your next operating system." lead={<p>Get BlackBox OS and try the whole desktop from a USB drive or a virtual machine. One ISO works for both.</p>} side={
         <div className="rounded-lg border border-line bg-coal p-6 sm:p-8">
-          <div className="flex items-start justify-between gap-4"><div><h2 className="text-2xl">BlackBox OS 2.1</h2><p className="mt-1 text-mute">64-bit, GNOME on Wayland</p></div><span className="rounded-md bg-white px-3 py-1 font-head font-semibold text-black">Beta</span></div>
+          <div className="flex items-start justify-between gap-4"><div><h2 className="text-2xl">{RELEASE.name}</h2><p className="mt-1 text-mute">64-bit, GNOME on Wayland</p></div><span className="rounded-md bg-white px-3 py-1 font-head font-semibold text-black">Beta</span></div>
           <dl className="my-6 border-t border-line">{[["Architecture", "x86_64 (Intel and AMD)"], ["ISO size", `${RELEASE.size} (${RELEASE.bytes.toLocaleString("en")} bytes)`], ["Published", RELEASE.date], ["Starts with", "UEFI and older BIOS"]].map(([a, b]) => <div key={a} className="flex flex-wrap justify-between gap-x-4 border-b border-line py-3"><dt className="text-mute">{a}</dt><dd className="font-medium">{b}</dd></div>)}</dl>
           <GetIso />
           <p className="mt-3 flex flex-wrap gap-x-5 gap-y-2"><a href="#on-verify" className="link">Verify download</a><a href={NOTES_URL} className="link">Release notes</a><Link href="/install" className="link">Installation guide</Link></p>
@@ -58,12 +58,12 @@ export function DownloadPage() {
       } />
       <Section tone="paper" split title="Read this before you install">
         <p className="lead">This is a beta. It passes its automated tests in virtual machines, but it has not been run on a physical computer yet.</p>
-        <p className="mt-4 max-w-[68ch] text-mute">Do not install it on a computer with files you need unless you have a backup. The file name still says AetherOS, because that was the project’s name when this image was built.</p>
+        <p className="mt-4 max-w-[68ch] text-mute">Do not install it on a computer with files you need unless you have a backup.</p>
       </Section>
       <Section title="Choose your release" tone="coal">
         <Tabs label="Release" tabs={[
-          { name: "USB drive", body: <div className="grid gap-8 lg:grid-cols-2"><p className="lead">Use a drive of 2 GB or more. Everything on it is erased. Write the ISO with balenaEtcher, or with Rufus in <em>DD image</em> mode.</p><CodeBlock title="On Linux" code={`lsblk    # find the USB drive\nsudo dd if=${RELEASE.file} of=/dev/sdX bs=4M status=progress oflag=sync`} /></div> },
-          { name: "Virtual machine", body: <Rows items={[{ t: "Machine", d: "Linux, Other 64-bit. 4 GB of memory, 2 processors and a 30 GB disk." }, { t: "Firmware", d: "UEFI on, Secure Boot off." }, { t: "VMware", d: "Choose an NVMe or SATA disk. The older LSI Logic type is not supported yet." }, { t: "VirtualBox", d: "Use the VMSVGA graphics controller. Guest tools are not included, so there is no shared clipboard." }]} /> },
+          { name: "USB drive", body: <div className="grid gap-8 lg:grid-cols-2"><p className="lead">Use a drive of 4 GB or more. Everything on it is erased. Write the ISO with balenaEtcher, or with Rufus in <em>DD image</em> mode.</p><CodeBlock title="On Linux" code={`lsblk    # find the USB drive\nsudo dd if=${RELEASE.file} of=/dev/sdX bs=4M status=progress oflag=sync`} /></div> },
+          { name: "Virtual machine", body: <Rows items={[{ t: "Machine", d: "Linux, Other 64-bit. 4 GB of memory, 2 processors and a 30 GB disk." }, { t: "Firmware", d: "UEFI on, Secure Boot off." }, { t: "VMware", d: "Any disk type works: NVMe, SATA or LSI Logic." }, { t: "VirtualBox", d: "Use the VMSVGA graphics controller. The desktop follows the window size. There is no shared clipboard." }]} /> },
           { name: "Source code", body: <div className="grid gap-8 lg:grid-cols-2"><div><p className="lead">Compile every package yourself and sign the result with your own key.</p><p className="mt-5"><Link href="/docs/build-from-source" className="link font-semibold">Read the build guide</Link></p></div><CodeBlock code={`git clone ${REPO}`} /></div> },
         ]} />
       </Section>
@@ -76,7 +76,7 @@ export function DownloadPage() {
       </Section>
       <Section title="Minimum system requirements">
         <table className="tbl stack"><thead><tr><th>Part</th><th>Minimum</th><th>Better</th></tr></thead><tbody>
-          {[["Processor", "64-bit Intel or AMD", "More than 4 threads"], ["Memory", "4 GB", "8 GB or more"], ["Disk", "20 GB", "30 GB or more, on an SSD"], ["USB drive", "2 GB, erased when you write the ISO", "A USB 3 drive"], ["Firmware", "UEFI or BIOS", "UEFI, needed to install beside another system"]].map((r) => <tr key={r[0]}>{r.map((c) => <td key={c}>{c}</td>)}</tr>)}
+          {[["Processor", "64-bit Intel or AMD", "More than 4 threads"], ["Memory", "4 GB", "8 GB or more"], ["Disk", "20 GB", "30 GB or more, on an SSD"], ["USB drive", "4 GB, erased when you write the ISO", "A USB 3 drive"], ["Firmware", "UEFI or BIOS", "UEFI, needed to install beside another system"]].map((r) => <tr key={r[0]}>{r.map((c) => <td key={c}>{c}</td>)}</tr>)}
         </tbody></table>
         <p className="mt-6 text-mute">See <Link href="/hardware" className="link text-white">Hardware</Link> for graphics cards, Wi-Fi and what is untested.</p>
       </Section>
@@ -88,8 +88,9 @@ export function DownloadPage() {
       </Section>
       <Section tone="paper" split title="Previous releases">
         <Accordion items={[
-          { q: "2.0", a: <p>The first version built from source. It was tested on 27 December 2026 and replaced by 2.1 the same day, so there is no separate download.</p> },
-          { q: "1.0", a: <p>A Fedora 40 remix, now retired. It had security problems that cannot be fixed by an update. Do not use it. <Link href="/changelog">Read what was wrong.</Link></p> },
+          { q: "AetherOS 2.1 Beta 1", a: <p>The last version under the earlier name, replaced by BlackBox OS 1.0. <a href={`${REPO}/releases/tag/2.1-beta.1`}>It is still on GitHub.</a></p> },
+          { q: "AetherOS 2.0", a: <p>The first version built from source. It was tested on 27 December 2026 and replaced by 2.1 the same day, so there is no separate download.</p> },
+          { q: "AetherOS 1.0", a: <p>A Fedora 40 remix, now retired. It had security problems that cannot be fixed by an update. Do not use it. <Link href="/changelog">Read what was wrong.</Link></p> },
         ]} />
       </Section>
     </>

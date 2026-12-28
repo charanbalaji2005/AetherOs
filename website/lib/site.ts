@@ -3,13 +3,13 @@ export const REPO = "https://github.com/charanbalaji2005/BlackBox-Os";
 export const REPO_API = "https://api.github.com/repos/charanbalaji2005/BlackBox-Os";
 
 export const RELEASE = {
-  name: "BlackBox OS 2.1 Beta 1",
-  tag: "2.1-beta.1",
-  date: "28 December 2026",
-  file: "AetherOS-2.1-beta1-x86_64.iso",
-  bytes: 839_815_168,
-  size: "840 MB",
-  sha256: "4a4847f1532c2d5805ac94d5d8bde4acbd94c1f1c378fd3b2e1216923c344aef",
+  name: "BlackBox OS 1.0 Update 4",
+  tag: "1.0-update4",
+  date: "29 December 2026",
+  file: "blackbox-os-1.0-update4-x86_64.iso",
+  bytes: 1_490_851_840,
+  size: "1.49 GB",
+  sha256: "064412040b6a5480960c5a67f8ac7cd041374302bbc9b6d1fe38da57a92b1b9b",
 };
 export const ISO_URL = `${REPO}/releases/download/${RELEASE.tag}/${RELEASE.file}`;
 export const SUM_URL = `${ISO_URL}.sha256`;
@@ -23,7 +23,7 @@ export const NAV: (NavLink & { items?: NavLink[] })[] = [
   { label: "Documentation", href: "/docs", items: [
     { label: "Getting started", href: "/docs/getting-started", note: "Your first hour with the system" },
     { label: "Installation", href: "/install", note: "From ISO to desktop, step by step" },
-    { label: "Command reference", href: "/docs/commands", note: "Everything the aether tool does" },
+    { label: "Command reference", href: "/docs/commands", note: "Everything the blackbox tool does" },
     { label: "Hardware", href: "/hardware", note: "What should work, and what is untested" },
     { label: "Performance", href: "/performance", note: "How profiles are chosen" },
     { label: "Security", href: "/security", note: "Protection that is on by default" },
@@ -54,7 +54,7 @@ export const FOOTER: { title: string; links: NavLink[] }[] = [
 
 export const PAGES: { href: string; title: string; description: string }[] = [
   { href: "/", title: "BlackBox OS", description: "A modern, independent Linux distribution with the GNOME desktop, built from source." },
-  { href: "/download", title: "Get BlackBox OS", description: "Download the BlackBox OS 2.1 beta ISO and check it with SHA-256." },
+  { href: "/download", title: "Get BlackBox OS", description: "Download the BlackBox OS 1.0 Update 4 ISO and check it with SHA-256." },
   { href: "/features", title: "Engineered for Performance", description: "The GNOME desktop, the adaptive engine, native packages and recovery." },
   { href: "/install", title: "Your Journey Starts Here", description: "Install BlackBox OS from a USB drive, in a virtual machine or beside Windows." },
   { href: "/docs", title: "BlackBox OS Documentation", description: "Guides and reference for BlackBox OS." },

@@ -78,9 +78,9 @@ export function Home() {
       <section className="overflow-hidden bg-void pt-[clamp(72px,10vw,140px)]">
         <div className="wrap">
           <ContainerScroll title={<div className="mx-auto max-w-3xl text-center"><h2 className="h1">Linux. Without compromise.</h2><p className="lead mx-auto mt-6">A new independent distribution designed around your hardware, your workflow and your freedom.</p></div>}>
-            <img src={asset("/img/screen-control.webp")} alt="Aether Control showing processor and memory use and the choice of performance profile" className="shot w-full rounded-[10px]" />
+            <img src={asset("/img/screen-control.webp")} alt="The settings app showing processor and memory use and the choice of performance profile" className="shot w-full rounded-[10px]" />
           </ContainerScroll>
-          <p className="mx-auto mt-6 max-w-[1080px] pb-24 text-sm text-mute">Aether Control on the 2.0 test image. Point at the picture for its colours.</p>
+          <p className="mx-auto mt-6 max-w-[1080px] pb-24 text-sm text-mute">The settings app on the 2.0 test image, made under the earlier name AetherOS. Point at the picture for its colours.</p>
         </div>
       </section>
 
@@ -95,14 +95,14 @@ export function Home() {
             </GlowCard>
             <GlowCard className="flex flex-col justify-between gap-8 md:col-span-2">
               <div><h3 className="h3">Undo a change</h3><p className="mt-2 text-mute">Each change can be reversed. If the power fails halfway, the next start puts things back.</p></div>
-              <p className="flex items-center gap-3 font-mono text-xl"><Undo2 />aether undo</p>
+              <p className="flex items-center gap-3 font-mono text-xl"><Undo2 />blackbox undo</p>
             </GlowCard>
             <GlowCard className="flex flex-col justify-between gap-8 md:col-span-2">
               <div><h3 className="h3">Secure by design</h3><p className="mt-2 text-mute">Firewall and AppArmor are on from the first start. There is no default account or password.</p></div>
               <ul>{[["Firewall", "On"], ["AppArmor", "On"], ["Root login", "Locked"]].map(([a, b]) => <li key={a} className="flex justify-between border-t border-line py-2.5"><span className="text-mute">{a}</span><strong className="font-head font-semibold">{b}</strong></li>)}</ul>
             </GlowCard>
             <GlowCard className="flex flex-col justify-between gap-8 overflow-hidden md:col-span-4">
-              <div><h3 className="h3">Native packages</h3><p className="mt-2 max-w-[54ch] text-mute">An independent package ecosystem with {packages.length} recipes you can read. Desktop apps come from Flathub through GNOME Software.</p></div>
+              <div><h3 className="h3">Native packages</h3><p className="mt-2 max-w-[54ch] text-mute">An independent package ecosystem with {packages.length} recipes you can read. Desktop apps come from Flathub through BlackBox Store.</p></div>
               <div className="-mx-6 grid gap-2.5 overflow-hidden" aria-hidden>
                 {[0, 1].map((r) => <div key={r} className="flex w-max gap-2.5 animate-[marquee_90s_linear_infinite] hover:[animation-play-state:paused]" style={{ animationDirection: r ? "reverse" : undefined }}>{[0, 1].flatMap((k) => names.slice(r * 30, r * 30 + 30).map((n) => <span key={k + n} className="rounded-md border border-line px-3.5 py-2 font-mono text-sm text-[#d5d5d9]">{n}</span>))}</div>)}
               </div>
@@ -138,8 +138,8 @@ export function Home() {
         <div className="wrap grid items-center gap-12 lg:grid-cols-[1fr_1.25fr] [&>*]:min-w-0">
           <div>
             <h2 className="h2">Meet Zephyr.</h2>
-            <p className="lead mt-5">Zephyr is the terminal planned for BlackBox OS, made for developers. It is not in the 2.1 beta, which ships GNOME Console.</p>
-            <p className="mt-4 max-w-[52ch] text-mute">The <code className="font-mono text-white">aether</code> command is ready today and will work in both. This demo behaves like the real tool. Type a command or pick one below the screen.</p>
+            <p className="lead mt-5">Zephyr is a terminal made for developers. It is built into BlackBox OS 1.0, beside Ptyxis, the default terminal.</p>
+            <p className="mt-4 max-w-[52ch] text-mute">The <code className="font-mono text-white">blackbox</code> command is ready today and will work in both. This demo behaves like the real tool. Type a command or pick one below the screen.</p>
             <p className="mt-6"><Link href="/docs/commands" className="link font-semibold">Read the command reference</Link></p>
           </div>
           <LiveTerminal />

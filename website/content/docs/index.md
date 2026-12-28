@@ -9,7 +9,7 @@ BlackBox OS is an independent Linux distribution with the GNOME desktop. It is c
 
 It is not based on Fedora, Ubuntu, Debian or Arch. No package from another distribution is in the image.
 
-> **About the name.** BlackBox OS was called AetherOS until December 2026. The 2.1 beta still shows the old name on screen and in file names, and its tools are still called `aether`. Every command here is written the way you type it today.
+> **About the name.** BlackBox OS was called AetherOS until December 2026. Its tools are now `blackbox` and `bpm`. On an old AetherOS image, type `aether` instead.
 
 ## What you get
 
@@ -17,19 +17,19 @@ It is not based on Fedora, Ubuntu, Debian or Arch. No package from another distr
 |---|---|
 | Desktop | GNOME 50 on Wayland, with XWayland for older apps |
 | Core | Linux 6.18 LTS, glibc 2.43, GCC 15.2, systemd 259 |
-| Packages | `aether-pkg`, with signed repositories, undo and snapshots |
-| Applications | GNOME apps built in, Flathub through GNOME Software |
+| Packages | `blackbox-pkg`, with signed repositories, undo and snapshots |
+| Applications | GNOME apps and the Floorp browser built in, Flathub through BlackBox Store |
 | Adaptive engine | Lite, Balanced and Performance profiles, chosen automatically |
 | Security | Firewall and AppArmor on, optional LUKS2 encryption |
 
 ## Before you install
 
-The 2.1 beta starts, installs, updates and recovers in a virtual machine. **It has not been run on a physical computer yet.** Try the live session first, and keep a backup of anything that matters.
+BlackBox OS 1.0 starts, installs, updates and recovers in a virtual machine. **It has not been run on a physical computer yet.** Try the live session first, and keep a backup of anything that matters.
 
 ## Update your system
 
 ```bash
-aether upgrade
+blackbox upgrade
 ```
 
 The online package repository is not published yet, so this command has nothing to download today. See [System updates](/docs/system-updates).
@@ -37,7 +37,7 @@ The online package repository is not published yet, so this command has nothing 
 ## Choose a performance profile
 
 ```bash
-aether profile balanced    # or auto, lite, performance
+blackbox profile balanced    # or auto, lite, performance
 ```
 
 Automatic is the default. [Performance profiles](/docs/performance-profiles) explains what each one changes.

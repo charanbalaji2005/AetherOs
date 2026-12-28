@@ -7,7 +7,7 @@ import { Modal } from "./overlay";
 export const SHOTS = [
   { f: "control", t: "See what the system is doing", d: "Control shows processor, memory and the profile in force." },
   { f: "files", t: "Files, the GNOME way", d: "Nautilus, with disks mounted when you ask for them." },
-  { f: "console", t: "One command for the system", d: "The aether tool reports hardware, heat and profile." },
+  { f: "console", t: "One command for the system", d: "The blackbox tool reports hardware, heat and profile." },
   { f: "security", t: "Protection you can check", d: "Firewall, AppArmor and Secure Boot on one page." },
   { f: "desktop", t: "Try it before you install", d: "The live session changes nothing on your disk." },
   { f: "installer-confirm", t: "No accidental erasing", d: "You confirm a disk by name before anything is written." },

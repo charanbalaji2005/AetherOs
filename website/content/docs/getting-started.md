@@ -14,22 +14,22 @@ Welcome opens once, after your first login. It offers appearance, performance, a
 ## See what the system found
 
 ```bash
-aether             # profile, heat, memory, battery and updates
-aether hardware    # what is in this computer
-aether drivers     # driver state and suggestions
+blackbox             # profile, heat, memory, battery and updates
+blackbox hardware    # what is in this computer
+blackbox drivers     # driver state and suggestions
 ```
 
-If a device has no driver, `aether drivers` names the package to install.
+If a device has no driver, `blackbox drivers` names the package to install.
 
 ## Get your applications
 
-Files, Settings, Software, Console, a text editor, a calculator, an image viewer and a PDF viewer are built in. **There is no web browser on the image.** Welcome offers several from Flathub, and GNOME Software has the rest.
+Files, Settings, BlackBox Store, the Floorp browser, a terminal, a text editor, a calculator, an image viewer and a PDF viewer are built in. BlackBox Store offers more apps from Flathub, including other browsers.
 
 ## Set up for development
 
 ```bash
-aether setup               # list the environments
-aether setup systems       # GCC, CMake, Meson, Ninja and headers
+blackbox setup               # list the environments
+blackbox setup systems       # GCC, CMake, Meson, Ninja and headers
 ```
 
 There are five: `aiml`, `devops`, `systems`, `virtualization` and `web`. Each one shows what it will install and asks before it starts.
@@ -39,8 +39,8 @@ There are five: `aiml`, `devops`, `systems`, `virtualization` and `web`. Each on
 On a Btrfs installation, a snapshot is saved before each package change. You can add your own:
 
 ```bash
-sudo aether snapshot create "Everything works"
-aether snapshot list
+sudo blackbox snapshot create "Everything works"
+blackbox snapshot list
 ```
 
 Snapshots are on the same disk as your system, so they are not a backup.
@@ -48,7 +48,7 @@ Snapshots are on the same disk as your system, so they are not a backup.
 ## Check that all is well
 
 ```bash
-aether doctor
+blackbox doctor
 ```
 
 It checks services, the firewall, AppArmor, disk space and drivers, and tells you how to fix what it finds.

@@ -8,7 +8,7 @@ order: 3
 
 1. Turn **Secure Boot off** in the firmware settings. Microsoft has not signed the start-up files. You can turn it back on after installing.
 2. Choose the USB drive in the start-up menu. The key is often F12, F9 or Esc.
-3. Choose *Try or install AetherOS*. If the screen stays black, restart and use *basic graphics*.
+3. Choose *Start BlackBox OS (try or install)*. If the screen stays black, restart and choose *Start with basic graphics*.
 
 The desktop runs from the USB drive and changes nothing on the computer.
 
@@ -23,7 +23,7 @@ There is no default account or password: you sign in with the account you made i
 ## Turn Secure Boot back on
 
 ```bash
-sudo aether secureboot setup
+sudo blackbox secureboot setup
 ```
 
 The full steps are in [Security](/docs/security).
