@@ -3,12 +3,12 @@ on: [push, pull_request]
 permissions: { contents: read }
 jobs:
   rust:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04 # the apps need libadwaita 1.7 or newer; 24.04 has 1.5
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y libsqlite3-dev libgtk-4-dev libadwaita-1-dev pkg-config
       - uses: actions/cache@v4
-        with: { path: "~/.cargo/registry\nblackbox/target", key: "cargo-${{ hashFiles('blackbox/Cargo.lock') }}" }
+        with: { path: "~/.cargo/registry\nblackbox/target", key: "cargo-ubuntu-26.04-${{ hashFiles('blackbox/Cargo.lock') }}" }
       - run: cargo test --locked --manifest-path blackbox/Cargo.toml
       - run: cargo build --locked --manifest-path blackbox/Cargo.toml -p blackbox-apps
   files:
