@@ -8,7 +8,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.SITE_URL ?? "http://localhost:3000"),
   title: { default: "BlackBox OS", template: "%s | BlackBox OS" },
-  openGraph: { siteName: "BlackBox OS", type: "website", images: [`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/img/mountain-sm.webp`] },
+  openGraph: { siteName: "BlackBox OS", type: "website", images: ["/img/mountain-sm.webp"] },
 };
 export const viewport: Viewport = { themeColor: "#080808", colorScheme: "dark" };
 
